@@ -94,6 +94,39 @@ greenhouse:
   - tia
   - planetscale
   - amwell
+  # Added 2026-11-26 from Oscar's Notion tracker (companies he has applied to / tracked)
+  - muonspace
+  - sharkninjaoperatingllc
+  - doordashusa
+  - purestorage
+  - torcrobotics
+  - onenergy
+  - braincorporation
+  - pathward
+  - rvohealth
+  - iconcareers
+  - synapsehealth
+  - lts
+  - sentinellabs
+  - unanet
+  - litify
+  - seesaw
+  - globalhealthcareexchangeinc
+  - fsastorecom
+  - videoamp
+  - topsteptrader
+  - assetwatch
+  - komodohealth
+  - saucelabs
+  - quanata
+  - podium81
+  - beyondtrust
+  - halcyon
+  - myfitnesspal
+  - ladder33
+  - lucenia
+  - omadahealth
+  - baidu
 lever:
   - palantir
   - zoox
@@ -105,6 +138,16 @@ lever:
   - wealthfront
   - hive
   - lyrahealth
+  # Added 2026-11-26 from Oscar's Notion tracker (companies he has applied to / tracked)
+  - truezerotech
+  - floqast
+  - vida
+  - celaralabs
+  - foodsmart
+  - wisecode
+  - olo
+  - imo-online
+  - BlackCloak
 ashby:
   - openai
   - cohere
@@ -147,6 +190,15 @@ ashby:
   - 1password
   - zapier
   - sesame
+  # Added 2026-11-26 from Oscar's Notion tracker (companies he has applied to / tracked)
+  - ruby-labs
+  - virtahealth
+  - togal-ai
+  - buildout
+  - vapi
+  - gamechanger
+  - rula
+  - Nexus.xyz
 
 workday:
   # tenant|wdN|site from <tenant>.<wdN>.myworkdayjobs.com/<site>
@@ -265,6 +317,18 @@ workday:
   - "strayer|wd1|Careers"
   - "tinuiti|wd12|tinuiti"
   - "vantage|wd1|vantage_careers"
+  # Added 2026-11-26 from Oscar's Notion tracker (companies he has applied to / tracked)
+  - "fractal|wd1|Careers"
+  - "ardentmills|wd5|Ardent_Mills_LLC"
+  - "highmarkhealth|wd1|highmark"
+  - "paloaltonetworks|wd5|panwexternalcareers"
+  - "cvshealth|wd1|CVS_Health_Careers"
+  - "roche|wd3|ROG-A2O-GENE"
+  - "alkami|wd12|alkami"
+  - "workiva|wd1|careers"
+  - "associatedbank|wd1|external_careers"
+  - "twitter|wd5|X"
+  - "hpe|wd5|Jobsathpe"
 
 # Free title filter applied before any model call (regex, case-insensitive)
 title_include:
