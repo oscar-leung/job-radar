@@ -283,6 +283,8 @@ title_include:
   - "support engineer|technical support|it support|it administrator|systems administrator|help ?desk"
   - "release engineer|build engineer|devops|site reliability|\\bsre\\b"
   - "trust (&|and) safety|content (review|moderation)|data (quality|operations)"
+  # Nov 26: stretch lanes Oscar wants (support/solutions/implementation, V&V, innovation, data ops)
+  - "verification|validation|implementation (engineer|specialist)|solutions engineer|customer success engineer|innovation|operations analyst|clinical (ai|informatics|systems)"
 title_exclude:
   - "director"
   - "\\bvp\\b"

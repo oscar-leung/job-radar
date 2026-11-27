@@ -36,6 +36,11 @@ lane_guidance: |
     administration, release/build/DevOps work, and trust-and-safety or data-quality operations.
   - Adjacent automation and quality roles count: IT/systems automation, quality or testing
     analyst, supplier/systems test, compliance testing, eval-focused research or product roles.
+  - Stretch roles they want to grow into, scored as Stretch (not Skip) when core skills overlap:
+    technical support / support engineering, software test and verification & validation
+    engineering, automation and innovation roles, data operations, implementation or
+    customer-success engineering, and QA/evaluation/support roles at health-AI companies
+    (ambient scribe, clinical documentation, EHR). They will grow into a stretch role.
   - Score low (Skip) for: internships, people-management-only roles, product/program management
     without hands-on testing or automation, marketing, ads ranking, sales, and roles whose core
     is hardware manufacturing or a domain with no testing/automation component.
@@ -49,6 +54,8 @@ relevant_work: |
   - IT support, systems administration, technical support engineering
   - Release, build, DevOps, or site reliability engineering
   - Trust & safety operations, content review quality, data quality/operations
+  - Implementation, solutions, or customer-success engineering; automation/innovation roles
+  - QA, evaluation, or support roles at healthcare AI companies (clinical AI, ambient scribe, EHR)
 
 # Optional. When present these replace the title_include / title_exclude / location_include
 # lists in config/companies.yaml, so a lane pack is one file. Regex, case-insensitive.
