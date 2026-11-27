@@ -68,6 +68,32 @@ greenhouse:
   - everlaw
   - natera
   - oscar
+  # Added 2026-11-26: verified live, with QA/test/analyst roles in CA or remote
+  - twilio
+  - testlio
+  - epicgames
+  - smartsheet
+  - scopely
+  - elastic
+  - dropbox
+  - tailscale
+  - mozilla
+  - figma
+  - datadog
+  - vercel
+  - talkspace
+  - riotgames
+  - modernhealth
+  - mercury
+  - flexport
+  - circleci
+  - checkr
+  - abnormalsecurity
+  - starburst
+  - yugabyte
+  - tia
+  - planetscale
+  - amwell
 lever:
   - palantir
   - zoox
@@ -75,6 +101,10 @@ lever:
   - arcadia
   - jumpcloud
   - waabi
+  # Added 2026-11-26: verified live, with QA/test/analyst roles in CA or remote
+  - wealthfront
+  - hive
+  - lyrahealth
 ashby:
   - openai
   - cohere
@@ -99,6 +129,24 @@ ashby:
   - circle
   - commure
   - thumbtack
+  # Added 2026-11-26: verified live, with QA/test/analyst roles in CA or remote
+  - supabase
+  - replit
+  - plaid
+  - ledger
+  - notion
+  - lambda
+  - writer
+  - ramp
+  - posthog
+  - paxos
+  - fireworks
+  - elevenlabs
+  - decagon
+  - airbyte
+  - 1password
+  - zapier
+  - sesame
 
 workday:
   # tenant|wdN|site from <tenant>.<wdN>.myworkdayjobs.com/<site>
