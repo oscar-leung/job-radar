@@ -114,6 +114,13 @@ def cmd_run(settings: Settings, dry_run: bool, limit: int | None) -> None:
     postings = fetch_all({k: cfg.get(k) for k in FETCHERS})
     pre = keyword_prefilter(postings, cfg.get("title_include", []), cfg.get("title_exclude", []))
     pre = location_prefilter(pre, cfg.get("location_include", []))
+    if cfg.get("web_watch"):
+        # Boards with no public API (CalCareers, county/city sites, career pages): found with
+        # Claude + web search. They skip the title/location filters; the briefs already scope them.
+        from .web_watch import fetch_web_watch
+        web = fetch_web_watch(client, cfg["web_watch"], meter)
+        postings += web
+        pre += web
     seen = load_seen(settings.seen_path, settings.seen_days)
     before = len(pre)
     pre = [p for p in pre if p.external_id not in seen]
