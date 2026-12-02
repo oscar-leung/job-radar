@@ -2,12 +2,12 @@ name: Application kits, prep packs + cover-note sweep
 # Weekly (Sun) small run for new matches + manual. Drafts go to Notion for review; nothing is ever sent or submitted.
 on:
   schedule:
-    - cron: "17 16 * * 0"   # Sundays ~9 AM Pacific: kits + prep for the week's new matches, capped low
+    - cron: "17 16 * * 0,3"   # Sun + Wed ~8 AM Pacific: kits + prep for new matches (Dec 2026: spend the monthly API credit)
   workflow_dispatch:
     inputs:
       kits_limit:
         description: "How many top Radar matches get a kit (0 = skip kits)"
-        default: "15"
+        default: "30"
       min_score:
         description: "Only matches at or above this Radar score"
         default: "50"
@@ -27,10 +27,10 @@ on:
         default: ""
       prep_limit:
         description: "How many top matches get an interview prep pack (0 = skip)"
-        default: "15"
+        default: "30"
       max_usd:
         description: "Spend cap per step (USD)"
-        default: "2.50"
+        default: "6"
       run_sweep:
         description: "Also draft cover notes for the rest of the tracker backlog"
         type: boolean
@@ -51,11 +51,11 @@ jobs:
       RESUME_MD: ${{ secrets.RESUME_MD }}
       SCHED: ${{ github.event_name == 'schedule' }}
       WN: ${{ (github.event_name == 'schedule' || inputs.write_notion) && '--write-notion' || '' }}
-      KL: ${{ inputs.kits_limit || '15' }}
-      PL: ${{ inputs.prep_limit || '15' }}
+      KL: ${{ inputs.kits_limit || '30' }}
+      PL: ${{ inputs.prep_limit || '30' }}
       MIN: ${{ inputs.min_score || '50' }}
       EFF: ${{ inputs.effort || 'medium' }}
-      USD: ${{ inputs.max_usd || '2.50' }}
+      USD: ${{ inputs.max_usd || '6' }}
       REV: ${{ (github.event_name == 'schedule' || inputs.revise) && '--revise' || '' }}
     steps:
       - uses: actions/checkout@v4

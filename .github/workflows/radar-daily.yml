@@ -10,10 +10,10 @@ on:
         default: false
       max_scored:
         description: "Max postings to score this run"
-        default: "40"
+        default: "120"
       max_usd:
         description: "Hard spend cap for this run (USD)"
-        default: "1.50"
+        default: "4"
       fit_threshold:
         description: "Min fit score (0-100) to file in Notion"
         default: "50"
@@ -28,8 +28,8 @@ jobs:
       NOTION_DATABASE_ID: ${{ secrets.NOTION_DATABASE_ID }}   # blank = config/profile.yaml
       RESUME_MD: ${{ secrets.RESUME_MD }}
       REQUIRED: ANTHROPIC_API_KEY NOTION_TOKEN RESUME_MD
-      RADAR_MAX_SCORED: ${{ inputs.max_scored || '40' }}
-      RADAR_MAX_RUN_USD: ${{ inputs.max_usd || '1.50' }}
+      RADAR_MAX_SCORED: ${{ inputs.max_scored || '120' }}
+      RADAR_MAX_RUN_USD: ${{ inputs.max_usd || '4' }}
       RADAR_FIT_THRESHOLD: ${{ inputs.fit_threshold || '50' }}
       # Cost preset without touching code: Settings > Secrets and variables > Actions > Variables.
       # Lite = claude-haiku-5-5 (about 1/30th the cost), Best = claude-opus-5-5 (this repo's default).
