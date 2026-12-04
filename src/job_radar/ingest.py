@@ -121,7 +121,7 @@ def _wd_post(url: str, body: dict, tries: int = 4) -> requests.Response:
     for attempt in range(tries):
         with _WD_GATE:
             r = requests.post(url, json=body, headers={**UA, "Accept": "application/json"}, timeout=TIMEOUT)
-        if r.status_code != 429 or attempt == tries - 1:
+        if getattr(r, "status_code", 200) != 429 or attempt == tries - 1:
             return r
         try:
             wait = float(r.headers.get("Retry-After", ""))
