@@ -334,7 +334,7 @@ workday:
 # search pass (about 5-10 cents with search fees). Results go through normal scoring.
 web_watch:
   - name: DWR Technology Services
-    brief: "California Department of Water Resources (DWR) job postings on CalCareers opened in the last 7 days: Information Technology Associate, IT Specialist I, IT Technician, Associate Governmental Program Analyst, Staff Services Analyst, training or procurement analyst. Sacramento, West Sacramento or telework. Division of Technology Services first."
+    brief: "California Department of Water Resources (DWR) job postings on CalCareers that are open now (final filing date not passed), include the JC number: Information Technology Associate, IT Specialist I, IT Technician, Associate Governmental Program Analyst, Staff Services Analyst, training or procurement analyst. Sacramento, West Sacramento or telework. Division of Technology Services first."
   - name: CalCareers IT and analyst (Sacramento/Yolo/telework)
     brief: "CalCareers state job postings opened in the last 7 days for Information Technology Associate, Information Technology Specialist I, Associate Governmental Program Analyst or Staff Services Analyst with testing, QA, systems analysis or data duties, located in Sacramento, Yolo County (Davis, Woodland, West Sacramento) or telework."
   - name: Sacramento-area employers without public APIs
