@@ -1,0 +1,2 @@
+[console_scripts]
+job-radar = job_radar.__main__:main

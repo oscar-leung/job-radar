@@ -19,3 +19,15 @@ def test_parse_postings_bad_json_is_empty():
 def test_external_id_stable_for_other_sites():
     a = _external_id("https://careers.vsp.com/job/1", "")
     assert a.startswith("web:") and a == _external_id("https://careers.vsp.com/job/1", "")
+
+
+def test_workday_post_retries_on_429(monkeypatch):
+    import job_radar.ingest as ing
+
+    class R:
+        def __init__(self, code):
+            self.status_code, self.headers = code, {"Retry-After": "0"}
+    calls = iter([R(429), R(429), R(200)])
+    monkeypatch.setattr(ing.requests, "post", lambda *a, **k: next(calls))
+    monkeypatch.setattr(ing.time, "sleep", lambda s: None)
+    assert ing._wd_post("https://x", {}).status_code == 200

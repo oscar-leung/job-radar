@@ -110,6 +110,27 @@ def _wd_parts(spec: str) -> tuple[str, str, str]:
     return t, w, site
 
 
+# Every tenant sits behind the same myworkdayjobs.com front door, which answers 429 when too many
+# requests arrive at once. Cap Workday calls across all threads and back off on 429.
+import threading
+import time
+_WD_GATE = threading.BoundedSemaphore(3)
+
+
+def _wd_post(url: str, body: dict, tries: int = 4) -> requests.Response:
+    for attempt in range(tries):
+        with _WD_GATE:
+            r = requests.post(url, json=body, headers={**UA, "Accept": "application/json"}, timeout=TIMEOUT)
+        if r.status_code != 429 or attempt == tries - 1:
+            return r
+        try:
+            wait = float(r.headers.get("Retry-After", ""))
+        except ValueError:
+            wait = 2 ** attempt * 1.5
+        time.sleep(min(wait, 20))
+    return r
+
+
 def fetch_workday(spec: str, terms: list[str] | None = None, per_term: int = 100) -> list[Posting]:
     """Workday's public job-search JSON. Titles and locations only; descriptions are fetched
     later for the few postings that pass the free filters (see hydrate_workday)."""
@@ -119,9 +140,7 @@ def fetch_workday(spec: str, terms: list[str] | None = None, per_term: int = 100
     for term in terms or WORKDAY_SEARCH:
         for offset in range(0, per_term, 20):
             try:
-                r = requests.post(base, json={"appliedFacets": {}, "limit": 20, "offset": offset,
-                                              "searchText": term}, headers={**UA, "Accept": "application/json"},
-                                  timeout=TIMEOUT)
+                r = _wd_post(base, {"appliedFacets": {}, "limit": 20, "offset": offset, "searchText": term})
                 r.raise_for_status()
                 jobs = r.json().get("jobPostings", [])
             except (requests.RequestException, ValueError) as e:
