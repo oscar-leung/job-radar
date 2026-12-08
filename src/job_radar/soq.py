@@ -65,13 +65,16 @@ SOQ_SCHEMA = {
             "keywords_used": {"type": "array", "items": {"type": "string"}},
             "gaps": {"type": "array", "items": {"type": "string"}},
             "filing_notes": {"type": "array", "items": {"type": "string"}},
+            "ai_use_prohibited": {"type": "boolean",
+                                  "description": "true if the posting bans or discourages AI help, or asks for the applicant's own words"},
         },
-        "required": ["prompts", "answers", "keywords_used", "gaps", "filing_notes"],
+        "required": ["prompts", "answers", "keywords_used", "gaps", "filing_notes", "ai_use_prohibited"],
     },
 }
 
 _AI_BAN = re.compile(r"(artificial intelligence|\bAI\b|chatgpt|generative)[^.]{0,160}"
-                     r"(prohibit|not (be )?(used|permitted|allowed)|disqualif|must be (your|the applicant))",
+                     r"(prohibit|refrain|not (be )?(used|permitted|allowed)|disqualif|must be (your|the applicant))"
+                     r"|in your own words|own words",
                      re.I)
 _DUTY = re.compile(r'href="([^"]+)"[^>]*>[^<]*duty statement', re.I)
 
@@ -234,6 +237,7 @@ def run_soq(settings: Settings, limit: int, model: str, judge_model: str, effort
     out_dir.mkdir(parents=True, exist_ok=True)
     for cid, s in soqs.items():
         page_id, company, role, banned = meta[cid]
+        banned = banned or bool(s.get("ai_use_prohibited"))
         lines = soq_markdown(s, audits.get(cid), banned)
         safe = re.sub(r"[^\w-]+", "_", f"{company}_{role}")[:80]
         (out_dir / f"{safe}.md").write_text(f"# {company} — {role}\n\n" + "\n\n".join(lines) + "\n")

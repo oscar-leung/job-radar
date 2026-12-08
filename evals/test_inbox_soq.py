@@ -32,6 +32,8 @@ def test_noreply_addresses_never_get_followups():
 
 def test_ai_ban_detection():
     assert soq.ai_banned("The use of Artificial Intelligence to complete the SOQ is prohibited and may disqualify you.")
+    assert soq.ai_banned("Please refrain from using AI assistance when writing your SOQ.")
+    assert soq.ai_banned("Answer the written response in your own words.")
     assert not soq.ai_banned("Submit a two-page Statement of Qualifications.")
 
 
