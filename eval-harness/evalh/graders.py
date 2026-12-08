@@ -6,15 +6,18 @@ import re
 
 
 def _json(text: str):
+    """Strict: the whole answer must be the JSON object. Code fences or prose count as extra text."""
     t = text.strip()
-    t = re.sub(r"^```(?:json)?\s*|\s*```$", "", t)
+    if t.startswith("```"):
+        raise ValueError("code fences")
     return json.loads(t)
 
 
 def grade_math(out: str, exp: dict) -> tuple[bool, str]:
-    nums = re.findall(r"-?\d[\d,]*\.?\d*", out.replace("$", ""))
-    if not nums:
-        return False, "no number"
+    t = out.strip().rstrip(".")
+    if not re.fullmatch(r"\$?-?\d[\d,]*(\.\d+)?", t):
+        return False, "not only the number (instructions asked for the number alone)"
+    nums = re.findall(r"-?\d[\d,]*\.?\d*", t.replace("$", ""))
     try:
         got = float(nums[-1].replace(",", ""))
     except ValueError:
@@ -58,8 +61,8 @@ def grade_constraints(out: str, exp: dict) -> tuple[bool, str]:
 def grade_extract(out: str, exp: dict) -> tuple[bool, str]:
     try:
         d = _json(out)
-    except ValueError:
-        return False, "not valid JSON"
+    except ValueError as e:
+        return False, "code fences around JSON" if "fences" in str(e) else "not valid JSON"
     for k in ("company", "title", "remote", "salary_min", "salary_max", "min_years"):
         if d.get(k) != exp[k]:
             return False, f"{k}: got {d.get(k)!r}, expected {exp[k]!r}"

@@ -11,7 +11,8 @@ def test_cases_are_seeded_and_balanced():
 
 
 def test_math_grader():
-    assert grade("math", "The answer is $42.50", {"answer": 42.5})[0]
+    assert grade("math", "$42.50", {"answer": 42.5})[0]
+    assert not grade("math", "The answer is $42.50", {"answer": 42.5})[0]   # asked for the number only
     assert not grade("math", "41", {"answer": 42.5})[0]
     assert not grade("math", "I don't know", {"answer": 1})[0]
 
@@ -37,6 +38,7 @@ def test_extract_grader():
     good = dict(exp, tools=["sql", "PYTEST"])
     assert grade("extract", json.dumps(good), exp)[0]
     assert not grade("extract", json.dumps(dict(exp, salary_min=5)), exp)[0]
+    assert not grade("extract", "```json\n" + json.dumps(exp) + "\n```", exp)[0]   # "no other text"
 
 
 def test_every_generated_case_has_a_reachable_pass():

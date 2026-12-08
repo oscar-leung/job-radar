@@ -68,7 +68,7 @@ def main() -> None:
             spend[m] = spend.get(m, 0) + cost(m, res.message.usage)
 
     jreqs = [{"custom_id": f"j{i}", "params": {
-        "model": a.judge, "max_tokens": 300, "system": JUDGE_SYSTEM,
+        "model": a.judge, "max_tokens": 600, "system": JUDGE_SYSTEM,
         "messages": [{"role": "user", "content": f"<instructions>\n{cases[cid].prompt}\n</instructions>\n\n"
                                                  f"<answer>\n{out}\n</answer>"}]}}
         for i, ((m, cid), out) in enumerate(answers.items())]
