@@ -74,6 +74,7 @@ SOQ_SCHEMA = {
 
 _AI_BAN = re.compile(r"(artificial intelligence|\bAI\b|chatgpt|generative)[^.]{0,160}"
                      r"(prohibit|refrain|not (be )?(used|permitted|allowed)|disqualif|must be (your|the applicant))"
+                     r"|(refrain|avoid|do not use|don't use)[^.]{0,40}(\bAI\b|artificial intelligence|chatgpt|generative)"
                      r"|in your own words|own words",
                      re.I)
 _DUTY = re.compile(r'href="([^"]+)"[^>]*>[^<]*duty statement', re.I)
