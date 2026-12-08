@@ -241,6 +241,20 @@ def main() -> None:
     sw.add_argument("--write-notion", action="store_true")
     sw.add_argument("--limit", type=int, default=150)
     sw.add_argument("--model", default="claude-opus-5-5")
+    so = sub.add_parser("soq", help="SOQ drafts for CalCareers rows")
+    so.add_argument("--limit", type=int, default=8)
+    so.add_argument("--model", default="claude-opus-5-5")
+    so.add_argument("--judge", default="claude-opus-5-5")
+    so.add_argument("--effort", choices=["low", "medium", "high", "xhigh", "max"], default="high")
+    so.add_argument("--max-usd", type=float, default=8.0)
+    so.add_argument("--write-notion", action="store_true")
+    al = sub.add_parser("alerts", help="ticket + score every job in job-alert emails (and screen Upwork gigs)")
+    al.add_argument("--days", type=int, default=2)
+    al.add_argument("--max-usd", type=float, default=6.0)
+    al.add_argument("--write-notion", action="store_true")
+    fu = sub.add_parser("followups", help="detect employer replies; draft day-7 follow-ups into Notion")
+    fu.add_argument("--max-send", type=int, default=5)
+    fu.add_argument("--max-usd", type=float, default=3.0)
     a = ap.parse_args()
     settings = Settings()
 
@@ -258,6 +272,18 @@ def main() -> None:
         from .prep import run_prep
         run_prep(settings, a.limit, a.model, a.judge, a.min_score, a.effort, a.max_usd, a.write_notion,
                  revise=not a.no_revise)
+    elif a.cmd == "soq":
+        from .soq import run_soq
+        _clean_env()
+        run_soq(settings, a.limit, a.model, a.judge, a.effort, a.max_usd, a.write_notion)
+    elif a.cmd == "alerts":
+        from .inbox import run_alerts
+        _clean_env()
+        run_alerts(settings, a.days, a.max_usd, a.write_notion)
+    elif a.cmd == "followups":
+        from .inbox import run_followups
+        _clean_env()
+        run_followups(settings, a.max_send, a.max_usd)
     elif a.cmd == "sweep":
         from .sweep import run_sweep
         run_sweep(settings, a.limit, a.model, a.write_notion)

@@ -66,3 +66,6 @@ relevant_work: |
 # Optional. The Notion database the radar writes to. The NOTION_DATABASE_ID environment
 # variable (or GitHub secret) wins when both are set. `python -m job_radar init-notion` prints one.
 notion_database_id: "d2c0fa46a231491cbe754cbf5abf272e"
+# Daily inbox summary is posted as a comment on this page, @mentioning this Notion user.
+notion_dashboard_page: "405d76e3aa8a8156a2c3f56cb36d43bf"
+notion_owner_id: "249d9077-cfd0-4539-b542-ae1bd78291c7"

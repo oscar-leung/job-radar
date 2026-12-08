@@ -63,6 +63,9 @@ jobs:
           else
             python -m job_radar run
           fi
+      - name: SOQ drafts for new state jobs (CalCareers)
+        if: ${{ always() && inputs.dry_run != true }}
+        run: python -m job_radar soq --write-notion --limit 6 --max-usd 6
       - name: Save seen-postings cache
         if: always()
         uses: actions/cache/save@v4

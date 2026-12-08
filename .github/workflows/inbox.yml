@@ -1,0 +1,54 @@
+name: Inbox lanes (job alerts, Upwork screen, replies + follow-up drafts)
+# Runs on the API credit instead of a Claude plan. Reads Gmail over IMAP with a Gmail app password
+# (GMAIL_USER + GMAIL_APP_PASSWORD secrets). Writes to Notion only; never sends email.
+on:
+  schedule:
+    - cron: "12 19 * * *"     # 11:12 AM Pacific: alert sweep (every alert job gets a ticket)
+    - cron: "41 16 * * 1-5"   # 8:41 AM Pacific weekdays: reply tracking + follow-up drafts
+  workflow_dispatch:
+    inputs:
+      lane:
+        description: "alerts | followups | both"
+        default: "both"
+      days:
+        description: "Alert emails from the last N days"
+        default: "2"
+
+jobs:
+  inbox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+      NOTION_DATABASE_ID: ${{ secrets.NOTION_DATABASE_ID }}
+      RESUME_MD: ${{ secrets.RESUME_MD }}
+      GMAIL_USER: ${{ secrets.GMAIL_USER }}
+      GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+      LANE: ${{ inputs.lane || (github.event.schedule == '12 19 * * *' && 'alerts' || 'followups') }}
+    steps:
+      - name: Check Gmail secrets
+        id: gate
+        run: |
+          if [ -z "$GMAIL_USER" ] || [ -z "$GMAIL_APP_PASSWORD" ]; then
+            echo "::warning::GMAIL_USER / GMAIL_APP_PASSWORD not set yet; skipping inbox lanes."; echo "ok=false" >> "$GITHUB_OUTPUT"
+          else echo "ok=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.ok == 'true'
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.ok == 'true'
+        with: { python-version: "3.12" }
+      - run: pip install -e .
+        if: steps.gate.outputs.ok == 'true'
+      - name: Job alerts + Upwork pre-screen
+        if: steps.gate.outputs.ok == 'true' && (env.LANE == 'alerts' || env.LANE == 'both')
+        run: python -m job_radar alerts --write-notion --days ${{ inputs.days || '2' }} --max-usd 6
+      - name: Reply tracking + follow-up drafts
+        if: always() && steps.gate.outputs.ok == 'true' && (env.LANE == 'followups' || env.LANE == 'both')
+        run: python -m job_radar followups --max-send 5 --max-usd 3
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.gate.outputs.ok == 'true'
+        with:
+          name: inbox-report
+          path: costs.csv
+          retention-days: 30

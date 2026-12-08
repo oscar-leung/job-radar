@@ -38,6 +38,8 @@ class Profile:
     title_exclude: list[str] | None = None
     location_include: list[str] | None = None
     notion_database_id: str = ""
+    notion_dashboard_page: str = ""   # page that gets the daily summary comment
+    notion_owner_id: str = ""         # Notion user to @mention so the comment reaches their phone
 
     @property
     def locations(self) -> list[str]:
@@ -77,7 +79,8 @@ def load_profile(path: Path | None = None) -> Profile:
         return Profile()
     raw = yaml.safe_load(path.read_text()) or {}
     kw = {}
-    for k in ("name", "home", "work_country", "lane_guidance", "relevant_work", "notion_database_id"):
+    for k in ("name", "home", "work_country", "lane_guidance", "relevant_work", "notion_database_id",
+              "notion_dashboard_page", "notion_owner_id"):
         if raw.get(k):
             kw[k] = str(raw[k])
     for k in ("in_area", "global_remote_ok_lanes", "lanes", "resume_versions"):
