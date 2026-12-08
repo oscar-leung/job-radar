@@ -21,6 +21,10 @@ eval suite measures scoring accuracy against hand labels and checks bullets for 
 - `src/job_radar/notion_out.py` — tracker column mapping, dedupe on External ID, `init-notion` bootstrap
 - `src/job_radar/cost.py` — per-call cost + hard per-run budget
 - `src/job_radar/sweep.py` — Batch API cover-note drafts for the backlog
+- `src/job_radar/soq.py` — CalCareers SOQ drafts (duty statement + judge), daily after the Radar
+- `src/job_radar/inbox.py` — Gmail over IMAP: job-alert tickets, Upwork pre-screen, reply tracking, follow-up drafts (never sends)
+- `src/job_radar/web_watch.py` — Claude web search for boards with no public API (CalCareers, DWR, local employers)
+- `eval-harness/` — standalone LLM-judge reliability harness (code-graded truth vs judge)
 - `evals/` — offline unit tests, live eval, model comparison, labeling helper
 
 ## Rules (do not break)
