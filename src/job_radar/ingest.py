@@ -186,6 +186,17 @@ FETCHERS = {"greenhouse": fetch_greenhouse, "lever": fetch_lever, "ashby": fetch
             "workday": fetch_workday}
 
 
+def workday_shard(specs: list[str], today=None) -> list[str]:
+    """Workday rate-limits by IP, so check 1/N of the tenants each day (each one every N days).
+    RADAR_WORKDAY_SHARDS=1 checks all of them every day."""
+    import datetime as _dt
+    import os
+    import zlib
+    n = max(1, int(os.getenv("RADAR_WORKDAY_SHARDS", "3")))
+    day = (today or _dt.date.today()).toordinal() % n
+    return [s for s in specs if zlib.crc32(s.split("|")[0].encode()) % n == day]
+
+
 def fetch_all(companies: dict[str, list[str]]) -> list[Posting]:
     """Fetch every board in parallel (Workday tenants take ~15 s each)."""
     from concurrent.futures import ThreadPoolExecutor
@@ -195,6 +206,8 @@ def fetch_all(companies: dict[str, list[str]]) -> list[Posting]:
         if not fetch:
             log.warning("unknown ATS %r in companies.yaml", ats)
             continue
+        if ats == "workday":
+            slugs = workday_shard(slugs or [])
         jobs += [(ats, fetch, slug) for slug in slugs or []]
 
     def one(job):

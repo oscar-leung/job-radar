@@ -31,3 +31,11 @@ def test_workday_post_retries_on_429(monkeypatch):
     monkeypatch.setattr(ing.requests, "post", lambda *a, **k: next(calls))
     monkeypatch.setattr(ing.time, "sleep", lambda s: None)
     assert ing._wd_post("https://x", {}).status_code == 200
+
+
+def test_workday_shards_cover_every_tenant_once():
+    import datetime as dt
+    from job_radar.ingest import workday_shard
+    specs = [f"t{i}|wd1|Site" for i in range(60)]
+    days = [workday_shard(specs, dt.date(2026, 12, d)) for d in (8, 9, 10)]
+    assert sorted(sum(days, [])) == sorted(specs)
