@@ -139,6 +139,26 @@ def soq_markdown(soq: dict, audit: dict | None, banned: bool) -> list[str]:
     return out
 
 
+def has_soq(tracker, page_id: str) -> bool:
+    """True if the page already holds any SOQ (ours or one drafted by hand / another lane)."""
+    from .notion_out import _request, API
+    cursor = None
+    while True:
+        url = f"{API}/blocks/{page_id}/children?page_size=100" + (f"&start_cursor={cursor}" if cursor else "")
+        data = _request("GET", url, headers=tracker.h).json()
+        for b in data.get("results", []):
+            t = b.get("type", "")
+            if t.startswith("heading_") or t in ("paragraph", "toggle", "callout"):
+                txt = "".join(x.get("plain_text", "") for x in b.get(t, {}).get("rich_text", []))
+                if re.search(r"\bSOQ\b|statement of qualifications", txt, re.I):
+                    return True
+            if t == "child_page" and re.search(r"\bSOQ\b", b["child_page"].get("title", ""), re.I):
+                return True
+        if not data.get("has_more"):
+            return False
+        cursor = data["next_cursor"]
+
+
 def run_soq(settings: Settings, limit: int, model: str, judge_model: str, effort: str | None,
             max_usd: float, write_notion: bool) -> None:
     import anthropic
@@ -148,9 +168,8 @@ def run_soq(settings: Settings, limit: int, model: str, judge_model: str, effort
     tracker = NotionTracker(settings.notion_token, settings.notion_database_id)
     rows = tracker._query_all({"and": [
         {"property": "Source Platform", "select": {"equals": "CalCareers"}},
-        {"or": [{"property": "Status", "select": {"equals": "Not Applied"}},
-                {"property": "Status", "select": {"equals": "Drafting"}}]},
-        {"property": "JD URL", "url": {"is_not_empty": True}},
+        {"property": "Status", "select": {"equals": "Not Applied"}},   # Drafting = SOQ already in progress
+        {"property": "JD URL", "url": {"contains": "calcareers.ca.gov"}},
     ]})
     rows.sort(key=lambda r: r.get("created_time", ""), reverse=True)
 
@@ -162,7 +181,7 @@ def run_soq(settings: Settings, limit: int, model: str, judge_model: str, effort
     for r in rows:
         if len(reqs) >= limit:
             break
-        if tracker.has_heading(r["id"], HEADING):
+        if has_soq(tracker, r["id"]):
             continue
         url = r["properties"]["JD URL"].get("url") or ""
         posting, duty = fetch_posting(url)
