@@ -1,0 +1,9 @@
+[project]
+name = "evalh"
+version = "0.1.0"
+description = "Grade LLM outputs with code checks and an LLM judge, and measure the judge"
+requires-python = ">=3.10"
+dependencies = ["anthropic>=0.40"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

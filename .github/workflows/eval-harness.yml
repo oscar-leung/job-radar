@@ -1,0 +1,31 @@
+name: LLM eval harness
+on:
+  push:
+    paths: ["eval-harness/**"]
+  workflow_dispatch:
+    inputs:
+      n:
+        description: "Cases per task family"
+        default: "30"
+      models:
+        description: "Models under test"
+        default: "claude-haiku-5-5 claude-sonnet-5-5 claude-opus-5-5"
+
+jobs:
+  harness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults: { run: { working-directory: eval-harness } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e . pytest
+      - run: pytest -q
+      - name: Run models + judge (Batch API, half price)
+        if: github.event_name == 'workflow_dispatch'
+        env: { ANTHROPIC_API_KEY: "${{ secrets.ANTHROPIC_API_KEY }}" }
+        run: python -m evalh.run --n ${{ inputs.n }} --models ${{ inputs.models }}
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
+        with: { name: harness-results, path: eval-harness/results/, retention-days: 90 }
