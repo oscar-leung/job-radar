@@ -21,5 +21,27 @@ python -m evalh.run --n 30      # 90 cases x 3 models + judge, via the Batch API
 ```
 Results land in `results/` (raw JSON per run, plus `REPORT.md`).
 
-## Results
-See `results/REPORT.md` for the latest real run.
+## Results (Dec 8, 2026: 90 cases x 3 models, Opus judge, Batch API, about $1.80 total)
+
+Strict grading: "reply with only the number" means the number alone, and "JSON only, no other text" means no code fences.
+
+| Model | constraints | extract | math | all |
+|---|---|---|---|---|
+| Haiku 5.5 | 97% | 100% | 90% | 96% |
+| Sonnet 5.5 | 97% | 100% | 0% | 66% |
+| Opus 5.5 | 100% | 40% | 100% | 80% |
+
+The model answers were nearly always *correct*. They failed on *format*: Sonnet showed its work
+on every "number only" math question, and Opus wrapped "JSON only" answers in code fences 60% of the time.
+The smallest model followed format instructions best.
+
+**The LLM judge agreed with the code graders on 99% of 265 outputs**: 1 false pass (it called
+code fences "only formatting") and 2 false fails.
+
+### What the first run taught me
+My first graders were too lenient: they stripped code fences and pulled the number out of a worked answer.
+On that run the judge "disagreed" with the graders 18% of the time. When I read its 46 rejections,
+the judge was right almost every time. The answers broke the instructions, and my graders had missed it.
+After I made the graders strict, agreement went to 99%. So I treat judge disagreement as a signal to
+audit the grader, not only the judge. Both runs are in `results/` (`2026-12-08_2255.json` lenient,
+`2026-12-08_2306.json` strict).

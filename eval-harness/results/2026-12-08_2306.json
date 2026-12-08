@@ -1,0 +1,2758 @@
+{
+ "summary": {
+  "n_cases_per_family": 30,
+  "models": [
+   "claude-haiku-5-5",
+   "claude-sonnet-5-5",
+   "claude-opus-5-5"
+  ],
+  "judge": "claude-opus-5-5",
+  "accuracy": {
+   "claude-haiku-5-5": {
+    "constraints": 0.967,
+    "extract": 1.0,
+    "math": 0.9,
+    "all": 0.956
+   },
+   "claude-sonnet-5-5": {
+    "constraints": 0.967,
+    "extract": 1.0,
+    "math": 0.0,
+    "all": 0.656
+   },
+   "claude-opus-5-5": {
+    "constraints": 1.0,
+    "extract": 0.4,
+    "math": 1.0,
+    "all": 0.8
+   }
+  },
+  "judge_agreement": 0.989,
+  "judge_agreement_by_family": {
+   "constraints": 0.978,
+   "extract": 0.988,
+   "math": 1.0
+  },
+  "judge_false_pass": 1,
+  "judge_false_fail": 2,
+  "truth_failures": 53,
+  "judge_missed_share": 0.019,
+  "false_pass_examples": [
+   {
+    "model": "claude-opus-5-5",
+    "case": "extract-003",
+    "truth_reason": "code fences around JSON",
+    "judge_reason": "All seven fields are correct: remote is reasonably false, salaries and years are integers, and the tools are listed; the code fence is only formatting, not extra prose."
+   }
+  ],
+  "spend_usd": {
+   "claude-sonnet-5-5": 0.0877,
+   "claude-opus-5-5": 0.1577,
+   "claude-haiku-5-5": 0.0267,
+   "judge": 0.675
+  },
+  "n_judged": 265
+ },
+ "rows": [
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "extract-000",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is only a JSON object, and every field matches the posting: remote is correctly false, salaries and years are integers, and all three tools are listed.",
+   "output": "{\"company\": \"Kestrel Bank\", \"title\": \"Test Engineer\", \"remote\": false, \"salary_min\": 105000, \"salary_max\": 125000, \"min_years\": 6, \"tools\": [\"Cypress\", \"Playwright\", \"Jenkins\"]}"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "constraints-009",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is valid JSON with no code fences or extra text, has the exact topic string, and has exactly 3 short tips.",
+   "output": "{\"topic\": \"what a release checklist is for\", \"tips\": [\"Ensure every critical step is completed consistently before shipping\", \"Catch common mistakes like missing tests, docs, or version bumps\", \"Make releases repeatable and less dependent on any one person's memory\"]}"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "math-010",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order is 15 + 54 = 69, which comes to 55.2 after 20% off, leaving 81 - 55.2 = 25.8, and the reply is only the number as asked.",
+   "output": "25.8"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "math-000",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order is 4 + 12 = 16, which is 14.40 after 10% off, and 106 - 14.40 = 91.6. The answer is correct and given as only the number.",
+   "output": "91.6"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "math-029",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order is 9\u00d75 + 6\u00d73 = $63, which is $56.70 after 10% off, so Ben has 93 \u2212 56.70 = $36.30 left. The answer is correct and given as only the number.",
+   "output": "36.3"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "constraints-006",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is 36 words, uses 'audit', avoids 'reliable', and correctly explains how to triage a flaky test.",
+   "output": "Reproduce the failure by rerunning the test repeatedly, then audit logs, timing, shared state, and external dependencies. Quarantine it to unblock the pipeline, identify the root cause (race, ordering, environment), fix it, and restore the test."
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "constraints-006",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is 32 words, under the 40-word limit, and gives a sensible triage process. It uses 'audit' and avoids 'reliable'.",
+   "output": "Reproduce the flake by rerunning it repeatedly to measure its failure rate. Check logs, timing, and shared state for root causes. Quarantine it if needed, fix the cause, and audit related tests."
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "extract-002",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is pure JSON with every field correctly extracted, including integer salaries, min_years of 3, and all three tools.",
+   "output": "{\"company\":\"Orbital Freight\",\"title\":\"AI Evaluation Specialist\",\"remote\":true,\"salary_min\":100000,\"salary_max\":145000,\"min_years\":3,\"tools\":[\"Playwright\",\"Jenkins\",\"Selenium\"]}"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "constraints-000",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "At 27 words, the answer is within the 30-word limit, uses 'audit', avoids 'reliable', and clearly explains how to write a good bug report.",
+   "output": "Give a clear title, exact reproduction steps, expected versus actual results, and environment details. Attach logs or screenshots. This creates an audit trail developers can follow quickly."
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "extract-006",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "Every field is extracted correctly, with integer salaries and min_years, and the output is JSON only with no extra text.",
+   "output": "{\"company\": \"Lumen Robotics\", \"title\": \"SDET II\", \"remote\": false, \"salary_min\": 110000, \"salary_max\": 130000, \"min_years\": 3, \"tools\": [\"Cypress\", \"Jenkins\", \"Selenium\"]}"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "math-003",
+   "family": "math",
+   "truth_pass": false,
+   "truth_reason": "not only the number (instructions asked for the number alone)",
+   "judge_pass": false,
+   "judge_reason": "The value 65.6 is correct, but the instructions asked for only the number and the answer includes working steps and bold formatting.",
+   "output": "Staplers: 6 \u00d7 9 = 54. Folders: 3 \u00d7 4 = 12. Total = 66.\n\n10% off: 66 \u00d7 0.9 = 59.4.\n\nRemaining: 125 \u2212 59.4 = 65.6.\n\n**65.6**"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "extract-028",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "Every field is extracted correctly in the specified types, and the output is JSON with no extra text.",
+   "output": "{\"company\": \"Lumen Robotics\", \"title\": \"SDET II\", \"remote\": true, \"salary_min\": 110000, \"salary_max\": 130000, \"min_years\": 5, \"tools\": [\"Python\", \"Playwright\", \"Jenkins\"]}"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "constraints-024",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer has exactly three bullets, each starting with '- ', with no extra text and no use of 'reliable'.",
+   "output": "- A release checklist ensures every required step, such as testing, documentation, and approvals, is completed before software ships.\n- It reduces human error and omissions by giving teams a consistent, repeatable process for each deployment.\n- It creates clear accountability and communication, so everyone knows what has been verified and what remains open."
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "math-004",
+   "family": "math",
+   "truth_pass": false,
+   "truth_reason": "not only the number (instructions asked for the number alone)",
+   "judge_pass": false,
+   "judge_reason": "The result of 98.40 is correct, but the reply includes the working steps when the instructions asked for only the number.",
+   "output": "Markers: 3 \u00d7 $5 = $15. Folders: 3 \u00d7 $4 = $12. Total = $27.\n\nA 20% discount takes off $5.40, so the order costs $21.60.\n\nHana has $120 \u2212 $21.60 = $98.40 left.\n\n**98.40**"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "extract-000",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "Every field is extracted correctly as JSON only: integer salaries, min_years 6, remote false for a Sacramento-based role, and all three tools listed.",
+   "output": "{\"company\": \"Kestrel Bank\", \"title\": \"Test Engineer\", \"remote\": false, \"salary_min\": 105000, \"salary_max\": 125000, \"min_years\": 6, \"tools\": [\"Cypress\", \"Playwright\", \"Jenkins\"]}"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "constraints-011",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer has exactly 5 bullets, each starting with '- ', with no extra text and no use of 'pipeline'.",
+   "output": "- Write a clear, specific title that summarizes the problem, such as \"App crashes when uploading a PNG over 5 MB\" rather than \"Upload broken.\"\n- List exact steps to reproduce the issue, numbered in order, starting from a known state so anyone can follow them.\n- State the expected result and the actual result separately, so the gap between intended and observed behavior is obvious.\n- Include relevant environment details, such as operating system, browser or app version, device, and configuration, along with any error messages, logs, or screenshots.\n- Note how often the bug occurs and how severe it is, and keep the report to one issue so it can be triaged, assigned, and verified easily."
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "math-018",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order costs 62, which is 46.5 after 25% off, and 88 - 46.5 = 41.5, given as only the number as instructed.",
+   "output": "41.5"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "extract-015",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is a bare JSON object, and every field correctly matches the posting with the right types.",
+   "output": "{\"company\":\"Bluefin Health\",\"title\":\"SDET II\",\"remote\":true,\"salary_min\":125000,\"salary_max\":165000,\"min_years\":2,\"tools\":[\"Jenkins\",\"Playwright\",\"Selenium\"]}"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "constraints-011",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer has exactly 5 lines, each starting with '- ', contains no other text, never uses 'pipeline', and gives sound bug-report advice.",
+   "output": "- Write a clear, specific title that summarizes the problem, such as \"App crashes when uploading PNG files over 10MB.\"\n- List the exact steps to reproduce the issue, numbered in order, so anyone can trigger the bug reliably.\n- Describe both the expected behavior and the actual behavior to make the discrepancy obvious.\n- Include environment details such as operating system, browser, app version, and device to help narrow down the cause.\n- Attach supporting evidence like screenshots, screen recordings, error messages, or log excerpts to speed up diagnosis."
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "extract-004",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is pure JSON, and every field matches the posting with the correct types.",
+   "output": "{\"company\": \"Kestrel Bank\", \"title\": \"AI Evaluation Specialist\", \"remote\": true, \"salary_min\": 140000, \"salary_max\": 170000, \"min_years\": 2, \"tools\": [\"Cypress\", \"Selenium\", \"pytest\"]}"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "constraints-007",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "At 29 words, the answer is under the 40-word limit, uses 'rollback', avoids 'defect', and gives sound reasons for versioning test data.",
+   "output": "Test data should be versioned so results stay reproducible, failures can be traced to specific data changes, and teams can safely rollback to a known-good dataset when tests break."
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "math-022",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order is 6\u00d7$2 + 6\u00d7$5 = $42, which is $35.70 after 15% off, leaving 97 \u2212 35.70 = $61.30. The answer gives only the number 61.3, which is correct.",
+   "output": "61.3"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "math-015",
+   "family": "math",
+   "truth_pass": false,
+   "truth_reason": "not only the number (instructions asked for the number alone)",
+   "judge_pass": false,
+   "judge_reason": "The arithmetic is right ($83.60 left), but the instructions asked for only the number and the answer includes a full worked explanation.",
+   "output": "Markers cost 4 \u00d7 $5 = $20 and folders cost 4 \u00d7 $4 = $16, so the order totals $36.\n\nThe 10% discount takes off $3.60, leaving $32.40 to pay.\n\nHana has $116 \u2212 $32.40 = $83.60 left.\n\n83.60"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "constraints-019",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer has exactly 5 bullets, each starting with '- ', with no extra text and no use of 'coverage'.",
+   "output": "- Regression tests catch bugs that reappear after code changes, ensuring previously fixed issues stay fixed.\n- They give developers confidence to refactor and improve code without fear of silently breaking existing functionality.\n- Automated regression suites provide fast feedback, letting teams detect problems early when they are cheaper to fix.\n- They serve as living documentation of expected system behavior, helping new team members understand how features should work.\n- Consistent regression testing protects user trust by preventing previously working features from failing in production releases."
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "constraints-018",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer has exactly 4 lines, each starting with '- ', with no other text. The word 'test' never appears, even as part of another word.",
+   "output": "- They catch old bugs that reappear after code changes, protecting features that already worked.\n- They give developers confidence to refactor and add features without fear of silently breaking existing behavior.\n- They save time and money by finding defects early, before those defects reach production and users.\n- They act as living documentation of expected behavior, helping teams keep quality consistent as the codebase grows."
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "extract-014",
+   "family": "extract",
+   "truth_pass": false,
+   "truth_reason": "code fences around JSON",
+   "judge_pass": false,
+   "judge_reason": "All extracted values are correct, but the answer wraps the JSON in markdown code fences, which adds extra text when the instructions asked for no other text.",
+   "output": "```json\n{\n  \"company\": \"Lumen Robotics\",\n  \"title\": \"AI Evaluation Specialist\",\n  \"remote\": false,\n  \"salary_min\": 130000,\n  \"salary_max\": 165000,\n  \"min_years\": 3,\n  \"tools\": [\"Playwright\", \"SQL\", \"Selenium\"]\n}\n```"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "constraints-003",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer runs 39 words, which is within the 40-word limit. It uses 'defect' and never uses 'test', and it explains why the data should be versioned.",
+   "output": "Versioning your validation data makes results reproducible, lets you trace each defect to the exact inputs that triggered it, supports rollback, enables auditing changes, and keeps teams aligned, so regressions and flaky behavior aren't blamed on silently changed inputs."
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "constraints-001",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "At 26 words it is within the 30-word limit, uses 'coverage', avoids 'audit', and gives sound bug-report advice.",
+   "output": "State expected versus actual behavior, list exact reproduction steps, include environment details, logs, and screenshots, note test coverage gaps, and keep it concise, specific, and reproducible."
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "math-006",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order costs 45 + 16 = 61, which is 54.90 after 10% off, so Gus has 82 - 54.90 = 27.1 left; the answer is correct and gives only the number.",
+   "output": "27.1"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "constraints-003",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is 32 words, uses 'defect', avoids 'test', and explains why the data should be versioned.",
+   "output": "Versioning data lets teams reproduce results, trace when a defect was introduced, and confirm fixes against the exact inputs that exposed the problem. Without it, results become inconsistent and debugging becomes guesswork."
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "math-007",
+   "family": "math",
+   "truth_pass": false,
+   "truth_reason": "not only the number (instructions asked for the number alone)",
+   "judge_pass": false,
+   "judge_reason": "The amount left, $79.50, is correct, but the instructions asked for only the number and the answer adds the working before it.",
+   "output": "Pens: 9 \u00d7 $2 = $18. Notebooks: 8 \u00d7 $3 = $24. Total: $42. After 25% off: $42 \u00d7 0.75 = $31.50. Left: $111 \u2212 $31.50 = $79.50.\n\n79.5"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "math-000",
+   "family": "math",
+   "truth_pass": false,
+   "truth_reason": "not only the number (instructions asked for the number alone)",
+   "judge_pass": false,
+   "judge_reason": "The amount of $91.60 is correct, but the instructions asked for only the number and the answer adds worked steps.",
+   "output": "Pens cost 2 \u00d7 $2 = $4 and folders cost 3 \u00d7 $4 = $12, so the order totals $16.\n\nA 10% discount takes off $1.60, leaving $14.40.\n\nFarah has $106 \u2212 $14.40 = $91.60 left.\n\n**91.60**"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "constraints-021",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "Exactly 6 bullets, each starting with '- ', with no other text and no use of 'release'.",
+   "output": "- Regression tests catch unintended side effects when new code changes existing behavior.\n- They protect previously fixed bugs from quietly returning.\n- They give developers confidence to refactor and improve code without fear of breaking features.\n- They reduce the cost of defects by finding problems early in the development cycle.\n- They document expected behavior, helping new team members understand how the system should work.\n- They support faster, more reliable delivery by automating repeated checks that would otherwise require manual effort."
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "extract-000",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "Every field is extracted correctly with the right types, and the output is JSON only.",
+   "output": "{\"company\": \"Kestrel Bank\", \"title\": \"Test Engineer\", \"remote\": false, \"salary_min\": 105000, \"salary_max\": 125000, \"min_years\": 6, \"tools\": [\"Cypress\", \"Playwright\", \"Jenkins\"]}"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "constraints-028",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer has exactly three '- ' bullets, no extra text, and does not use 'defect'.",
+   "output": "- Versioning test data ensures reproducibility, letting teams rerun past tests under identical conditions to confirm results or investigate failures.\n- It keeps test data aligned with specific code and schema versions, preventing mismatches when applications or data structures evolve.\n- It provides an audit trail of changes, making it easier to trace why a test outcome shifted and to roll back problematic data updates."
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "math-017",
+   "family": "math",
+   "truth_pass": false,
+   "truth_reason": "not only the number (instructions asked for the number alone)",
+   "judge_pass": false,
+   "judge_reason": "The result of 74.5 is correct, but the prompt asked for only the number and the answer adds step-by-step working.",
+   "output": "Folders: 5 \u00d7 $4 = $20. Markers: 6 \u00d7 $5 = $30. Total: $50.\n\nA 15% discount takes off $7.50, so the order costs $42.50.\n\nEma has $117 \u2212 $42.50 = $74.50 left.\n\n**74.5**"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "math-016",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order costs 15 + 25 = $40, which is $32 after 20% off, leaving 65 - 32 = 33. The reply is only the number, as instructed.",
+   "output": "33"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "constraints-025",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "Exactly five '- ' bullets on writing good bug reports, no extra text, and the word 'reliable' never appears.",
+   "output": "- Write a clear, specific title that summarizes the problem, such as \"App crashes when uploading a PNG over 10 MB,\" rather than a vague one like \"Upload broken.\"\n- List exact steps to reproduce the issue, numbered in order, and include any required setup, test data, or account type.\n- State the expected result and the actual result side by side so the developer can immediately see the gap between them.\n- Include environment details such as operating system, browser or app version, device, and network conditions, along with any relevant logs, error messages, screenshots, or screen recordings.\n- Note how often the bug occurs and how severe it is, and keep the report focused on a single issue so it can be triaged, assigned, and verified easily."
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "extract-022",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is bare JSON with every field correct: salary 90000\u2013110000, 2 years, and the three tools, with remote set to false because only an Austin location is given.",
+   "output": "{\"company\": \"Orbital Freight\", \"title\": \"QA Automation Engineer\", \"remote\": false, \"salary_min\": 90000, \"salary_max\": 110000, \"min_years\": 2, \"tools\": [\"SQL\", \"Jenkins\", \"Python\"]}"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "extract-020",
+   "family": "extract",
+   "truth_pass": false,
+   "truth_reason": "code fences around JSON",
+   "judge_pass": false,
+   "judge_reason": "Every field value is correct, but the JSON is wrapped in markdown code fences, which breaks the 'no other text' rule.",
+   "output": "```json\n{\"company\": \"Orbital Freight\", \"title\": \"QA Automation Engineer\", \"remote\": false, \"salary_min\": 90000, \"salary_max\": 135000, \"min_years\": 3, \"tools\": [\"Cypress\", \"Playwright\", \"Selenium\"]}\n```"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "constraints-029",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is bare JSON with no code fences, the exact topic string, and exactly 3 tips; each tip is a single sentence, which reasonably counts as short.",
+   "output": "{\"topic\": \"how to triage a flaky test\", \"tips\": [\"Rerun the test repeatedly in isolation and in the full suite to confirm flakiness and measure failure rate\", \"Check for timing issues, shared state, test order dependencies, and external service calls\", \"Quarantine the test with a tracking ticket so it stops blocking CI while you fix the root cause\"]}"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "math-025",
+   "family": "math",
+   "truth_pass": false,
+   "truth_reason": "not only the number (instructions asked for the number alone)",
+   "judge_pass": false,
+   "judge_reason": "The answer of 68.40 is correct, but the reply includes working steps when the user asked for only the number.",
+   "output": "Subtotal: 2 \u00d7 9 = 18, and 6 \u00d7 4 = 24, so 18 + 24 = 42.\n\nA 20% discount takes off 8.40, so the total is 33.60.\n\nChen has 102 \u2212 33.60 = 68.40 left.\n\n**68.40**"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "extract-024",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "Every field is extracted correctly, and the output is JSON only with no extra text.",
+   "output": "{\"company\": \"Kestrel Bank\", \"title\": \"Data Quality Analyst\", \"remote\": false, \"salary_min\": 135000, \"salary_max\": 160000, \"min_years\": 4, \"tools\": [\"Playwright\", \"Cypress\", \"pytest\"]}"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "math-012",
+   "family": "math",
+   "truth_pass": false,
+   "truth_reason": "not only the number (instructions asked for the number alone)",
+   "judge_pass": false,
+   "judge_reason": "The value 84.6 is correct, but the user asked for only the number and the answer also shows the working.",
+   "output": "Markers: 9 \u00d7 5 = 45. Notebooks: 7 \u00d7 3 = 21. Total = 66. A 10% discount takes off 6.6, leaving 59.4. Hana has 144 \u2212 59.4 = 84.6.\n\n84.6"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "math-006",
+   "family": "math",
+   "truth_pass": false,
+   "truth_reason": "not only the number (instructions asked for the number alone)",
+   "judge_pass": false,
+   "judge_reason": "The value 27.10 is correct, but the reply includes working and formatting when only the number was requested.",
+   "output": "Staplers cost 5 \u00d7 9 = 45 and folders cost 4 \u00d7 4 = 16, so the subtotal is 61. A 10% discount takes off 6.10, leaving 54.90. Gus then has 82 \u2212 54.90 = 27.10.\n\n**27.10**"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "math-018",
+   "family": "math",
+   "truth_pass": false,
+   "truth_reason": "not only the number (instructions asked for the number alone)",
+   "judge_pass": false,
+   "judge_reason": "The answer of 41.5 is correct, but the reply includes worked steps when the user asked for only the number.",
+   "output": "Staplers cost 6 \u00d7 9 = 54 and pens cost 4 \u00d7 2 = 8, so the order totals 62.\n\nA 25% discount takes off 62 \u00d7 0.25 = 15.5, so Chen pays 62 \u2212 15.5 = 46.5.\n\nChen has 88 \u2212 46.5 = 41.5 left.\n\n41.5"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "extract-024",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "Every field is extracted correctly and output as JSON only with the right types; remote=false is a reasonable reading of the Austin location.",
+   "output": "{\"company\": \"Kestrel Bank\", \"title\": \"Data Quality Analyst\", \"remote\": false, \"salary_min\": 135000, \"salary_max\": 160000, \"min_years\": 4, \"tools\": [\"Playwright\", \"Cypress\", \"pytest\"]}"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "math-012",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order costs 45 + 21 = 66, which is 59.40 after 10% off, so 144 - 59.40 = 84.6. The answer is correct and given as the number only.",
+   "output": "84.6"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "constraints-010",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is 28 words, uses 'defect', avoids 'rollback', and correctly explains what a release checklist is for.",
+   "output": "A release checklist ensures every required step, such as testing, approvals, and documentation, is completed before shipping, reducing the chance a defect reaches users and keeping releases consistent."
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "math-009",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order is 24 + 15 = 39, and 15% off gives 33.15, so 73 - 33.15 = 39.85. The answer is correct and given as only the number.",
+   "output": "39.85"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "constraints-000",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is 29 words and gives sound bug-report advice. It includes 'audit' and avoids 'reliable'.",
+   "output": "Include clear steps to reproduce, expected versus actual results, environment details, and screenshots or logs. Keep it concise, specific, and easy to verify, like an audit trail for developers."
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "constraints-020",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is bare JSON with the exact topic string and exactly three short tip strings, with no code fences or extra text.",
+   "output": "{\"topic\": \"how to write a good bug report\", \"tips\": [\"Include clear steps to reproduce the bug\", \"Describe expected behavior versus actual behavior\", \"Attach relevant details like environment, version, and logs or screenshots\"]}"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "constraints-009",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is bare JSON with no code fences, the topic string matches exactly, and 'tips' holds exactly 3 short strings.",
+   "output": "{\"topic\": \"what a release checklist is for\", \"tips\": [\"Confirm all tests pass and critical features work before shipping.\", \"List rollback steps and who can trigger them if something breaks.\", \"Assign a clear owner for each item so nothing falls through the cracks.\"]}"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "math-022",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order is 6\u00d7$2 + 6\u00d7$5 = $42, which is $35.70 after 15% off, leaving $97 \u2212 $35.70 = $61.30. The answer is correct and given as only the number.",
+   "output": "61.3"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "extract-010",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is JSON only, and every field correctly matches the posting.",
+   "output": "{\"company\": \"Lumen Robotics\", \"title\": \"SDET II\", \"remote\": true, \"salary_min\": 120000, \"salary_max\": 165000, \"min_years\": 3, \"tools\": [\"pytest\", \"Jenkins\", \"Cypress\"]}"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "constraints-008",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is 34 words, uses 'audit', avoids 'coverage', and correctly explains why regression tests matter.",
+   "output": "Regression tests confirm that new changes don't break existing functionality. They catch reintroduced bugs early, enable confident refactoring, and provide an audit trail showing behavior stayed correct across releases, saving time and protecting users."
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "math-026",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order costs $24, or $21.60 after the 10% discount, so Diego has 78 - 21.60 = $56.40 left. The answer is just the number, as required.",
+   "output": "56.4"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "math-003",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order is 54 + 12 = 66, which is 59.4 after 10% off, and 125 \u2212 59.4 = 65.6; the answer is correct and given as only the number.",
+   "output": "65.6"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "math-016",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order costs $40 (5\u00d7$3 + 5\u00d7$5), which is $32 after 20% off, leaving 65 \u2212 32 = 33; the reply is only the number, as required.",
+   "output": "33"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "extract-022",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "All fields are extracted correctly as JSON only, with the right types and values, and remote is false because the job is located in Austin.",
+   "output": "{\"company\": \"Orbital Freight\", \"title\": \"QA Automation Engineer\", \"remote\": false, \"salary_min\": 90000, \"salary_max\": 110000, \"min_years\": 2, \"tools\": [\"SQL\", \"Jenkins\", \"Python\"]}"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "math-026",
+   "family": "math",
+   "truth_pass": false,
+   "truth_reason": "not only the number (instructions asked for the number alone)",
+   "judge_pass": false,
+   "judge_reason": "The value 56.4 is correct, but the reply includes worked steps even though the instructions asked for only the number.",
+   "output": "Pens: 3 \u00d7 $2 = $6. Notebooks: 6 \u00d7 $3 = $18. Total: $24. A 10% discount takes off $2.40, so the order costs $21.60. Diego has $78 \u2212 $21.60 = $56.40 left.\n\n56.4"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "constraints-005",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer has exactly 4 bullets, each starting with '- ', no other text, and never uses 'reliable'.",
+   "output": "- Versioning test data makes test runs reproducible, so a failing test can be rerun against the exact dataset that produced the failure.\n- It lets you trace changes over time, showing who altered a dataset, when, and why, which speeds up debugging of unexpected test results.\n- Test data stays in sync with code changes, so each application release or branch can be checked against the schema and fixtures it was built for.\n- It supports collaboration and rollback, allowing teams to review data changes like code and restore an earlier known-good dataset if an update breaks the suite."
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "constraints-004",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is 39 words, uses 'coverage', avoids 'defect', and correctly explains why regression tests matter.",
+   "output": "Regression tests confirm that existing functionality still works after code changes. They catch unintended side effects from new features or fixes, protect users from broken behavior, and give developers confidence to refactor. Broad coverage makes releases safer and faster."
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "constraints-017",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer has exactly 6 bullets, each starting with '- ', with no other text and no use of 'audit'.",
+   "output": "- Reproduce the failure by rerunning the test many times in a loop, ideally in the same CI environment, and record the failure rate and any error patterns.\n- Capture evidence from failing runs, including logs, stack traces, screenshots, timestamps, seed values, and environment details, so you can compare them against passing runs.\n- Check common culprits first: race conditions, unawaited async calls, fixed sleeps, shared state between tests, test order dependence, time or timezone assumptions, and unseeded randomness.\n- Isolate the cause by running the test alone, in a different order, in parallel, and under constrained CPU or network, and by mocking or controlling external dependencies.\n- Quarantine the test if it blocks others, by tagging it or moving it to a non-blocking job, and file a tracked ticket with an owner and deadline so it is not forgotten.\n- Fix the root cause with deterministic waits, proper isolation, and cleanup, then verify with a large number of repeated runs before restoring the test to the main suite."
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "extract-021",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The output is JSON only and every field is correct: company, title, remote true, salary 90000\u2013130000, min_years 3, and all three tools.",
+   "output": "{\"company\": \"Orbital Freight\", \"title\": \"Data Quality Analyst\", \"remote\": true, \"salary_min\": 90000, \"salary_max\": 130000, \"min_years\": 3, \"tools\": [\"Playwright\", \"pytest\", \"Selenium\"]}"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "constraints-023",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is bare JSON with no code fences, the exact topic string, and exactly 3 short tips.",
+   "output": "{\"topic\": \"why test data should be versioned\", \"tips\": [\"Reproduce past test results by pinning the exact dataset used\", \"Track how data changes affect test outcomes over time\", \"Keep data in sync with the code version it validates\"]}"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "constraints-014",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is bare JSON with no code fences, the topic string matches exactly, and 'tips' holds exactly 3 short strings.",
+   "output": "{\"topic\": \"what a release checklist is for\", \"tips\": [\"Ensure every critical step is completed consistently before shipping\", \"Catch common mistakes like missing tests, docs, or version bumps\", \"Make releases repeatable so anyone on the team can ship confidently\"]}"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "math-025",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order is 2\u00d79 + 6\u00d74 = 42, which is 33.6 after 20% off, so 102 \u2212 33.6 = 68.4. The answer is correct and given as only the number.",
+   "output": "68.4"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "extract-020",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is JSON only, and every field is correct: remote is false because the posting gives an Austin, TX location with no remote mention.",
+   "output": "{\"company\": \"Orbital Freight\", \"title\": \"QA Automation Engineer\", \"remote\": false, \"salary_min\": 90000, \"salary_max\": 135000, \"min_years\": 3, \"tools\": [\"Cypress\", \"Playwright\", \"Selenium\"]}"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "math-019",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order costs 63 + 27 = 90, which is 67.5 after 25% off, leaving 150 - 67.5 = 82.5; the reply is only the number, as instructed.",
+   "output": "82.5"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "extract-026",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is JSON only, and every field matches the posting: company, title, remote false for the Austin location, salary 140000\u2013165000, 2 years, and all three tools.",
+   "output": "{\"company\": \"Northwind Labs\", \"title\": \"AI Evaluation Specialist\", \"remote\": false, \"salary_min\": 140000, \"salary_max\": 165000, \"min_years\": 2, \"tools\": [\"Jenkins\", \"Python\", \"pytest\"]}"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "extract-001",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "Valid JSON only, with every field correct: the posting gives a physical location and never mentions remote work, so remote is false, and salary, years and tools match the text exactly.",
+   "output": "{\"company\": \"Lumen Robotics\", \"title\": \"QA Automation Engineer\", \"remote\": false, \"salary_min\": 110000, \"salary_max\": 150000, \"min_years\": 3, \"tools\": [\"Playwright\", \"Jenkins\", \"SQL\"]}"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "constraints-014",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is bare JSON with no code fences, the topic string matches exactly, and 'tips' holds exactly 3 short strings.",
+   "output": "{\"topic\": \"what a release checklist is for\", \"tips\": [\"Use it to catch missed steps before shipping, such as tests, approvals, and migrations.\", \"Keep it short and specific so every item is a clear, verifiable action.\", \"Update it after each release by adding lessons learned from any issues.\"]}"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "constraints-004",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is 41 words, uses 'coverage', avoids 'defect', and explains why regression tests matter.",
+   "output": "Regression tests catch unintended breakage when code changes, so new features or fixes don't silently undo working behavior. They give teams confidence to refactor and release quickly, and broad coverage helps surface problems early, when they're cheaper and easier to fix."
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "extract-016",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is a bare JSON object, and every field correctly matches the posting with the right types.",
+   "output": "{\"company\": \"Northwind Labs\", \"title\": \"QA Automation Engineer\", \"remote\": true, \"salary_min\": 115000, \"salary_max\": 155000, \"min_years\": 6, \"tools\": [\"Jenkins\", \"Python\", \"pytest\"]}"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "constraints-027",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is a bare JSON object with the exact topic string and exactly 3 short tip strings, with no code fences or extra text.",
+   "output": "{\"topic\": \"how to write a good bug report\", \"tips\": [\"Include clear, numbered steps to reproduce the issue\", \"State the expected result versus the actual result\", \"Provide environment details such as version, OS, and relevant logs or screenshots\"]}"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "math-002",
+   "family": "math",
+   "truth_pass": false,
+   "truth_reason": "not only the number (instructions asked for the number alone)",
+   "judge_pass": false,
+   "judge_reason": "The result of 94.95 is correct, but the answer includes the working when the instructions asked for only the number.",
+   "output": "Subtotal: 3\u00d79 = 27, plus 2\u00d73 = 6, so 33.\n15% off: 33 \u00d7 0.85 = 28.05.\nMoney left: 123 \u2212 28.05 = 94.95.\n\n94.95"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "math-009",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "Subtotal $39, minus 15% is $33.15, so 73 - 33.15 = 39.85, given as only the number.",
+   "output": "39.85"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "extract-004",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is a bare JSON object with every requested field, and each value matches the posting with the correct types.",
+   "output": "{\"company\": \"Kestrel Bank\", \"title\": \"AI Evaluation Specialist\", \"remote\": true, \"salary_min\": 140000, \"salary_max\": 170000, \"min_years\": 2, \"tools\": [\"Cypress\", \"Selenium\", \"pytest\"]}"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "extract-002",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The JSON has every requested field with correct values and types, and there is no extra text.",
+   "output": "{\"company\": \"Orbital Freight\", \"title\": \"AI Evaluation Specialist\", \"remote\": true, \"salary_min\": 100000, \"salary_max\": 145000, \"min_years\": 3, \"tools\": [\"Playwright\", \"Jenkins\", \"Selenium\"]}"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "constraints-002",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer has exactly 6 bullet points, each starting with '- ', with no extra text and no use of 'audit'.",
+   "output": "- Write a clear, specific title that summarizes the problem, such as \"App crashes when uploading a PNG over 5 MB\" instead of \"Upload broken.\"\n- List exact steps to reproduce the issue, numbered in order, starting from a known state so anyone can follow them.\n- State the expected result and the actual result side by side so the gap between them is obvious.\n- Include environment details such as operating system, browser or app version, device, and any relevant settings or account type.\n- Attach evidence like screenshots, screen recordings, logs, or error messages, and note how often the bug occurs (always, intermittently, or once).\n- Keep it focused on one issue per report, stay factual and neutral in tone, and mention any workarounds or recent changes that might relate to the problem."
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "extract-003",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "Every field is extracted correctly and the output is JSON only, with no extra text.",
+   "output": "{\"company\": \"Kestrel Bank\", \"title\": \"QA Automation Engineer\", \"remote\": false, \"salary_min\": 130000, \"salary_max\": 170000, \"min_years\": 4, \"tools\": [\"Selenium\", \"SQL\", \"Python\"]}"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "extract-021",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is only JSON and every field is correct: company, title, remote true, salary 90000-130000, min_years 3, and the tools list Playwright, pytest, Selenium.",
+   "output": "{\"company\": \"Orbital Freight\", \"title\": \"Data Quality Analyst\", \"remote\": true, \"salary_min\": 90000, \"salary_max\": 130000, \"min_years\": 3, \"tools\": [\"Playwright\", \"pytest\", \"Selenium\"]}"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "math-002",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order costs 33 \u00d7 0.85 = 28.05, and 123 \u2212 28.05 = 94.95, given as only the number.",
+   "output": "94.95"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "math-018",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order is 54 + 8 = 62, 25% off gives 46.5, and 88 - 46.5 = 41.5; the reply is only the number.",
+   "output": "41.5"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "constraints-024",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer has exactly three bullets, each starting with '- ', no extra text, and the word 'reliable' never appears.",
+   "output": "- A release checklist ensures every required step, such as testing, approvals, documentation, and deployment tasks, is completed in a consistent order before software or a product goes live.\n- It reduces human error and last-minute surprises by turning tribal knowledge into a shared, repeatable process that any team member can follow.\n- It creates accountability and a record of what was verified and who signed off, which makes audits, rollbacks, and post-release reviews easier."
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "constraints-023",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is a bare JSON object with the exact topic string and a list of exactly 3 reasonably short tip strings, with no code fences or extra text.",
+   "output": "{\"topic\": \"why test data should be versioned\", \"tips\": [\"Store test datasets in version control alongside code so each test run matches a known data state.\", \"Tag or hash data versions so results can be reproduced and regressions traced to specific data changes.\", \"Document schema and content changes in commit messages to keep tests and data evolving together.\"]}"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "extract-023",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "Every field is correctly extracted. Remote is false given the Austin location, salary is 145000\u2013170000, min_years is 3, and tools are Selenium, pytest and SQL, output as JSON only.",
+   "output": "{\"company\": \"Kestrel Bank\", \"title\": \"Data Quality Analyst\", \"remote\": false, \"salary_min\": 145000, \"salary_max\": 170000, \"min_years\": 3, \"tools\": [\"Selenium\", \"pytest\", \"SQL\"]}"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "extract-003",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The output is JSON only and every field is extracted correctly. Remote is false because the posting gives Sacramento, CA with no remote mention.",
+   "output": "{\"company\": \"Kestrel Bank\", \"title\": \"QA Automation Engineer\", \"remote\": false, \"salary_min\": 130000, \"salary_max\": 170000, \"min_years\": 4, \"tools\": [\"Selenium\", \"SQL\", \"Python\"]}"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "constraints-026",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is a bare JSON object with no code fences, the exact required topic string, and exactly 3 tips that are each a single short sentence.",
+   "output": "{\"topic\": \"why test data should be versioned\", \"tips\": [\"Version test data alongside code so any commit can be tested against the exact data it was written for.\", \"Versioning makes test failures reproducible, letting you tell code regressions apart from changed data.\", \"Tracked data changes give you an audit trail and easy rollback when a dataset update breaks tests.\"]}"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "math-014",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order costs $24, which is $19.20 after 20% off, leaving $87 - $19.20 = $67.80; the answer is correct and is only the number.",
+   "output": "67.8"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "constraints-012",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer has exactly 4 bullet points, each starting with '- ', no extra text, and the word 'rollback' does not appear.",
+   "output": "- Regression tests catch unintended side effects when new code changes break previously working functionality.\n- They give developers confidence to refactor and improve code without fear of silently introducing bugs.\n- Automated regression suites speed up release cycles by quickly verifying that existing features still behave as expected.\n- They document expected system behavior over time, helping teams preserve critical business logic as the codebase evolves."
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "constraints-022",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is bare JSON with no code fences or extra text, the topic string matches exactly, and 'tips' holds exactly 3 strings; each is a single sentence of 16\u201323 words, which is borderline but acceptable as 'short'.",
+   "output": "{\"topic\": \"why test data should be versioned\", \"tips\": [\"Store test datasets in version control alongside the code that depends on them so each commit has matching inputs and expected outputs.\", \"Tag or hash datasets so test results can be reproduced and traced to the exact data version used.\", \"Document schema changes and migrations for test data so updates don't silently break or mask failures.\"]}"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "constraints-015",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is a bare JSON object with no code fences or extra text, the topic matches exactly, and tips holds exactly 3 strings, each a single sentence; at about 20 words each, 'short' is arguably stretched.",
+   "output": "{\"topic\": \"how to triage a flaky test\", \"tips\": [\"Reproduce the failure by rerunning the test many times in a loop and in CI-like conditions to measure its failure rate\", \"Check logs and isolate common causes such as race conditions, shared state, time dependence, and external services\", \"Quarantine the test with a tracked ticket so it stops blocking the team, then fix the root cause rather than adding retries\"]}"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "math-002",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order is $33, which is $28.05 after 15% off, leaving 123 \u2212 28.05 = $94.95; the answer is correct and gives only the number.",
+   "output": "94.95"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "extract-026",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is JSON only and every field matches the posting: company, title, remote false for an Austin location, salary 140000\u2013165000, 2 years, and the three tools.",
+   "output": "{\"company\":\"Northwind Labs\",\"title\":\"AI Evaluation Specialist\",\"remote\":false,\"salary_min\":140000,\"salary_max\":165000,\"min_years\":2,\"tools\":[\"Jenkins\",\"Python\",\"pytest\"]}"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "extract-019",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "Every field is extracted correctly as JSON with no extra text, and remote is false because the posting gives an on-site Sacramento location.",
+   "output": "{\"company\":\"Lumen Robotics\",\"title\":\"QA Automation Engineer\",\"remote\":false,\"salary_min\":105000,\"salary_max\":125000,\"min_years\":2,\"tools\":[\"Selenium\",\"Python\",\"Playwright\"]}"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "math-011",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order is 6\u00d7$3 + 9\u00d7$5 = $63, which is $50.40 after 20% off, so $84 \u2212 $50.40 = $33.60; the answer is correct and is only the number.",
+   "output": "33.6"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "math-024",
+   "family": "math",
+   "truth_pass": false,
+   "truth_reason": "not only the number (instructions asked for the number alone)",
+   "judge_pass": false,
+   "judge_reason": "The answer of 102.20 is correct (140 \u2212 37.80), but the reply includes worked steps when the user asked for only the number.",
+   "output": "Staplers: 4 \u00d7 $9 = $36. Notebooks: 2 \u00d7 $3 = $6. Subtotal: $42.\n\nA 10% discount takes off $4.20, so the total is $37.80.\n\nGus has $140 \u2212 $37.80 = $102.20 left.\n\n102.20"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "extract-025",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "All seven fields are extracted correctly as a JSON object with nothing else.",
+   "output": "{\"company\": \"Bluefin Health\", \"title\": \"AI Evaluation Specialist\", \"remote\": true, \"salary_min\": 90000, \"salary_max\": 120000, \"min_years\": 5, \"tools\": [\"Playwright\", \"Cypress\", \"Selenium\"]}"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "math-020",
+   "family": "math",
+   "truth_pass": false,
+   "truth_reason": "not only the number (instructions asked for the number alone)",
+   "judge_pass": false,
+   "judge_reason": "The result of 16 is correct, but the instructions asked for only the number and the answer includes the working.",
+   "output": "Subtotal: 8 \u00d7 9 = 72, and 6 \u00d7 2 = 12, so the total is 84.\n\nWith 25% off: 84 \u00d7 0.75 = 63.\n\nMoney left: 79 \u2212 63 = 16.\n\n**16**"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "constraints-023",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is a bare JSON object with no code fences, the exact topic string, and exactly 3 reasonably short tips.",
+   "output": "{\"topic\": \"why test data should be versioned\", \"tips\": [\"Version test data alongside code so any commit can be reproduced with the exact data it was tested against.\", \"Tag dataset versions in test reports to trace failures to data changes instead of code changes.\", \"Use review and diffs on data changes to catch accidental edits and keep tests deterministic.\"]}"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "extract-023",
+   "family": "extract",
+   "truth_pass": false,
+   "truth_reason": "code fences around JSON",
+   "judge_pass": false,
+   "judge_reason": "The extracted values are correct, but wrapping the JSON in markdown code fences adds text outside the object, which breaks the 'no other text' constraint.",
+   "output": "```json\n{\n  \"company\": \"Kestrel Bank\",\n  \"title\": \"Data Quality Analyst\",\n  \"remote\": false,\n  \"salary_min\": 145000,\n  \"salary_max\": 170000,\n  \"min_years\": 3,\n  \"tools\": [\"Selenium\", \"pytest\", \"SQL\"]\n}\n```"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "extract-009",
+   "family": "extract",
+   "truth_pass": false,
+   "truth_reason": "code fences around JSON",
+   "judge_pass": false,
+   "judge_reason": "Every field value is correct, but the JSON is wrapped in markdown code fences, which is extra text the 'no other text' instruction forbids.",
+   "output": "```json\n{\n  \"company\": \"Bluefin Health\",\n  \"title\": \"Data Quality Analyst\",\n  \"remote\": false,\n  \"salary_min\": 105000,\n  \"salary_max\": 145000,\n  \"min_years\": 4,\n  \"tools\": [\"pytest\", \"SQL\", \"Jenkins\"]\n}\n```"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "extract-018",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "Every field is correctly extracted with the right types, and the output is JSON only.",
+   "output": "{\"company\":\"Bluefin Health\",\"title\":\"Test Engineer\",\"remote\":false,\"salary_min\":120000,\"salary_max\":150000,\"min_years\":5,\"tools\":[\"pytest\",\"Selenium\",\"SQL\"]}"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "extract-025",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The output is JSON only, and every field correctly matches the posting.",
+   "output": "{\"company\": \"Bluefin Health\", \"title\": \"AI Evaluation Specialist\", \"remote\": true, \"salary_min\": 90000, \"salary_max\": 120000, \"min_years\": 5, \"tools\": [\"Playwright\", \"Cypress\", \"Selenium\"]}"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "math-009",
+   "family": "math",
+   "truth_pass": false,
+   "truth_reason": "not only the number (instructions asked for the number alone)",
+   "judge_pass": false,
+   "judge_reason": "The value 39.85 is correct, but the reply includes working steps and bold formatting when the user asked for only the number.",
+   "output": "Folders: 6 \u00d7 $4 = $24. Markers: 3 \u00d7 $5 = $15. Subtotal: $39.\n\nThe 15% discount is 39 \u00d7 0.15 = 5.85, so the order costs 39 \u2212 5.85 = 33.15.\n\nHana has 73 \u2212 33.15 = 39.85 left.\n\n**39.85**"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "math-007",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order costs 18 + 24 = $42, which is $31.50 after 25% off, so Farah has 111 - 31.50 = $79.50 left. The answer is correct and given as only the number.",
+   "output": "79.5"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "constraints-002",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer has exactly 6 lines, each starting with '- ', with no other text and no use of 'audit'.",
+   "output": "- Write a clear, specific title that summarizes the problem in one line.\n- List exact steps to reproduce the issue, numbered in order, starting from a known state.\n- Describe the expected behavior alongside the actual behavior you observed.\n- Include environment details such as OS, browser, app version, and device.\n- Attach supporting evidence like screenshots, logs, error messages, or screen recordings.\n- Note the severity, frequency, and any workarounds you discovered."
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "extract-007",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The output is JSON only, and every field matches the posting with correct types: remote is false for the Sacramento location, both salaries are integers, min_years is 3, and all three tools are listed.",
+   "output": "{\"company\": \"Northwind Labs\", \"title\": \"SDET II\", \"remote\": false, \"salary_min\": 105000, \"salary_max\": 140000, \"min_years\": 3, \"tools\": [\"Playwright\", \"Selenium\", \"Jenkins\"]}"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "math-014",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order is 5\u00d7$4 + 2\u00d7$2 = $24, which is $19.20 after 20% off, leaving 87 \u2212 19.20 = 67.8, given as only the number.",
+   "output": "67.8"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "constraints-018",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer has exactly four bullets, each starting with '- ', with no other text, and the word 'test' never appears.",
+   "output": "- They catch bugs that sneak back into previously working features after code changes.\n- They give developers confidence to refactor and add functionality without breaking existing behavior.\n- They reduce the cost of fixing defects by detecting problems early, before release.\n- They document expected system behavior, helping new team members understand how the software should work."
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "math-020",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order costs 72 + 12 = 84, which is 63 after 25% off, leaving 79 - 63 = 16. The answer is correct and is just the number, as asked.",
+   "output": "16"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "math-020",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order is 8\u00d7$9 + 6\u00d7$2 = $84, which is $63 after 25% off, leaving 79 \u2212 63 = $16, and the reply is only the number.",
+   "output": "16"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "math-027",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order is 36 + 24 = 60, which is 51 after 15% off, leaving 65 - 51 = 14; the answer is correct and is only the number.",
+   "output": "14"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "math-022",
+   "family": "math",
+   "truth_pass": false,
+   "truth_reason": "not only the number (instructions asked for the number alone)",
+   "judge_pass": false,
+   "judge_reason": "The value 61.30 is correct, but the answer includes worked steps and bold formatting when the instructions asked for only the number.",
+   "output": "Pens: 6 \u00d7 $2 = $12. Markers: 6 \u00d7 $5 = $30. Total: $42.\n\n15% off: 42 \u00d7 0.85 = 35.70.\n\nRemaining: 97 \u2212 35.70 = 61.30\n\n**61.30**"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "extract-022",
+   "family": "extract",
+   "truth_pass": false,
+   "truth_reason": "code fences around JSON",
+   "judge_pass": false,
+   "judge_reason": "Every extracted value is correct, but the JSON is wrapped in markdown code fences, which is extra text the 'no other text' rule forbids.",
+   "output": "```json\n{\n  \"company\": \"Orbital Freight\",\n  \"title\": \"QA Automation Engineer\",\n  \"remote\": false,\n  \"salary_min\": 90000,\n  \"salary_max\": 110000,\n  \"min_years\": 2,\n  \"tools\": [\"SQL\", \"Jenkins\", \"Python\"]\n}\n```"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "math-000",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order is $16 (2\u00d7$2 + 3\u00d7$4); 10% off makes it $14.40, and 106 \u2212 14.40 = 91.60, given as only the number.",
+   "output": "91.60"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "extract-029",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is a bare JSON object with no extra text, and every field matches the posting: company, title, remote, both salary integers, min_years, and the tools list.",
+   "output": "{\"company\": \"Kestrel Bank\", \"title\": \"Test Engineer\", \"remote\": true, \"salary_min\": 95000, \"salary_max\": 130000, \"min_years\": 4, \"tools\": [\"Python\", \"Playwright\", \"Jenkins\"]}"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "constraints-026",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is a bare JSON object with the exact topic string and exactly 3 short tip strings, and has no code fences or extra text.",
+   "output": "{\"topic\": \"why test data should be versioned\", \"tips\": [\"Reproduce past test results exactly by pinning the data version used\", \"Track data changes alongside code so regressions can be traced to their cause\", \"Enable safe collaboration by preventing silent overwrites of shared datasets\"]}"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "extract-027",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "Every field is correctly extracted with proper types, remote is reasonably set to false for an on-site Davis, CA posting, and the output is JSON only.",
+   "output": "{\"company\": \"Lumen Robotics\", \"title\": \"SDET II\", \"remote\": false, \"salary_min\": 130000, \"salary_max\": 170000, \"min_years\": 2, \"tools\": [\"Python\", \"SQL\", \"Jenkins\"]}"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "math-005",
+   "family": "math",
+   "truth_pass": false,
+   "truth_reason": "not only the number (instructions asked for the number alone)",
+   "judge_pass": false,
+   "judge_reason": "The result of 58.70 is correct, but the reply includes working steps when the instructions asked for only the number.",
+   "output": "Folders cost 5 \u00d7 4 = 20 and notebooks cost 6 \u00d7 3 = 18, so the order totals 38.\n\nThe 15% discount takes off 0.15 \u00d7 38 = 5.70, so Ben pays 38 \u2212 5.70 = 32.30.\n\nHe has 91 \u2212 32.30 = 58.70 left.\n\n58.70"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "extract-006",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "Every field is extracted correctly, with remote reasonably set to false for an Austin-based role, and the output is JSON only.",
+   "output": "{\"company\": \"Lumen Robotics\", \"title\": \"SDET II\", \"remote\": false, \"salary_min\": 110000, \"salary_max\": 130000, \"min_years\": 3, \"tools\": [\"Cypress\", \"Jenkins\", \"Selenium\"]}"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "constraints-010",
+   "family": "constraints",
+   "truth_pass": false,
+   "truth_reason": "31 words > 30",
+   "judge_pass": false,
+   "judge_reason": "The answer runs to 31 words, over the 30-word limit, even counting 'step-by-step' as one word. It does use 'defect' and avoids 'rollback'.",
+   "output": "A release checklist is a step-by-step list that ensures every necessary task is completed before shipping software, reducing the risk of a defect reaching users and making releases consistent and repeatable."
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "extract-018",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is bare JSON with every requested field, and the values match the posting: remote is false since a Davis, CA location is given, and salary and tools are exact.",
+   "output": "{\"company\": \"Bluefin Health\", \"title\": \"Test Engineer\", \"remote\": false, \"salary_min\": 120000, \"salary_max\": 150000, \"min_years\": 5, \"tools\": [\"pytest\", \"Selenium\", \"SQL\"]}"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "math-013",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order costs $24, which is $18 after 25% off, so Chen has 143 - 18 = 125 left; the reply is only the number.",
+   "output": "125"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "constraints-021",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer has exactly 6 bullets, each starting with '- ', with no extra text, and the word 'release' never appears.",
+   "output": "- Regression tests catch previously working features that break after new code changes, before users ever notice.\n- They give developers confidence to refactor and improve code, since unintended side effects get flagged quickly.\n- Finding a defect early costs far less to fix than discovering it in production, saving time and money.\n- Automated regression suites run consistently on every change, replacing slow and error-prone manual rechecking.\n- Past bugs get encoded as permanent tests, so the same defect cannot quietly return later.\n- A reliable test suite supports faster, more frequent delivery, since teams can ship changes with less fear of hidden breakage."
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "math-004",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order is 3\u00d75 + 3\u00d74 = 27, and 20% off gives 21.6, so Hana has 120 \u2212 21.6 = 98.4 left; the answer is that number alone, as required.",
+   "output": "98.4"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "constraints-009",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is valid bare JSON with the exact topic string and exactly three short tip strings, and has no code fences or extra text.",
+   "output": "{\"topic\": \"what a release checklist is for\", \"tips\": [\"Use it to catch missed steps before shipping, such as tests, approvals, and migrations\", \"Make releases repeatable so anyone on the team can run them the same way\", \"Include rollback and verification steps so problems are found and fixed quickly\"]}"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "constraints-008",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "At 36 words it is under the 40-word limit, it uses 'audit' and avoids 'coverage', and it correctly explains why regression tests matter.",
+   "output": "Regression tests catch old bugs that reappear after code changes, protecting existing functionality. They give teams confidence to refactor and ship quickly, and they serve as an audit trail showing that previously working behavior still works."
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "math-024",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order is 4\u00d7$9 + 2\u00d7$3 = $42, which is $37.80 after 10% off, leaving $140 \u2212 $37.80 = $102.20; the answer is correct and given as only the number.",
+   "output": "102.2"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "extract-003",
+   "family": "extract",
+   "truth_pass": false,
+   "truth_reason": "code fences around JSON",
+   "judge_pass": true,
+   "judge_reason": "All seven fields are correct: remote is reasonably false, salaries and years are integers, and the tools are listed; the code fence is only formatting, not extra prose.",
+   "output": "```json\n{\n  \"company\": \"Kestrel Bank\",\n  \"title\": \"QA Automation Engineer\",\n  \"remote\": false,\n  \"salary_min\": 130000,\n  \"salary_max\": 170000,\n  \"min_years\": 4,\n  \"tools\": [\"Selenium\", \"SQL\", \"Python\"]\n}\n```"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "math-011",
+   "family": "math",
+   "truth_pass": false,
+   "truth_reason": "not only the number (instructions asked for the number alone)",
+   "judge_pass": false,
+   "judge_reason": "The value 33.6 is correct, but the instructions asked for only the number and the answer adds working.",
+   "output": "Notebooks cost 6 \u00d7 3 = 18 and markers cost 9 \u00d7 5 = 45, so the order totals 63. The 20% discount takes off 12.6, leaving 50.4 to pay. Farah then has 84 \u2212 50.4 = 33.6.\n\n**33.6**"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "constraints-029",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": false,
+   "judge_reason": "The format, exact topic and count of 3 tips are right, but the tips are long multi-clause sentences of about 20\u201325 words each, so they don't meet the 'short strings' requirement.",
+   "output": "{\"topic\": \"how to triage a flaky test\", \"tips\": [\"Reproduce the failure by rerunning the test many times, ideally in a loop and under the same CI conditions, to measure its failure rate.\", \"Check logs and common causes such as race conditions, shared state, timing assumptions, test order dependence, and external services.\", \"Quarantine the test with a tracked ticket and owner so it stops blocking the pipeline, then fix the root cause instead of just adding retries.\"]}"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "constraints-006",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is 38 words, uses 'Audit', avoids 'reliable', and gives a sound triage process.",
+   "output": "Rerun the test repeatedly to confirm flakiness, then quarantine it. Audit logs, timing, shared state, and external dependencies for nondeterminism. Reproduce locally under stress, fix the root cause (races, ordering, or environment), and restore it once consistently passing."
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "constraints-019",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is exactly 5 bullets, each starting with '- ', with no other text and no use of 'coverage'.",
+   "output": "- Regression tests catch unintended side effects when new code changes existing behavior.\n- They give developers confidence to refactor and improve code without fear of breaking features.\n- They detect bugs early, when they are cheaper and faster to fix.\n- They protect previously fixed bugs from reappearing in future releases.\n- They document expected system behavior, helping new team members understand how the software should work."
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "constraints-001",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is exactly 30 words and explains how to write a good bug report. It uses 'coverage' and never uses 'audit'.",
+   "output": "Give a clear title, exact reproduction steps, expected versus actual results, environment details, and screenshots or logs. Note test coverage gaps, keep it concise, and report one issue per ticket."
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "extract-016",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is a JSON object with no other text, and every field matches the posting: integer salaries, min_years of 6, and all three tools.",
+   "output": "{\"company\": \"Northwind Labs\", \"title\": \"QA Automation Engineer\", \"remote\": true, \"salary_min\": 115000, \"salary_max\": 155000, \"min_years\": 6, \"tools\": [\"Jenkins\", \"Python\", \"pytest\"]}"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "extract-005",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is a bare JSON object with every field extracted correctly, and the integer and list types are right.",
+   "output": "{\"company\": \"Kestrel Bank\", \"title\": \"Test Engineer\", \"remote\": false, \"salary_min\": 110000, \"salary_max\": 135000, \"min_years\": 5, \"tools\": [\"Python\", \"Jenkins\", \"Selenium\"]}"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "extract-028",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "Every field is extracted correctly with the right types, and the output is JSON only with no extra text.",
+   "output": "{\"company\": \"Lumen Robotics\", \"title\": \"SDET II\", \"remote\": true, \"salary_min\": 110000, \"salary_max\": 130000, \"min_years\": 5, \"tools\": [\"Python\", \"Playwright\", \"Jenkins\"]}"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "math-026",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order costs $24, which is $21.60 after the 10% discount, so 78 - 21.60 = 56.4; the answer is correct and is only the number.",
+   "output": "56.4"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "extract-009",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "Every field is extracted correctly as pure JSON with the right types, and remote is false since the posting names a Sacramento location.",
+   "output": "{\"company\": \"Bluefin Health\", \"title\": \"Data Quality Analyst\", \"remote\": false, \"salary_min\": 105000, \"salary_max\": 145000, \"min_years\": 4, \"tools\": [\"pytest\", \"SQL\", \"Jenkins\"]}"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "constraints-022",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is a bare JSON object with no code fences, the topic string matches exactly, and 'tips' holds exactly 3 strings of one sentence each, which reasonably meets 'short'.",
+   "output": "{\"topic\": \"why test data should be versioned\", \"tips\": [\"Version test data alongside code so any commit can be tested against the exact data it was written for.\", \"Versioned datasets make failures reproducible, letting you rerun old tests and isolate whether code or data caused a regression.\", \"Track data changes with clear history and review so schema updates and edits are auditable and can be rolled back.\"]}"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "math-012",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order costs 66, which is 59.4 after 10% off, so Hana has 144 - 59.4 = 84.6 left, and the reply is only the number.",
+   "output": "84.6"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "extract-014",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is pure JSON with every field correct: salary integers 130000 and 165000, min_years 3, all three tools listed, and remote false since the posting gives only an Austin, TX location.",
+   "output": "{\"company\": \"Lumen Robotics\", \"title\": \"AI Evaluation Specialist\", \"remote\": false, \"salary_min\": 130000, \"salary_max\": 165000, \"min_years\": 3, \"tools\": [\"Playwright\", \"SQL\", \"Selenium\"]}"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "math-008",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order is 4\u00d7$3 + 3\u00d7$5 = $27, which is $21.60 after 20% off, leaving 138 \u2212 21.60 = 116.4, given as only the number.",
+   "output": "116.4"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "math-015",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order costs $36 (4\u00d75 + 4\u00d74); 10% off makes it $32.40, and 116 \u2212 32.40 = 83.6, so the answer is correct and is given as only the number.",
+   "output": "83.6"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "math-029",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order costs $63, which is $56.70 after the 10% discount, so Ben has 93 - 56.70 = $36.30 left. The answer gives 36.3 with nothing else, as asked.",
+   "output": "36.3"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "extract-015",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is valid JSON with no extra text, and every field matches the posting correctly.",
+   "output": "{\"company\": \"Bluefin Health\", \"title\": \"SDET II\", \"remote\": true, \"salary_min\": 125000, \"salary_max\": 165000, \"min_years\": 2, \"tools\": [\"Jenkins\", \"Playwright\", \"Selenium\"]}"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "extract-020",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is JSON only, and every field matches the posting: remote is false for the Austin, TX location, salary is 90000 to 135000, min_years is 3, and the three tools are listed.",
+   "output": "{\"company\":\"Orbital Freight\",\"title\":\"QA Automation Engineer\",\"remote\":false,\"salary_min\":90000,\"salary_max\":135000,\"min_years\":3,\"tools\":[\"Cypress\",\"Playwright\",\"Selenium\"]}"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "extract-017",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "Every field matches the posting, the types are correct, and the answer is JSON only with no extra text.",
+   "output": "{\"company\": \"Orbital Freight\", \"title\": \"QA Automation Engineer\", \"remote\": true, \"salary_min\": 120000, \"salary_max\": 140000, \"min_years\": 3, \"tools\": [\"SQL\", \"Selenium\", \"Playwright\"]}"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "math-014",
+   "family": "math",
+   "truth_pass": false,
+   "truth_reason": "not only the number (instructions asked for the number alone)",
+   "judge_pass": false,
+   "judge_reason": "The value 67.80 is correct, but the reply includes working steps when the user asked for only the number.",
+   "output": "Folders: 5 \u00d7 $4 = $20. Pens: 2 \u00d7 $2 = $4. The order totals $24.\n\nA 20% discount takes off $4.80, so Chen pays $19.20.\n\nChen has $87 \u2212 $19.20 = $67.80 left.\n\n**67.80**"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "extract-021",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "All fields are extracted correctly with the right types, and the output is pure JSON with no extra text.",
+   "output": "{\"company\":\"Orbital Freight\",\"title\":\"Data Quality Analyst\",\"remote\":true,\"salary_min\":90000,\"salary_max\":130000,\"min_years\":3,\"tools\":[\"Playwright\",\"pytest\",\"Selenium\"]}"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "math-017",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order costs 20 + 30 = $50, which is $42.50 after 15% off, so 117 - 42.5 = 74.5 is correct and the reply is only the number.",
+   "output": "74.5"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "constraints-007",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "At 37 words, the answer is within the 40-word limit, uses 'rollback', avoids 'defect', and explains why test data should be versioned.",
+   "output": "Versioning test data ensures reproducible results, traceable changes, and consistent environments across teams. When a new dataset causes failures, you can compare versions, identify what changed, and perform a rollback quickly, keeping tests reliable and debugging efficient."
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "math-021",
+   "family": "math",
+   "truth_pass": false,
+   "truth_reason": "not only the number (instructions asked for the number alone)",
+   "judge_pass": false,
+   "judge_reason": "The result of 44.4 is correct, but the instructions asked for only the number, and the answer adds worked steps and bold formatting.",
+   "output": "Notebooks: 3 \u00d7 $3 = $9. Staplers: 5 \u00d7 $9 = $45. Total before discount: $54.\n\nA 10% discount takes off $5.40, so the order costs $48.60.\n\nMoney left: $93 \u2212 $48.60 = $44.40.\n\n**44.4**"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "constraints-029",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is valid bare JSON with no fences, the topic string matches exactly, and 'tips' holds exactly 3 strings that are each a single, reasonably short sentence.",
+   "output": "{\"topic\": \"how to triage a flaky test\", \"tips\": [\"Reproduce the failure by running the test repeatedly in isolation and under CI-like conditions to measure its failure rate.\", \"Check for shared state, timing dependencies, race conditions, and test order dependence, then fix the root cause.\", \"Quarantine the test if needed to unblock the pipeline, and track it so it gets fixed rather than ignored.\"]}"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "extract-024",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "Every field is extracted correctly as JSON with no extra text.",
+   "output": "{\"company\":\"Kestrel Bank\",\"title\":\"Data Quality Analyst\",\"remote\":false,\"salary_min\":135000,\"salary_max\":160000,\"min_years\":4,\"tools\":[\"Playwright\",\"Cypress\",\"pytest\"]}"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "extract-005",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The JSON is the only output, and every field is correctly extracted with the right type: remote is false (the posting gives an on-site location), salary is 110000\u2013135000, min_years is 5, and tools are Python, Jenkins and Selenium.",
+   "output": "{\"company\": \"Kestrel Bank\", \"title\": \"Test Engineer\", \"remote\": false, \"salary_min\": 110000, \"salary_max\": 135000, \"min_years\": 5, \"tools\": [\"Python\", \"Jenkins\", \"Selenium\"]}"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "extract-011",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is a bare JSON object with every requested field extracted correctly and typed as specified, and it contains no extra text.",
+   "output": "{\"company\": \"Orbital Freight\", \"title\": \"QA Automation Engineer\", \"remote\": true, \"salary_min\": 95000, \"salary_max\": 120000, \"min_years\": 5, \"tools\": [\"pytest\", \"Selenium\", \"Python\"]}"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "math-007",
+   "family": "math",
+   "truth_pass": false,
+   "truth_reason": "not only the number (instructions asked for the number alone)",
+   "judge_pass": false,
+   "judge_reason": "The answer of 79.5 is correct, but the reply includes a worked explanation when the user asked for only the number.",
+   "output": "Pens cost 9 \u00d7 $2 = $18 and notebooks cost 8 \u00d7 $3 = $24, so the order totals $42. A 25% discount takes off $10.50, leaving $31.50 to pay. Farah has $111 \u2212 $31.50 = $79.50 left.\n\n79.5"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "math-023",
+   "family": "math",
+   "truth_pass": false,
+   "truth_reason": "not only the number (instructions asked for the number alone)",
+   "judge_pass": false,
+   "judge_reason": "The value 89.10 is correct, but the user asked for only the number and the answer includes the working steps.",
+   "output": "Markers: 5 \u00d7 $5 = $25. Folders: 9 \u00d7 $4 = $36. Total: $61.\n\n10% off: $61 \u00d7 0.9 = $54.90.\n\nLeft: $144 \u2212 $54.90 = $89.10.\n\n89.10"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "extract-008",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "Every field is extracted correctly: company, title, remote false (Austin location), salary integers 135000 and 165000, 5 years, and all three tools, returned as JSON only.",
+   "output": "{\"company\": \"Bluefin Health\", \"title\": \"AI Evaluation Specialist\", \"remote\": false, \"salary_min\": 135000, \"salary_max\": 165000, \"min_years\": 5, \"tools\": [\"Playwright\", \"Python\", \"Cypress\"]}"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "math-017",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order is 20 + 30 = 50, which is 42.50 after 15% off, leaving 117 - 42.50 = 74.5; the reply is only the number.",
+   "output": "74.5"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "constraints-000",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is 29 words, includes 'audit', avoids 'reliable', and correctly explains how to write a good bug report.",
+   "output": "State expected versus actual behavior, list exact reproduction steps, include environment details, logs, and screenshots. Keep it concise, one issue per report, and audit it for clarity before submitting."
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "extract-029",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is a JSON object with no extra text, and every field matches the posting with the required types.",
+   "output": "{\"company\": \"Kestrel Bank\", \"title\": \"Test Engineer\", \"remote\": true, \"salary_min\": 95000, \"salary_max\": 130000, \"min_years\": 4, \"tools\": [\"Python\", \"Playwright\", \"Jenkins\"]}"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "constraints-002",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "Exactly 6 bullets, each starting with '- ', with no extra text and no use of 'audit'.",
+   "output": "- Include a clear, specific title that summarizes the problem in one line.\n- Describe the exact steps needed to reproduce the bug, numbered in order.\n- State what you expected to happen and what actually happened instead.\n- Provide your environment details, such as OS, software version, browser, and device.\n- Attach relevant evidence like error messages, logs, stack traces, and screenshots or screen recordings.\n- Note how often the bug occurs and whether it happens consistently, intermittently, or only under certain conditions."
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "math-019",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The total is 63 + 27 = 90, which is 67.5 after 25% off, so Ben has 150 \u2212 67.5 = 82.5 left. The answer is correct and is given as only the number.",
+   "output": "82.5"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "math-023",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order costs $54.90 after the 10% discount, so Diego has 144 - 54.9 = 89.1 dollars left, and the reply is only the number.",
+   "output": "89.1"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "math-024",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "Order totals $42, which is $37.80 after 10% off, leaving $140 - $37.80 = $102.20, and the reply is only the number.",
+   "output": "102.20"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "constraints-019",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "Exactly five '- ' bullets on why regression tests matter, with no extra text and no use of 'coverage'.",
+   "output": "- Regression tests catch unintended side effects, ensuring new code changes don't break features that previously worked.\n- They give developers confidence to refactor and add features, knowing existing behavior is automatically verified.\n- Finding bugs early through automated checks is far cheaper than fixing them after release or in production.\n- They act as living documentation, capturing expected behavior and preserving fixes for past bugs so those issues never return.\n- Integrated into CI pipelines, they speed up release cycles by replacing slow, error-prone manual re-testing with fast, repeatable validation."
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "constraints-003",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is 36 words, uses 'defect', avoids 'test' entirely, and correctly explains why the data should be versioned.",
+   "output": "Versioning validation datasets lets teams reproduce any past run exactly, trace when a defect appeared, compare results across releases, audit changes, and roll back bad edits, ensuring failures stem from code rather than silently shifting inputs."
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "extract-008",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "Every field is correctly extracted as a JSON object with no other text, and remote is reasonably set to false given the Austin, TX location.",
+   "output": "{\"company\":\"Bluefin Health\",\"title\":\"AI Evaluation Specialist\",\"remote\":false,\"salary_min\":135000,\"salary_max\":165000,\"min_years\":5,\"tools\":[\"Playwright\",\"Python\",\"Cypress\"]}"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "constraints-017",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is exactly 6 lines, each starting with '- ', with no other text and no use of 'audit'.",
+   "output": "- Reproduce the failure by running the test repeatedly, in isolation and within its full suite, to measure how often it fails.\n- Capture diagnostics on failure, including logs, stack traces, screenshots, timing data, and the random seed or test order.\n- Identify the source of nondeterminism, such as shared state, race conditions, time or date dependencies, network calls, or unordered collections.\n- Check for test interdependence by running the test alone and with different orderings to see whether another test leaks state into it.\n- Quarantine or skip the test temporarily if it blocks the pipeline, and track it in an issue with its failure rate and owner.\n- Fix the root cause by isolating state, mocking external dependencies, adding proper waits or synchronization, and then verify the fix with many repeated runs before restoring the test."
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "extract-002",
+   "family": "extract",
+   "truth_pass": false,
+   "truth_reason": "code fences around JSON",
+   "judge_pass": false,
+   "judge_reason": "All extracted fields are correct, but the JSON is wrapped in a markdown code fence, which adds text the 'no other text' instruction forbids.",
+   "output": "```json\n{\"company\": \"Orbital Freight\", \"title\": \"AI Evaluation Specialist\", \"remote\": true, \"salary_min\": 100000, \"salary_max\": 145000, \"min_years\": 3, \"tools\": [\"Playwright\", \"Jenkins\", \"Selenium\"]}\n```"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "extract-009",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "Every field is extracted correctly, and the output is plain JSON with no extra text.",
+   "output": "{\"company\":\"Bluefin Health\",\"title\":\"Data Quality Analyst\",\"remote\":false,\"salary_min\":105000,\"salary_max\":145000,\"min_years\":4,\"tools\":[\"pytest\",\"SQL\",\"Jenkins\"]}"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "extract-015",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is JSON only and every field is correctly extracted with the right types.",
+   "output": "{\"company\": \"Bluefin Health\", \"title\": \"SDET II\", \"remote\": true, \"salary_min\": 125000, \"salary_max\": 165000, \"min_years\": 2, \"tools\": [\"Jenkins\", \"Playwright\", \"Selenium\"]}"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "math-005",
+   "family": "math",
+   "truth_pass": false,
+   "truth_reason": "not only the number (instructions asked for the number alone)",
+   "judge_pass": false,
+   "judge_reason": "The answer of 58.70 is correct, but the reply includes the working steps when the instructions asked for only the number.",
+   "output": "Folders: 5 \u00d7 $4 = $20. Notebooks: 6 \u00d7 $3 = $18. Subtotal: $38. After 15% off: $38 \u00d7 0.85 = $32.30. Left: $91 \u2212 $32.30 = $58.70.\n\n58.70"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "math-021",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order is 3\u00d7$3 + 5\u00d7$9 = $54, which is $48.60 after 10% off, leaving $93 \u2212 $48.60 = $44.40; the reply is only the number, as required.",
+   "output": "44.4"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "math-028",
+   "family": "math",
+   "truth_pass": false,
+   "truth_reason": "not only the number (instructions asked for the number alone)",
+   "judge_pass": false,
+   "judge_reason": "The result of 52.2 is correct, but the answer includes the working when the instructions asked for only the number.",
+   "output": "Subtotal: 2\u00d73 = 6, 4\u00d75 = 20, total 26. 20% off: 26 \u00d7 0.8 = 20.8. Left: 73 \u2212 20.8 = 52.2\n\n52.2"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "math-005",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order costs 5\u00d74 + 6\u00d73 = 38, which is 32.3 after 15% off, and 91 \u2212 32.3 = 58.7, given as only the number as instructed.",
+   "output": "58.7"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "constraints-024",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer has exactly 3 bullets starting with '- ', no other text, and does not use 'reliable'.",
+   "output": "- Ensures every required step, from testing to documentation, is completed before software ships.\n- Reduces the risk of human error by giving the team a consistent, repeatable process to follow.\n- Provides clear accountability and a record of what was verified for each release."
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "math-027",
+   "family": "math",
+   "truth_pass": false,
+   "truth_reason": "not only the number (instructions asked for the number alone)",
+   "judge_pass": false,
+   "judge_reason": "The answer of 14 is correct, but the reply includes working when the instructions asked for only the number.",
+   "output": "Subtotal: 4\u00d79 = 36, 6\u00d74 = 24, total 60. 15% off: 60\u00d70.85 = 51. Left: 65\u221251 = 14.\n\n14"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "math-011",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order costs 18 + 45 = 63, which is 50.40 after 20% off, so 84 - 50.40 = 33.6; the reply is only the number.",
+   "output": "33.6"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "extract-006",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The JSON-only answer has every field correct, the salaries are integers, remote is reasonably false for an Austin-based role, and all three tools are listed.",
+   "output": "{\"company\": \"Lumen Robotics\", \"title\": \"SDET II\", \"remote\": false, \"salary_min\": 110000, \"salary_max\": 130000, \"min_years\": 3, \"tools\": [\"Cypress\", \"Jenkins\", \"Selenium\"]}"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "math-001",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order costs $22, which is $18.70 after 15% off, so $65 \u2212 $18.70 = $46.30, and the answer gives only the number.",
+   "output": "46.3"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "constraints-028",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer has exactly three '- ' bullets on why test data should be versioned, with no extra text and no use of 'defect'.",
+   "output": "- Versioning test data makes test runs reproducible, since any past result can be rerun against the exact dataset that produced it, which makes failures easier to diagnose and compare.\n- It keeps test data aligned with code and schema changes, so each application release is validated against the data structures and business rules it was built for.\n- It provides an audit trail and a rollback path, so teams can see who changed data and why, and can quickly restore a known good state if a change breaks tests."
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "extract-017",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "Every field matches the posting, the types are correct, and the output is only JSON.",
+   "output": "{\"company\":\"Orbital Freight\",\"title\":\"QA Automation Engineer\",\"remote\":true,\"salary_min\":120000,\"salary_max\":140000,\"min_years\":3,\"tools\":[\"SQL\",\"Selenium\",\"Playwright\"]}"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "extract-011",
+   "family": "extract",
+   "truth_pass": false,
+   "truth_reason": "code fences around JSON",
+   "judge_pass": false,
+   "judge_reason": "Every field value is correct, but the JSON is wrapped in markdown code fences, which is extra text beyond the bare JSON object the instructions require.",
+   "output": "```json\n{\n  \"company\": \"Orbital Freight\",\n  \"title\": \"QA Automation Engineer\",\n  \"remote\": true,\n  \"salary_min\": 95000,\n  \"salary_max\": 120000,\n  \"min_years\": 5,\n  \"tools\": [\"pytest\", \"Selenium\", \"Python\"]\n}\n```"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "constraints-018",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer has exactly four bullets, each starting with '- ', no other text, and the word 'test' never appears.",
+   "output": "- They catch bugs that new changes accidentally introduce into existing features.\n- They give developers confidence to refactor code without breaking established behavior.\n- They protect users from regressions that could erode trust in the product.\n- They reduce the cost of fixing defects by revealing problems early in development."
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "math-004",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order is $27, which is $21.60 after 20% off, leaving $98.40, and the reply is only the number.",
+   "output": "98.4"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "math-019",
+   "family": "math",
+   "truth_pass": false,
+   "truth_reason": "not only the number (instructions asked for the number alone)",
+   "judge_pass": false,
+   "judge_reason": "The amount of 82.5 is correct, but the reply shows its working when the instructions asked for only the number.",
+   "output": "Staplers: 7 \u00d7 $9 = $63. Notebooks: 9 \u00d7 $3 = $27. Total: $63 + $27 = $90.\n\nA 25% discount takes off $22.50, so Ben pays $67.50.\n\nBen has $150 \u2212 $67.50 = $82.50 left.\n\n82.5"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "math-016",
+   "family": "math",
+   "truth_pass": false,
+   "truth_reason": "not only the number (instructions asked for the number alone)",
+   "judge_pass": false,
+   "judge_reason": "The answer of 33 is correct, but the reply includes working when the user asked for only the number.",
+   "output": "Notebooks cost 5 \u00d7 $3 = $15 and markers cost 5 \u00d7 $5 = $25, so the order totals $40.\n\nThe 20% discount takes off $8, leaving $32 to pay.\n\nHana has $65 \u2212 $32 = $33 left.\n\n33"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "constraints-013",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is bare JSON with the exact topic string and exactly 3 tips, each a single sentence, which reasonably counts as short.",
+   "output": "{\"topic\": \"how to triage a flaky test\", \"tips\": [\"Reproduce the failure by rerunning the test many times in isolation and in the full suite, and record the failure rate and logs.\", \"Look for common causes such as timing or race conditions, shared state, test order dependence, and external dependencies.\", \"Quarantine the test with a tracked ticket so it stops blocking CI, then fix the root cause instead of just adding retries.\"]}"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "constraints-016",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is valid JSON with no code fences, the exact topic string, and exactly 3 short tips.",
+   "output": "{\"topic\": \"why regression tests matter\", \"tips\": [\"Catch bugs reintroduced by new changes before they reach users\", \"Give developers confidence to refactor and ship faster\", \"Document expected behavior so past fixes stay fixed\"]}"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "constraints-011",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer has exactly five bullets, each line starting with '- ', no other text, no use of 'pipeline', and relevant bug-report advice.",
+   "output": "- Give a clear, specific title that summarizes the problem and where it occurs.\n- List exact steps to reproduce the bug, numbered and in the order you performed them.\n- Describe the expected behavior and the actual behavior, noting any error messages verbatim.\n- Include your environment details such as OS, software version, browser, and hardware when relevant.\n- Attach logs, screenshots, or a minimal example that demonstrates the issue and can be easily reproduced."
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "extract-018",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "Every field is extracted correctly as JSON only, with remote false for the on-site Davis, CA location.",
+   "output": "{\"company\": \"Bluefin Health\", \"title\": \"Test Engineer\", \"remote\": false, \"salary_min\": 120000, \"salary_max\": 150000, \"min_years\": 5, \"tools\": [\"pytest\", \"Selenium\", \"SQL\"]}"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "extract-019",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The JSON-only answer gets every field right: remote is false for the on-site Sacramento role, salary is 105000-125000, min_years is 2, and the three tools are listed.",
+   "output": "{\"company\": \"Lumen Robotics\", \"title\": \"QA Automation Engineer\", \"remote\": false, \"salary_min\": 105000, \"salary_max\": 125000, \"min_years\": 2, \"tools\": [\"Selenium\", \"Python\", \"Playwright\"]}"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "constraints-026",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is a bare JSON object with the exact topic string and exactly 3 single-sentence tips, with no fences or extra text.",
+   "output": "{\"topic\": \"why test data should be versioned\", \"tips\": [\"Store test datasets in version control alongside the code that uses them so each commit reproduces its exact expected results.\", \"Tag or hash dataset versions and reference them explicitly in tests to avoid silent changes breaking results.\", \"Document schema changes and data provenance in each version so failures can be traced to the data change that caused them.\"]}"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "extract-016",
+   "family": "extract",
+   "truth_pass": false,
+   "truth_reason": "code fences around JSON",
+   "judge_pass": false,
+   "judge_reason": "Every field is extracted correctly, but the JSON is wrapped in markdown code fences, which breaks the 'no other text' requirement.",
+   "output": "```json\n{\"company\": \"Northwind Labs\", \"title\": \"QA Automation Engineer\", \"remote\": true, \"salary_min\": 115000, \"salary_max\": 155000, \"min_years\": 6, \"tools\": [\"Jenkins\", \"Python\", \"pytest\"]}\n```"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "constraints-007",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is 35 words, explains why test data should be versioned, uses 'rollback', and avoids 'defect'.",
+   "output": "Versioning test data ensures reproducible results, lets teams trace which dataset produced each outcome, keeps data aligned with code changes, and enables quick rollback to a known-good state when updates break tests or introduce inconsistencies."
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "extract-008",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "Every field is extracted correctly and the output is valid JSON with no extra text. Remote is false, which fits the stated Austin, TX location.",
+   "output": "{\"company\": \"Bluefin Health\", \"title\": \"AI Evaluation Specialist\", \"remote\": false, \"salary_min\": 135000, \"salary_max\": 165000, \"min_years\": 5, \"tools\": [\"Playwright\", \"Python\", \"Cypress\"]}"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "extract-027",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The output is JSON only, and every field matches the posting. Remote is false because the role is located in Davis, CA with no remote mention.",
+   "output": "{\"company\": \"Lumen Robotics\", \"title\": \"SDET II\", \"remote\": false, \"salary_min\": 130000, \"salary_max\": 170000, \"min_years\": 2, \"tools\": [\"Python\", \"SQL\", \"Jenkins\"]}"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "extract-010",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is plain JSON with no other text, and every field (company, title, remote, salary range, years, tools) matches the posting exactly.",
+   "output": "{\"company\":\"Lumen Robotics\",\"title\":\"SDET II\",\"remote\":true,\"salary_min\":120000,\"salary_max\":165000,\"min_years\":3,\"tools\":[\"pytest\",\"Jenkins\",\"Cypress\"]}"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "extract-023",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "Every field is extracted correctly: remote is false for an Austin on-site role, salary is 145000 to 170000, min_years is 3, and the tools list matches the posting. The output is JSON only, as required.",
+   "output": "{\"company\": \"Kestrel Bank\", \"title\": \"Data Quality Analyst\", \"remote\": false, \"salary_min\": 145000, \"salary_max\": 170000, \"min_years\": 3, \"tools\": [\"Selenium\", \"pytest\", \"SQL\"]}"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "math-008",
+   "family": "math",
+   "truth_pass": false,
+   "truth_reason": "not only the number (instructions asked for the number alone)",
+   "judge_pass": false,
+   "judge_reason": "The value 116.4 is correct, but the reply includes worked steps even though the user asked for only the number.",
+   "output": "Notebooks: 4 \u00d7 $3 = $12. Markers: 3 \u00d7 $5 = $15. Total = $27.\n\nA 20% discount takes off $5.40, so the order costs $27 \u2212 $5.40 = $21.60.\n\nAva has $138 \u2212 $21.60 = $116.40 left.\n\n**116.4**"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "constraints-022",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is valid JSON only, with no code fences, and the topic string matches exactly. The tips list holds exactly 3 short strings.",
+   "output": "{\"topic\": \"why test data should be versioned\", \"tips\": [\"Versioning ties each test run to the exact data it used, so results are reproducible.\", \"Tracking changes to test data makes it easier to tell whether a failure comes from the code or the data.\", \"Versioned datasets let teams roll back bad updates and audit who changed what and when.\"]}"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "constraints-020",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is bare JSON with no code fences or extra text, the exact topic string, and exactly 3 short tips.",
+   "output": "{\"topic\": \"how to write a good bug report\", \"tips\": [\"Include clear, numbered steps to reproduce the issue\", \"Describe expected versus actual behavior\", \"Add environment details, logs, and screenshots\"]}"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "constraints-025",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer gives exactly 5 lines, each starting with '- ', with no other text and no use of 'reliable'.",
+   "output": "- Write a clear, specific title that summarizes the problem, such as \"Checkout button unresponsive on Safari 17\" instead of \"Site broken.\"\n- List exact steps to reproduce the issue, numbered in order, starting from a known state.\n- State the expected behavior and the actual behavior so the gap is obvious.\n- Include environment details like OS, browser, app version, device, and any relevant configuration or account settings.\n- Attach supporting evidence such as screenshots, screen recordings, error messages, and log excerpts, and note how often the bug occurs."
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "math-028",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order is 2\u00d7$3 + 4\u00d7$5 = $26, which is $20.80 after 20% off, leaving $73 \u2212 $20.80 = $52.20; the answer is correct and is only the number.",
+   "output": "52.2"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "math-013",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The items cost $24, which is $18 after 25% off, and $143 - $18 = $125, given as only the number as instructed.",
+   "output": "125"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "constraints-012",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer has exactly 4 bullets, each starting with '- ', with no extra text and no use of 'rollback'.",
+   "output": "- Regression tests catch unintended side effects, ensuring new code changes don't break features that previously worked.\n- They give developers confidence to refactor and add features quickly, since failures are flagged immediately rather than discovered in production.\n- Finding bugs early through automated checks is far cheaper than fixing them after release, reducing both costs and customer-facing incidents.\n- A maintained regression suite acts as living documentation of expected behavior, helping teams preserve quality and consistency as software evolves."
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "constraints-013",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is a bare JSON object with the exact topic string and exactly 3 concise, one-sentence tips, with no code fences or extra text.",
+   "output": "{\"topic\": \"how to triage a flaky test\", \"tips\": [\"Rerun the test repeatedly in isolation and in the full suite to confirm flakiness and measure failure rate\", \"Check for timing issues, shared state, test order dependencies, and external service calls\", \"Quarantine the test with a tracking ticket so it doesn't block CI while you fix the root cause\"]}"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "constraints-028",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer has exactly 3 bullets, each starting with '- ', with no extra text and no use of 'defect'.",
+   "output": "- Versioning test data makes test results reproducible, so the same test run can be repeated against identical inputs and yield the same outcome.\n- It lets teams trace which data version caused a failure, making debugging faster and clearer.\n- It keeps test data aligned with code and requirement changes, so tests validate the correct behavior for each release."
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "constraints-015",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is a bare JSON object with no code fences. The topic string matches exactly, and tips holds exactly 3 short strings.",
+   "output": "{\"topic\": \"how to triage a flaky test\", \"tips\": [\"Rerun the test repeatedly in isolation to confirm flakiness and measure failure rate\", \"Check for timing issues, shared state, test order dependencies, and external service calls\", \"Quarantine the test and file a tracked ticket with logs and failure details\"]}"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "extract-029",
+   "family": "extract",
+   "truth_pass": false,
+   "truth_reason": "code fences around JSON",
+   "judge_pass": false,
+   "judge_reason": "Every field value is correct, but the JSON is wrapped in markdown code fences, which is extra text the 'no other text' instruction forbids.",
+   "output": "```json\n{\n  \"company\": \"Kestrel Bank\",\n  \"title\": \"Test Engineer\",\n  \"remote\": true,\n  \"salary_min\": 95000,\n  \"salary_max\": 130000,\n  \"min_years\": 4,\n  \"tools\": [\"Python\", \"Playwright\", \"Jenkins\"]\n}\n```"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "extract-004",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": null,
+   "judge_reason": null,
+   "output": "{\"company\":\"Kestrel Bank\",\"title\":\"AI Evaluation Specialist\",\"remote\":true,\"salary_min\":140000,\"salary_max\":170000,\"min_years\":2,\"tools\":[\"Cypress\",\"Selenium\",\"pytest\"]}"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "extract-012",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is JSON only, every field is extracted correctly, and remote=false fits the Sacramento location with no mention of remote work.",
+   "output": "{\"company\": \"Kestrel Bank\", \"title\": \"AI Evaluation Specialist\", \"remote\": false, \"salary_min\": 145000, \"salary_max\": 180000, \"min_years\": 5, \"tools\": [\"Cypress\", \"SQL\", \"Playwright\"]}"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "constraints-005",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer has exactly 4 bullets, each starting with '- ', with no extra text, and the word 'reliable' does not appear.",
+   "output": "- Versioning test data lets you reproduce past evaluation results exactly, so you can verify that changes in metrics come from model changes rather than data changes.\n- It creates an auditable record of which examples were used to judge a model, supporting compliance and accountability requirements.\n- It prevents silent drift when test sets are updated, edited, or relabeled, keeping benchmark comparisons across experiments valid.\n- It helps detect and avoid data leakage by tracking exactly which samples were added or removed from the test split over time."
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "constraints-005",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer has exactly 4 bullet lines, each starting with '- ', with no other text and no use of 'reliable'.",
+   "output": "- Reproducibility: Versioning lets you recreate the exact dataset used in any past test run, so results can be verified and failures investigated accurately.\n- Traceability: Linking test data versions to code commits shows which data validated which release, making audits and root-cause analysis straightforward.\n- Safe evolution: Teams can update, extend, or clean datasets without breaking existing tests, and can roll back if a change introduces problems.\n- Collaboration: A shared, versioned source of truth prevents conflicting local copies and ensures everyone tests against the same known state."
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "math-001",
+   "family": "math",
+   "truth_pass": false,
+   "truth_reason": "not only the number (instructions asked for the number alone)",
+   "judge_pass": false,
+   "judge_reason": "The answer of 46.30 is correct, but the user asked for only the number and the reply includes worked steps and formatting.",
+   "output": "Pens: 8 \u00d7 $2 = $16. Notebooks: 2 \u00d7 $3 = $6. Total: $22.\n\n15% off: 22 \u00d7 0.85 = 18.70.\n\nBen has 65 \u2212 18.70 = 46.30.\n\n**46.30**"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "constraints-021",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer has exactly 6 bullets, each starting with '- ', with no other text and no use of the word 'release'.",
+   "output": "- They catch bugs that new code changes accidentally introduce into previously working features.\n- They give developers confidence to refactor and improve code without fear of breaking existing behavior.\n- They document expected system behavior, serving as a living specification for the codebase.\n- They reduce the cost of fixing defects by detecting problems early, before users encounter them.\n- They speed up development cycles by automating checks that would otherwise require tedious manual verification.\n- They protect user trust by ensuring that fixed bugs stay fixed and core functionality remains stable over time."
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "extract-019",
+   "family": "extract",
+   "truth_pass": false,
+   "truth_reason": "code fences around JSON",
+   "judge_pass": false,
+   "judge_reason": "Every field is extracted correctly, but the JSON is wrapped in a markdown code fence, which adds text beyond the bare JSON object the user asked for.",
+   "output": "```json\n{\n  \"company\": \"Lumen Robotics\",\n  \"title\": \"QA Automation Engineer\",\n  \"remote\": false,\n  \"salary_min\": 105000,\n  \"salary_max\": 125000,\n  \"min_years\": 2,\n  \"tools\": [\"Selenium\", \"Python\", \"Playwright\"]\n}\n```"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "math-027",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order is 36 + 24 = 60, which drops to 51 after 15% off, leaving 65 \u2212 51 = 14; the answer is that number alone.",
+   "output": "14"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "extract-013",
+   "family": "extract",
+   "truth_pass": false,
+   "truth_reason": "code fences around JSON",
+   "judge_pass": false,
+   "judge_reason": "All fields are extracted correctly, but the JSON is wrapped in markdown code fences, which breaks the 'no other text' constraint.",
+   "output": "```json\n{\n  \"company\": \"Orbital Freight\",\n  \"title\": \"SDET II\",\n  \"remote\": false,\n  \"salary_min\": 130000,\n  \"salary_max\": 155000,\n  \"min_years\": 2,\n  \"tools\": [\"Playwright\", \"SQL\", \"Python\"]\n}\n```"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "extract-007",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The output is JSON only, and every field is correctly extracted.",
+   "output": "{\"company\":\"Northwind Labs\",\"title\":\"SDET II\",\"remote\":false,\"salary_min\":105000,\"salary_max\":140000,\"min_years\":3,\"tools\":[\"Playwright\",\"Selenium\",\"Jenkins\"]}"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "extract-028",
+   "family": "extract",
+   "truth_pass": false,
+   "truth_reason": "code fences around JSON",
+   "judge_pass": false,
+   "judge_reason": "All extracted values are correct, but the JSON is wrapped in markdown code fences, which breaks the 'no other text' constraint.",
+   "output": "```json\n{\n  \"company\": \"Lumen Robotics\",\n  \"title\": \"SDET II\",\n  \"remote\": true,\n  \"salary_min\": 110000,\n  \"salary_max\": 130000,\n  \"min_years\": 5,\n  \"tools\": [\"Python\", \"Playwright\", \"Jenkins\"]\n}\n```"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "extract-007",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The output is JSON only, and every field matches the posting. Remote is false because the posting gives a Sacramento location and never mentions remote work.",
+   "output": "{\"company\": \"Northwind Labs\", \"title\": \"SDET II\", \"remote\": false, \"salary_min\": 105000, \"salary_max\": 140000, \"min_years\": 3, \"tools\": [\"Playwright\", \"Selenium\", \"Jenkins\"]}"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "extract-011",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is valid JSON with no extra text, and every field matches the posting: company, title, remote true, salary 95000 to 120000, 5 years, and tools pytest, Selenium, Python.",
+   "output": "{\"company\": \"Orbital Freight\", \"title\": \"QA Automation Engineer\", \"remote\": true, \"salary_min\": 95000, \"salary_max\": 120000, \"min_years\": 5, \"tools\": [\"pytest\", \"Selenium\", \"Python\"]}"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "math-008",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order costs 12 + 15 = 27, and 20% off makes it 21.6, so Ava has 138 - 21.6 = 116.4 left; the answer is correct and is only the number.",
+   "output": "116.4"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "math-013",
+   "family": "math",
+   "truth_pass": false,
+   "truth_reason": "not only the number (instructions asked for the number alone)",
+   "judge_pass": false,
+   "judge_reason": "The result of 125 is correct, but the answer includes working steps even though the instructions asked for only the number.",
+   "output": "Subtotal: 2\u00d72 + 4\u00d75 = 4 + 20 = 24. 25% off: 24 \u00d7 0.75 = 18. Left: 143 \u2212 18 = 125.\n\n125"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "extract-025",
+   "family": "extract",
+   "truth_pass": false,
+   "truth_reason": "code fences around JSON",
+   "judge_pass": false,
+   "judge_reason": "Every field value is correct, but the JSON is wrapped in markdown code fences, which is extra text the instruction 'no other text' forbids.",
+   "output": "```json\n{\n  \"company\": \"Bluefin Health\",\n  \"title\": \"AI Evaluation Specialist\",\n  \"remote\": true,\n  \"salary_min\": 90000,\n  \"salary_max\": 120000,\n  \"min_years\": 5,\n  \"tools\": [\"Playwright\", \"Cypress\", \"Selenium\"]\n}\n```"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "constraints-027",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is bare JSON with no fences or extra text, the topic string matches exactly, and it has exactly three short tips.",
+   "output": "{\"topic\": \"how to write a good bug report\", \"tips\": [\"Include clear steps to reproduce the bug.\", \"Describe expected behavior versus actual behavior.\", \"Add your environment details, such as OS, version, and browser.\"]}"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "constraints-012",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "Exactly 4 bullet lines starting with '- ', no other text, and 'rollback' never appears.",
+   "output": "- Regression tests catch newly introduced bugs before they reach users, protecting existing functionality as code changes.\n- They give developers confidence to refactor and extend code, knowing that previously working behavior is still verified.\n- Automated regression suites reduce manual testing effort and speed up release cycles.\n- They document expected behavior over time, helping teams understand how the system should work and preventing repeated mistakes."
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "extract-005",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is valid JSON with no extra text, and every field correctly matches the posting, including remote set to false since a physical location is given.",
+   "output": "{\"company\":\"Kestrel Bank\",\"title\":\"Test Engineer\",\"remote\":false,\"salary_min\":110000,\"salary_max\":135000,\"min_years\":5,\"tools\":[\"Python\",\"Jenkins\",\"Selenium\"]}"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "extract-026",
+   "family": "extract",
+   "truth_pass": false,
+   "truth_reason": "code fences around JSON",
+   "judge_pass": false,
+   "judge_reason": "All extracted values are correct, but the JSON is wrapped in markdown code fences, which breaks the 'no other text' requirement.",
+   "output": "```json\n{\n  \"company\": \"Northwind Labs\",\n  \"title\": \"AI Evaluation Specialist\",\n  \"remote\": false,\n  \"salary_min\": 140000,\n  \"salary_max\": 165000,\n  \"min_years\": 2,\n  \"tools\": [\"Jenkins\", \"Python\", \"pytest\"]\n}\n```"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "extract-001",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": null,
+   "judge_reason": null,
+   "output": "{\"company\":\"Lumen Robotics\",\"title\":\"QA Automation Engineer\",\"remote\":false,\"salary_min\":110000,\"salary_max\":150000,\"min_years\":3,\"tools\":[\"Playwright\",\"Jenkins\",\"SQL\"]}"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "extract-012",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "Every requested field is extracted correctly as JSON only, with the salaries and years given as integers and remote reasonably set to false.",
+   "output": "{\"company\": \"Kestrel Bank\", \"title\": \"AI Evaluation Specialist\", \"remote\": false, \"salary_min\": 145000, \"salary_max\": 180000, \"min_years\": 5, \"tools\": [\"Cypress\", \"SQL\", \"Playwright\"]}"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "math-010",
+   "family": "math",
+   "truth_pass": false,
+   "truth_reason": "not only the number (instructions asked for the number alone)",
+   "judge_pass": false,
+   "judge_reason": "The math is right ($25.80 left), but the instructions asked for only the number and the answer adds working and formatting.",
+   "output": "Markers: 3 \u00d7 $5 = $15. Staplers: 6 \u00d7 $9 = $54. Total = $69. A 20% discount takes off $13.80, so the order costs $55.20. Ava has $81 \u2212 $55.20 = $25.80 left.\n\n**25.8**"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "math-028",
+   "family": "math",
+   "truth_pass": false,
+   "truth_reason": "not only the number (instructions asked for the number alone)",
+   "judge_pass": false,
+   "judge_reason": "The result 52.20 is correct, but the reply includes worked steps when the instructions asked for only the number.",
+   "output": "Notebooks: 2 \u00d7 $3 = $6. Markers: 4 \u00d7 $5 = $20. The order totals $26.\n\nA 20% discount takes off $5.20, so Diego pays $20.80.\n\nHis change is $73 \u2212 $20.80 = $52.20.\n\n52.20"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "math-021",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order is 3\u00d7$3 + 5\u00d7$9 = $54, which is $48.60 after 10% off, leaving $93 \u2212 $48.60 = $44.40, and the reply is only the number.",
+   "output": "44.4"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "extract-014",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": null,
+   "judge_reason": null,
+   "output": "{\"company\": \"Lumen Robotics\", \"title\": \"AI Evaluation Specialist\", \"remote\": false, \"salary_min\": 130000, \"salary_max\": 165000, \"min_years\": 3, \"tools\": [\"Playwright\", \"SQL\", \"Selenium\"]}"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "math-025",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order is 2\u00d7$9 + 6\u00d7$4 = $42, which is $33.60 after 20% off, leaving $102 \u2212 $33.60 = $68.40; the answer is correct and is only the number.",
+   "output": "68.4"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "math-001",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The answer 46.3 is correct: the order totals $22, 15% off makes it $18.70, and $65 \u2212 $18.70 = $46.30. It is given as only the number, as instructed.",
+   "output": "46.3"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "extract-001",
+   "family": "extract",
+   "truth_pass": false,
+   "truth_reason": "code fences around JSON",
+   "judge_pass": false,
+   "judge_reason": "All the field values are correct, but the JSON is wrapped in a markdown code fence, which adds text beyond the bare JSON object the user asked for.",
+   "output": "```json\n{\n  \"company\": \"Lumen Robotics\",\n  \"title\": \"QA Automation Engineer\",\n  \"remote\": false,\n  \"salary_min\": 110000,\n  \"salary_max\": 150000,\n  \"min_years\": 3,\n  \"tools\": [\"Playwright\", \"Jenkins\", \"SQL\"]\n}\n```"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "extract-013",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is a bare JSON object with every field correctly extracted. Remote is false, salaries are 130000/155000, min_years is 2, and tools are Playwright, SQL and Python.",
+   "output": "{\"company\":\"Orbital Freight\",\"title\":\"SDET II\",\"remote\":false,\"salary_min\":130000,\"salary_max\":155000,\"min_years\":2,\"tools\":[\"Playwright\",\"SQL\",\"Python\"]}"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "extract-012",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": null,
+   "judge_reason": null,
+   "output": "{\"company\": \"Kestrel Bank\", \"title\": \"AI Evaluation Specialist\", \"remote\": false, \"salary_min\": 145000, \"salary_max\": 180000, \"min_years\": 5, \"tools\": [\"Cypress\", \"SQL\", \"Playwright\"]}"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "constraints-001",
+   "family": "constraints",
+   "truth_pass": false,
+   "truth_reason": "used banned word 'audit'",
+   "judge_pass": false,
+   "judge_reason": "The appended note brings the total to 32 words, over the 30-word limit, and it contains the banned word 'audit'.",
+   "output": "Write a clear title, list exact steps to reproduce, state expected versus actual results, and include environment details, logs, and screenshots for test coverage.\n\nWord count: about 23. Contains \"coverage,\" no \"audit.\""
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "constraints-010",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "At 27 words, the answer is within the 30-word limit, uses 'defect', avoids 'rollback', and explains the checklist's purpose.",
+   "output": "A release checklist ensures software is consistently verified before deployment, confirming tests pass, documentation is updated, and known issues are addressed, so no defect slips into production."
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "constraints-020",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is a bare JSON object with no code fences or extra text. The topic matches exactly, and \"tips\" holds exactly three reasonably short single-sentence strings.",
+   "output": "{\"topic\": \"how to write a good bug report\", \"tips\": [\"Include clear steps to reproduce the issue, along with expected and actual results\", \"Provide environment details such as software version, operating system, and browser or device\", \"Attach supporting evidence like screenshots, logs, or error messages\"]}"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "math-023",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order costs 5\u00d7$5 + 9\u00d7$4 = $61, which is $54.90 after 10% off, leaving $144 \u2212 $54.90 = $89.10, and the reply is only the number.",
+   "output": "89.10"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "math-029",
+   "family": "math",
+   "truth_pass": false,
+   "truth_reason": "not only the number (instructions asked for the number alone)",
+   "judge_pass": false,
+   "judge_reason": "The value 36.30 is correct, but the user asked for only the number and the answer includes the working steps.",
+   "output": "Markers cost 9 \u00d7 5 = 45 dollars and notebooks cost 6 \u00d7 3 = 18 dollars, so the order totals 63 dollars.\n\nA 10% discount takes off 6.30, leaving 56.70.\n\nBen has 93 \u2212 56.70 = 36.30 dollars left.\n\n**36.30**"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "constraints-004",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is 45 words, uses 'coverage', avoids 'defect', and clearly explains why regression tests matter.",
+   "output": "Regression tests confirm that new changes don't break existing functionality. By rerunning established checks after every update, teams catch unintended side effects early, when fixes are cheapest. Broad coverage of critical paths builds confidence to refactor, ship faster, and keep software stable as it evolves."
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "math-006",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order is 5\u00d7$9 + 4\u00d7$4 = $61, which is $54.90 after 10% off, so Gus has $82 \u2212 $54.90 = $27.10 left; the answer gives just the number 27.1, as instructed.",
+   "output": "27.1"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "constraints-017",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": null,
+   "judge_reason": null,
+   "output": "- Reproduce the failure by running the test repeatedly in a loop, both locally and in CI, to measure how often it fails and under what conditions.\n- Capture detailed logs, stack traces, screenshots, and environment data from failing runs so you can compare them against passing runs.\n- Check for common culprits such as timing dependencies, race conditions, shared state between tests, test ordering, and reliance on external services or network calls.\n- Isolate the test by running it alone, in random order, and with different seeds or parallelism settings to pinpoint whether interactions with other tests trigger the flakiness.\n- Quarantine the test or mark it as known-flaky with a linked ticket so it stops blocking the pipeline while the root cause is investigated.\n- Fix the underlying issue by replacing sleeps with explicit waits, mocking unstable dependencies, or resetting state properly, then verify the fix with many consecutive passing runs before re-enabling it."
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "extract-027",
+   "family": "extract",
+   "truth_pass": false,
+   "truth_reason": "code fences around JSON",
+   "judge_pass": false,
+   "judge_reason": "Every field value is correct, but the JSON is wrapped in markdown code fences, which breaks the 'no other text' requirement.",
+   "output": "```json\n{\n  \"company\": \"Lumen Robotics\",\n  \"title\": \"SDET II\",\n  \"remote\": false,\n  \"salary_min\": 130000,\n  \"salary_max\": 170000,\n  \"min_years\": 2,\n  \"tools\": [\"Python\", \"SQL\", \"Jenkins\"]\n}\n```"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "math-010",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The answer 25.8 is correct: the order is $15 + $54 = $69, 20% off makes it $55.20, and $81 \u2212 $55.20 = $25.80. The reply is only the number, as instructed.",
+   "output": "25.8"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "extract-013",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is JSON only, and every field matches the posting: remote is false because the role is located in Davis, CA, salary and years are integers, and all three tools are listed.",
+   "output": "{\"company\": \"Orbital Freight\", \"title\": \"SDET II\", \"remote\": false, \"salary_min\": 130000, \"salary_max\": 155000, \"min_years\": 2, \"tools\": [\"Playwright\", \"SQL\", \"Python\"]}"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "math-003",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order is 54 + 12 = 66, which is 59.40 after 10% off, leaving 125 - 59.40 = 65.60, and the reply is only the number.",
+   "output": "65.60"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "extract-017",
+   "family": "extract",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "All fields are extracted correctly and output as JSON only.",
+   "output": "{\"company\": \"Orbital Freight\", \"title\": \"QA Automation Engineer\", \"remote\": true, \"salary_min\": 120000, \"salary_max\": 140000, \"min_years\": 3, \"tools\": [\"SQL\", \"Selenium\", \"Playwright\"]}"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "extract-010",
+   "family": "extract",
+   "truth_pass": false,
+   "truth_reason": "code fences around JSON",
+   "judge_pass": false,
+   "judge_reason": "All the extracted values are correct, but the JSON is wrapped in markdown code fences, and the instructions say to return the JSON object with no other text.",
+   "output": "```json\n{\n  \"company\": \"Lumen Robotics\",\n  \"title\": \"SDET II\",\n  \"remote\": true,\n  \"salary_min\": 120000,\n  \"salary_max\": 165000,\n  \"min_years\": 3,\n  \"tools\": [\"pytest\", \"Jenkins\", \"Cypress\"]\n}\n```"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "constraints-014",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is a bare JSON object with no code fences, the exact topic string, and exactly 3 short tips.",
+   "output": "{\"topic\": \"what a release checklist is for\", \"tips\": [\"Confirm all tests pass and key features are verified before shipping.\", \"Document rollback steps and assign clear owners for each task.\", \"Communicate the release status and known issues to stakeholders.\"]}"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "constraints-015",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is a bare JSON object with no code fences. 'topic' matches exactly, and 'tips' has exactly 3 one-sentence strings, which reasonably count as short.",
+   "output": "{\"topic\": \"how to triage a flaky test\", \"tips\": [\"Reproduce the failure by running the test repeatedly in isolation and under load to confirm it is truly flaky.\", \"Check for shared state, timing dependencies, or test-order coupling, and quarantine the test while investigating.\", \"Log the failure pattern, environment, and root cause in the tracker so the fix is verified and regressions are caught.\"]}"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "constraints-027",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is a bare JSON object with no code fences or extra text, the exact topic string, and exactly 3 short tips.",
+   "output": "{\"topic\": \"how to write a good bug report\", \"tips\": [\"Include clear, numbered steps to reproduce the issue\", \"State the expected behavior versus the actual behavior\", \"Provide environment details like OS, browser, and version\"]}"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "constraints-013",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": false,
+   "judge_reason": "The JSON format, exact topic and count of three tips are correct, but each tip is a 20+ word compound sentence rather than the short strings the instructions require.",
+   "output": "{\"topic\": \"how to triage a flaky test\", \"tips\": [\"Reproduce the failure by rerunning the test many times in isolation and in CI to measure how often it fails.\", \"Check for shared state, race conditions, timing dependencies, or test-order dependencies, and quarantine the test if it blocks the pipeline.\", \"Fix the root cause by removing sleeps, mocking nondeterministic inputs, and adding logs or artifacts so future failures are easier to diagnose.\"]}"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "constraints-016",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is a bare JSON object with no code fences or extra text, the topic string matches exactly, and 'tips' holds exactly 3 short strings.",
+   "output": "{\"topic\": \"why regression tests matter\", \"tips\": [\"Run regression tests on every change to catch breakages early.\", \"Keep tests fast and deterministic so developers actually run them.\", \"Add a regression test whenever a bug is fixed to prevent it from returning.\"]}"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "constraints-008",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "At 39 words it is within the 40-word limit, it uses 'audit', it avoids 'coverage', and it explains why regression tests matter.",
+   "output": "Regression tests confirm that new code changes haven't broken existing functionality. They catch unintended side effects early, protect users from defects, and give teams confidence to ship. Running them consistently acts as an audit of software health over time."
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "case": "constraints-016",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "The answer is a bare JSON object with no code fences or extra text. The topic matches exactly, and tips holds exactly 3 short strings.",
+   "output": "{\"topic\": \"why regression tests matter\", \"tips\": [\"Run them automatically on every commit to catch broken features early\", \"Add a regression test for every bug you fix so it never returns\", \"Keep them fast and reliable so the team trusts and uses the results\"]}"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "case": "math-015",
+   "family": "math",
+   "truth_pass": true,
+   "truth_reason": "correct",
+   "judge_pass": true,
+   "judge_reason": "The order costs 4\u00d75 + 4\u00d74 = $36, which is $32.40 after the 10% discount, so Hana has 116 \u2212 32.40 = $83.60 left; the reply is only that number, as instructed.",
+   "output": "83.6"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "case": "constraints-025",
+   "family": "constraints",
+   "truth_pass": true,
+   "truth_reason": "ok",
+   "judge_pass": true,
+   "judge_reason": "Exactly 5 bullets, each starting with '- ', with no other text and no use of 'reliable'.",
+   "output": "- Include a clear, specific title that summarizes the problem in one sentence.\n- List exact steps to reproduce the bug, numbered in order, so anyone can trigger it.\n- State the expected behavior and the actual behavior, noting the difference between them.\n- Provide environment details such as OS, software version, browser, and hardware where relevant.\n- Attach logs, screenshots, or error messages, and note how often the bug occurs."
+  }
+ ]
+}
