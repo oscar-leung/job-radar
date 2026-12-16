@@ -46,6 +46,12 @@ jobs:
           k="$(printf '%s' "$ANTHROPIC_API_KEY" | tr -d '[:space:]')"
           case "$k" in sk-ant-*) ;; *) echo "::error::ANTHROPIC_API_KEY doesn't look like a Claude API key (should start with sk-ant-). Re-paste only the key itself."; exit 1;; esac
           case "$NOTION_TOKEN" in ntn_*|secret_*) ;; *) echo "::error::NOTION_TOKEN doesn't look like a Notion integration token (ntn_... or secret_...)."; exit 1;; esac
+          # Fail in seconds, not minutes, when the key is expired or revoked (free call, no tokens used).
+          code=$(curl -s -o /dev/null -w '%{http_code}' https://api.anthropic.com/v1/models \
+            -H "x-api-key: $k" -H "anthropic-version: 2023-06-01")
+          if [ "$code" = "401" ] || [ "$code" = "403" ]; then
+            echo "::error::ANTHROPIC_API_KEY was rejected ($code). Make a new key in the Claude Console and update the repo secret."; exit 1
+          fi
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
@@ -65,7 +71,7 @@ jobs:
           fi
       - name: SOQ drafts for new state jobs (CalCareers)
         if: ${{ always() && inputs.dry_run != true }}
-        run: python -m job_radar soq --write-notion --limit 6 --max-usd 6
+        run: python -m job_radar soq --write-notion --limit 12 --max-usd 6
       - name: Save seen-postings cache
         if: always()
         uses: actions/cache/save@v4
