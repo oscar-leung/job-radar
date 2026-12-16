@@ -1,0 +1,24 @@
+name: SOQ drafts (state jobs backlog)
+on:
+  workflow_dispatch:
+    inputs:
+      limit: { description: "Rows to draft", default: "25" }
+      max_usd: { description: "Budget cap", default: "6" }
+jobs:
+  soq:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+      NOTION_DATABASE_ID: ${{ secrets.NOTION_DATABASE_ID }}
+      RESUME_MD: ${{ secrets.RESUME_MD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e .
+      - run: python -m job_radar soq --write-notion --limit ${{ inputs.limit }} --max-usd ${{ inputs.max_usd }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: soq-drafts, path: "reports/soq/", retention-days: 30 }

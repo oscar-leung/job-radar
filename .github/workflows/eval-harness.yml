@@ -10,6 +10,9 @@ on:
       models:
         description: "Models under test"
         default: "claude-haiku-5-5 claude-sonnet-5-5 claude-opus-5-5"
+      judge:
+        description: "Judge model"
+        default: "claude-opus-5-5"
 
 jobs:
   harness:
@@ -25,7 +28,7 @@ jobs:
       - name: Run models + judge (Batch API, half price)
         if: github.event_name == 'workflow_dispatch'
         env: { ANTHROPIC_API_KEY: "${{ secrets.ANTHROPIC_API_KEY }}" }
-        run: python -m evalh.run --n ${{ inputs.n }} --models ${{ inputs.models }}
+        run: python -m evalh.run --n ${{ inputs.n }} --models ${{ inputs.models }} --judge ${{ inputs.judge }}
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'workflow_dispatch'
         with: { name: harness-results, path: eval-harness/results/, retention-days: 90 }
