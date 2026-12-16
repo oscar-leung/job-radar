@@ -38,6 +38,20 @@ The smallest model followed format instructions best.
 **The LLM judge agreed with the code graders on 99% of 265 outputs**: 1 false pass (it called
 code fences "only formatting") and 2 false fails.
 
+### Which model should be the judge? (Dec 16, 2026: 120 cases x 3 models, each judged by each model)
+
+| Judge | Agrees with code grading | Real failures it missed | Correct answers it rejected | Judge cost |
+|---|---|---|---|---|
+| Opus 5.5 | 98% | 3% (2 of ~70) | 4 | $0.88 |
+| Sonnet 5.5 | 94% | 28% (20) | 0 | $0.58 |
+| Haiku 5.5 | 95% | 27% (17) | 1 | $0.23 |
+
+Every judge saw all 360 answers. The answers are regenerated on each run, so the sets differ a little.
+The headline agreement numbers look close (94–98%), but they hide the number that matters:
+**the cheaper judges passed about a quarter of the answers that were actually wrong.** Most of those were
+format slips ("only formatting", "minor fence"). Sonnet as a judge was no better than Haiku at 2.5x the cost.
+If a cheap judge gates a pipeline, pair it with code checks for anything checkable.
+
 ### What the first run taught me
 My first graders were too lenient: they stripped code fences and pulled the number out of a worked answer.
 On that run the judge "disagreed" with the graders 18% of the time. When I read its 46 rejections,
