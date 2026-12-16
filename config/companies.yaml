@@ -361,6 +361,8 @@ title_include:
   - "trust (&|and) safety|content (review|moderation)|data (quality|operations)"
   # Nov 26: stretch lanes Oscar wants (support/solutions/implementation, V&V, innovation, data ops)
   - "verification|validation|implementation (engineer|specialist)|solutions engineer|customer success engineer|innovation|operations analyst|clinical (ai|informatics|systems)"
+  # Dec 16: Oscar wants software engineering roles too, not only QA-adjacent titles
+  - "software (engineer|developer)|\\bswe\\b|developer|programmer|full.?stack|back.?end|front.?end|mobile engineer|ios engineer|android engineer|application engineer"
 title_exclude:
   - "director"
   - "\\bvp\\b"
