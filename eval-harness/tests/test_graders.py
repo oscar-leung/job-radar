@@ -47,3 +47,10 @@ def test_every_generated_case_has_a_reachable_pass():
             assert grade("math", str(c.expected["answer"]), c.expected)[0]
         if c.family == "extract":
             assert grade("extract", json.dumps(c.expected), c.expected)[0]
+
+
+def test_parse_verdict_handles_fences_and_prose():
+    from evalh.run import parse_verdict
+    assert parse_verdict('```json\n{"pass": false, "reason": "x"}\n```')["pass"] is False
+    assert parse_verdict('Checking... the count is 4.\n{"pass": true, "reason": "ok"}')["pass"] is True
+    assert parse_verdict("no verdict here") is None

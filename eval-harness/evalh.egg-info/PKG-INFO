@@ -1,0 +1,6 @@
+Metadata-Version: 2.4
+Name: evalh
+Version: 0.1.0
+Summary: Grade LLM outputs with code checks and an LLM judge, and measure the judge
+Requires-Python: >=3.10
+Requires-Dist: anthropic>=0.40

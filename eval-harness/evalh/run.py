@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import re
 import time
 from pathlib import Path
 
@@ -68,7 +69,7 @@ def main() -> None:
             spend[m] = spend.get(m, 0) + cost(m, res.message.usage)
 
     jreqs = [{"custom_id": f"j{i}", "params": {
-        "model": a.judge, "max_tokens": 600, "system": JUDGE_SYSTEM,
+        "model": a.judge, "max_tokens": 1200, "system": JUDGE_SYSTEM,
         "messages": [{"role": "user", "content": f"<instructions>\n{cases[cid].prompt}\n</instructions>\n\n"
                                                  f"<answer>\n{out}\n</answer>"}]}}
         for i, ((m, cid), out) in enumerate(answers.items())]
@@ -78,11 +79,9 @@ def main() -> None:
         if res.type != "succeeded":
             continue
         spend["judge"] = spend.get("judge", 0) + cost(a.judge, res.message.usage)
-        try:
-            t = text_of(res.message).strip().strip("`").removeprefix("json").strip()
-            verdicts[keys[int(k[1:])]] = json.loads(t)
-        except (ValueError, IndexError):
-            pass
+        v = parse_verdict(text_of(res.message))
+        if v is not None:
+            verdicts[keys[int(k[1:])]] = v
 
     rows = []
     for (m, cid), out in answers.items():
@@ -99,6 +98,19 @@ def main() -> None:
     (out_dir / f"{stamp}.json").write_text(json.dumps({"summary": summary, "rows": rows}, indent=1))
     (out_dir / "REPORT.md").write_text(report(summary, stamp))
     print(report(summary, stamp))
+
+
+def parse_verdict(text: str) -> dict | None:
+    """The judge's {"pass": ..., "reason": ...}, wherever it sits in the reply (fences, prose)."""
+    for m in re.finditer(r"\{[^{}]*\}", text, re.S):
+        try:
+            d = json.loads(m.group(0))
+        except ValueError:
+            continue
+        if isinstance(d.get("pass"), bool):
+            return d
+    m = re.search(r'"?pass"?\s*[:=]\s*(true|false)', text, re.I)
+    return {"pass": m.group(1).lower() == "true", "reason": text.strip()[:200]} if m else None
 
 
 def summarize(rows, spend, a) -> dict:
