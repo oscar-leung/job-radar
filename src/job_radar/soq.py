@@ -80,6 +80,11 @@ _AI_BAN = re.compile(r"(artificial intelligence|\bAI\b|chatgpt|generative)[^.]{0
 _DUTY = re.compile(r'href="([^"]+)"[^>]*>[^<]*duty statement', re.I)
 
 
+LICENSED = re.compile(r"\b(attorney|counsel|nurse|physician|psychiatrist|pharmacist|dentist|"
+                      r"veterinar|civil engineer|structural engineer|peace officer|correctional officer|"
+                      r"firefighter|social worker|clinical psycholog)", re.I)
+
+
 def ai_banned(text: str) -> bool:
     return bool(_AI_BAN.search(text or ""))
 
@@ -174,6 +179,8 @@ def run_soq(settings: Settings, limit: int, model: str, judge_model: str, effort
         {"property": "Source Platform", "select": {"equals": "CalCareers"}},
         {"property": "Status", "select": {"equals": "Not Applied"}},   # Drafting = SOQ already in progress
         {"property": "JD URL", "url": {"contains": "calcareers.ca.gov"}},
+        {"or": [{"property": "Fit", "select": {"is_empty": True}},
+                {"property": "Fit", "select": {"does_not_equal": "⚪ Skip"}}]},
     ]})
     rows.sort(key=lambda r: r.get("created_time", ""), reverse=True)
 
@@ -185,6 +192,8 @@ def run_soq(settings: Settings, limit: int, model: str, judge_model: str, effort
     for r in rows:
         if len(reqs) >= limit:
             break
+        if LICENSED.search(tracker.text(r, "Role / Title")):
+            continue   # needs a license the candidate does not hold (bar, nursing, PE...)
         if has_soq(tracker, r["id"]):
             continue
         url = r["properties"]["JD URL"].get("url") or ""

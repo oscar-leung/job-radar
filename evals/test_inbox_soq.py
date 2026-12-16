@@ -44,3 +44,9 @@ def test_soq_markdown_flags_ai_ban_and_audit():
     assert lines[0].startswith("## SOQ draft")
     assert any("own words" in ln for ln in lines) and any("⚠️ minor" in ln for ln in lines)
     assert "### 1. Describe your testing experience." in lines
+
+
+def test_licensed_roles_skipped():
+    assert soq.LICENSED.search("Attorney — Labor Standards Enforcement")
+    assert soq.LICENSED.search("Registered Nurse, Safety")
+    assert not soq.LICENSED.search("Information Technology Specialist II")
