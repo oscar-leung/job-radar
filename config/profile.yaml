@@ -50,6 +50,10 @@ lane_guidance: |
 # Which postings deserve a model call at all. The filter model reads this list.
 relevant_work: |
   - Software engineering: backend, full-stack, frontend, mobile, developer tooling and test tooling
+  - AI/ML engineering and applied AI: LLM apps, agentic workflows, eval harnesses, prompt engineering, AI automation
+  - Automation and integration: RPA, Power Platform, Copilot Studio, systems integration and test, IT Specialist roles
+  - Data engineering and databases: SQL, ETL, data platform QA, Salesforce/CRM data
+  - Accessibility testing (Section 508, screen readers)
   - Software QA, test automation, SDET, quality engineering, release/test infrastructure
   - AI/LLM evaluation, red-teaming, model QA, data annotation/labeling quality, AI trainer work
   - State or public-sector analyst roles where testing, QA, or systems analysis is central
