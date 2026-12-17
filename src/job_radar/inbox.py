@@ -86,7 +86,10 @@ def _body(msg) -> str:
 
 def fetch(m, query: str, limit: int = 200) -> list[dict]:
     """Gmail search syntax via X-GM-RAW. Returns newest first."""
-    typ, data = m.search(None, "X-GM-RAW", f'"{query}"')
+    # Send the query as an IMAP literal so quotes (e.g. "Company Name") and
+    # non-ASCII characters can't break the command (Dec 17: BAD "Could not parse").
+    m.literal = query.encode("utf-8")
+    typ, data = m.search("UTF-8", "X-GM-RAW")
     ids = (data[0].split() if typ == "OK" and data and data[0] else [])[-limit:]
     out = []
     for i in reversed(ids):
