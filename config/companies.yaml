@@ -361,6 +361,12 @@ title_include:
   - "trust (&|and) safety|content (review|moderation)|data (quality|operations)"
   # Nov 26: stretch lanes Oscar wants (support/solutions/implementation, V&V, innovation, data ops)
   - "verification|validation|implementation (engineer|specialist)|solutions engineer|customer success engineer|innovation|operations analyst|clinical (ai|informatics|systems)"
+  # Dec 16: Oscar wants software engineering roles too, not only QA-adjacent titles
+  - "software (engineer|developer)|\\bswe\\b|developer|programmer|full.?stack|back.?end|front.?end|mobile engineer|ios engineer|android engineer|application engineer"
+  # Dec 16 (from his CV): AI/ML, automation/RPA, integration, data engineering, accessibility, platform roles
+  - "\\bai\\b|machine learning|\\bml\\b|\\bllm|prompt engineer|applied ai|ai automation|\\brpa\\b|power platform|copilot"
+  - "integration (engineer|test|specialist)|systems? integration|information technology specialist|it specialist|tester|accessibility|section 508"
+  - "data engineer|database (engineer|administrator|developer)|\\bdba\\b|\\bsql\\b|etl|data platform|salesforce (developer|engineer|admin)|java|python|spring boot|cloud engineer|platform engineer"
 title_exclude:
   - "director"
   - "\\bvp\\b"
