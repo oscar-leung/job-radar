@@ -76,3 +76,5 @@ notion_database_id: "d2c0fa46a231491cbe754cbf5abf272e"
 # Daily inbox summary is posted as a comment on this page, @mentioning this Notion user.
 notion_dashboard_page: "405d76e3aa8a8156a2c3f56cb36d43bf"
 notion_owner_id: "249d9077-cfd0-4539-b542-ae1bd78291c7"
+# Lane-tuning page every scheduled lane reads; `maintain` archives old run-log lines and coach notes.
+notion_tuning_page: "417d76e3aa8a819bb4a5fb8182f845d2"

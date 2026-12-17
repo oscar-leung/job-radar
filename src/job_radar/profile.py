@@ -40,6 +40,7 @@ class Profile:
     notion_database_id: str = ""
     notion_dashboard_page: str = ""   # page that gets the daily summary comment
     notion_owner_id: str = ""         # Notion user to @mention so the comment reaches their phone
+    notion_tuning_page: str = ""      # lane-tuning page kept small by `maintain`
 
     @property
     def locations(self) -> list[str]:
@@ -80,7 +81,7 @@ def load_profile(path: Path | None = None) -> Profile:
     raw = yaml.safe_load(path.read_text()) or {}
     kw = {}
     for k in ("name", "home", "work_country", "lane_guidance", "relevant_work", "notion_database_id",
-              "notion_dashboard_page", "notion_owner_id"):
+              "notion_dashboard_page", "notion_owner_id", "notion_tuning_page"):
         if raw.get(k):
             kw[k] = str(raw[k])
     for k in ("in_area", "global_remote_ok_lanes", "lanes", "resume_versions"):

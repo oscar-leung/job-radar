@@ -255,6 +255,10 @@ def main() -> None:
     fu = sub.add_parser("followups", help="detect employer replies; draft day-7 follow-ups into Notion")
     fu.add_argument("--max-send", type=int, default=5)
     fu.add_argument("--max-usd", type=float, default=3.0)
+    mt = sub.add_parser("maintain", help="archive old run-log lines and coach notes on the lane-tuning page")
+    mt.add_argument("--apply", action="store_true")
+    mt.add_argument("--log-days", type=int, default=3)
+    mt.add_argument("--keep-coach", type=int, default=2)
     a = ap.parse_args()
     settings = Settings()
 
@@ -284,6 +288,9 @@ def main() -> None:
         from .inbox import run_followups
         _clean_env()
         run_followups(settings, a.max_send, a.max_usd)
+    elif a.cmd == "maintain":
+        from .maintenance import run_maintenance
+        run_maintenance(settings.notion_token, PROFILE.notion_tuning_page, a.apply, a.log_days, a.keep_coach)
     elif a.cmd == "sweep":
         from .sweep import run_sweep
         run_sweep(settings, a.limit, a.model, a.write_notion)
