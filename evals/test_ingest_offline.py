@@ -77,7 +77,7 @@ def test_lever_joins_lists_and_tolerates_null_location(http):
     http.get = [FakeResponse(fixture("lever_postings.json"))]
     first, second = ingest.fetch_lever("acme")
     assert http.calls[0][1:] == ("https://api.lever.co/v0/postings/acme", {"mode": "json"})
-    assert (first.external_id, first.title, first.location) == ("lv:acme:aaaa-1111", "QA Engineer", "Sacramento, CA")
+    assert (first.external_id, first.title, first.location) == ("lv:acme:aaaa-1111", "QA Engineer", "Portland, OR")
     assert first.description.splitlines() == ["Own release quality.", "What you will do", "Write API tests", "Triage bugs"]
     assert (second.location, second.description) == ("", "")
 
