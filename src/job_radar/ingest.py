@@ -46,7 +46,7 @@ def _get(url: str, **params) -> dict | list | None:
         r = requests.get(url, params=params, headers=UA, timeout=TIMEOUT)
         r.raise_for_status()
         return r.json()
-    except requests.RequestException as e:
+    except (requests.RequestException, ValueError) as e:   # ValueError: a 200 whose body is not JSON
         log.warning("fetch failed %s: %s", url, e)
         return None
 

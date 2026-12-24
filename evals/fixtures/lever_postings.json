@@ -1,0 +1,26 @@
+[
+  {
+    "id": "aaaa-1111",
+    "text": "QA Engineer",
+    "categories": {
+      "location": "Sacramento, CA",
+      "team": "Quality"
+    },
+    "hostedUrl": "https://jobs.example/acme/aaaa-1111",
+    "descriptionPlain": "Own release quality.",
+    "lists": [
+      {
+        "text": "What you will do",
+        "content": "<li>Write API tests</li><li>Triage bugs</li>"
+      }
+    ]
+  },
+  {
+    "id": "bbbb-2222",
+    "text": "Designer",
+    "categories": {
+      "location": null
+    },
+    "hostedUrl": "https://jobs.example/acme/bbbb-2222"
+  }
+]

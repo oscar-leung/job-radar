@@ -68,12 +68,31 @@ def cmd_init_notion(settings: Settings, parent: str | None, title: str, check: b
     print(f"NOTION_DATABASE_ID={db_id}")
 
 
+class _Warnings(logging.Handler):
+    """Counts warnings from the fetchers, which log one for every request that fails."""
+    def __init__(self) -> None:
+        super().__init__(level=logging.WARNING)
+        self.count = 0
+
+    def emit(self, record: logging.LogRecord) -> None:
+        self.count += 1
+
+
 def cmd_check_boards(settings: Settings) -> None:
+    """OK = postings found. EMPTY = the board answered but lists nothing right now.
+    ERR = the request failed (wrong slug, board gone, or rate-limited)."""
     cfg = _companies(settings)
+    fetch_log = logging.getLogger("job_radar.ingest")
     for ats, fetch in FETCHERS.items():
         for slug in cfg.get(ats) or []:
-            n = len(fetch(slug))
-            print(f"{'OK ' if n else 'ERR'} {ats:<10} {slug:<20} {n} postings")
+            failures = _Warnings()
+            fetch_log.addHandler(failures)
+            try:
+                n = len(fetch(slug))
+            finally:
+                fetch_log.removeHandler(failures)
+            status = "OK" if n else "ERR" if failures.count else "EMPTY"
+            print(f"{status:<5} {ats:<10} {slug:<20} {n} postings")
 
 
 def _clean_env() -> None:

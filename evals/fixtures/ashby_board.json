@@ -1,0 +1,19 @@
+{
+  "jobs": [
+    {
+      "id": "j-1",
+      "title": "Test Automation Engineer",
+      "location": "Remote",
+      "jobUrl": "https://ashby.example/acme/j-1",
+      "applyUrl": "https://ashby.example/acme/j-1/apply",
+      "descriptionPlain": "Automate regression suites."
+    },
+    {
+      "id": "j-2",
+      "title": "Evaluation Engineer",
+      "location": null,
+      "applyUrl": "https://ashby.example/acme/j-2/apply",
+      "descriptionHtml": "<p>Measure model quality.</p><p>Write evals.</p>"
+    }
+  ]
+}
