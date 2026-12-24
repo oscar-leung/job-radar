@@ -209,7 +209,7 @@ def run_alerts(settings: Settings, days: int, max_usd: float, write_notion: bool
                        "Use the exact job link from the email. Skip ads, courses and 'see all jobs' links.",
                        f"Subject: {mail['subject']}\n\n{mail['body']}", EXTRACT_TOOL)
         except Exception as e:
-            log.warning("extract failed (%s): %s", mail["subject"][:60], e)
+            log.warning("extract failed for one %s email: %s", src, e)
             continue
         for j in out.get("jobs", []):
             ext = alert_external_id(j.get("url", ""))
@@ -312,6 +312,31 @@ STATUS_FOR = {"interview": "Interviewing", "screen": "Screening", "assessment": 
 _NOREPLY = re.compile(r"no-?reply|notifications?|mailer|careers@|jobs@|talent@|recruiting@|donotreply|ats\.|greenhouse|lever|ashby|workday|icims", re.I)
 
 
+_STAGE = {"Screening": 1, "Interviewing": 2, "Offer": 3}
+_FILLER = {"senior", "staff", "lead", "junior", "the", "and", "for", "of", "with", "remote", "engineer"}
+
+
+def _words(text: str) -> set[str]:
+    return {w for w in re.findall(r"[a-z0-9+#]+", text.lower()) if len(w) > 1} - _FILLER
+
+
+def match_row(tracker, rows: list[dict], role: str) -> dict | None:
+    """The tracker row an employer reply is about, or None when it isn't clear. A guess here can
+    mark the wrong application Rejected, so several rows with no matching title change nothing."""
+    if len(rows) == 1:
+        return rows[0]
+    want = _words(role)
+    scored = [(len(want & _words(tracker.text(r, "Role / Title"))),
+               tracker.select(r, "Status") not in ("", "Not Applied", "Drafting"), i) for i, r in enumerate(rows)]
+    best = max(scored, key=lambda s: (s[0], s[1], -s[2]), default=(0, False, 0))
+    return rows[best[2]] if best[0] else None
+
+
+def advance(current: str, new: str) -> str:
+    """Never move an application backwards (an assessment email mid-interviews is not Screening)."""
+    return current if _STAGE.get(new, 9) < _STAGE.get(current, 0) else new
+
+
 def _notion_comment(settings: Settings, text: str) -> None:
     """Post the run summary on the dashboard page so it reaches the candidate's phone."""
     from .notion_out import _request, API, _rt, _headers
@@ -362,10 +387,9 @@ def run_followups(settings: Settings, max_send: int, max_usd: float) -> dict:
             stats["urgent"].append(f"{c['company']} · {c['role']}: {c['summary']}")
         status = STATUS_FOR.get(c["kind"])
         rows = tracker._query_all({"property": "Company", "title": {"contains": c["company"][:40]}}) if c["company"] else []
-        rows = [r for r in rows if not c["role"] or any(w.lower() in tracker.text(r, "Role / Title").lower()
-                                                         for w in c["role"].split()[:3])] or rows[:1]
-        if rows and status:
-            r = rows[0]
+        r = match_row(tracker, rows, c["role"])
+        if r and status:
+            status = advance(tracker.select(r, "Status"), status)
             notes = tracker.text(r, "Notes")
             line = f"reply {dt.date.today().isoformat()}: {c['summary'][:200]}"
             if line[:40] not in notes:
@@ -417,10 +441,10 @@ def run_followups(settings: Settings, max_send: int, max_usd: float) -> dict:
                 f = _ask(client, meter, WRITER, f_sys, f"Company: {company}\nRole: {role}\nPerson: {people[addr]} <{addr}>"
                          f"\n\nAll threads with this person:\n{hist_txt[:40000]}", FOLLOW_TOOL, 1500)
             except Exception as e:
-                log.warning("follow-up draft failed %s: %s", company, e)
+                log.warning("follow-up draft failed: %s", type(e).__name__)
                 continue
             if not f["send"]:
-                log.info("no follow-up for %s: %s", company, f["reason"])
+                log.info("one candidate needs no follow-up")
                 continue
             _request("PATCH", f"{API}/pages/{r['id']}", headers=tracker.h, json={"properties": {
                 "Notes": {"rich_text": _rt((tracker.text(r, "Notes") + f"\nfollow-up 1 drafted {today} for {addr}").strip())},
@@ -434,7 +458,8 @@ def run_followups(settings: Settings, max_send: int, max_usd: float) -> dict:
     stats["cost"] = round(meter.spent, 2)
     summary = (f"📬 replies {stats['replies']} (tracker updated {stats['updated']}) · follow-ups ready to send "
                f"{stats['followups']} · ${stats['cost']}" + "".join(f"\n⏰ {u}" for u in stats["urgent"][:8]))
-    print(summary)
+    # Names and summaries go to Notion only: Actions logs of a public repo are public.
+    print(json.dumps({**stats, "urgent": len(stats["urgent"])}))
     _notion_comment(settings, summary)
     return stats
 
