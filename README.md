@@ -91,6 +91,8 @@ Each fix ships with a unit test (24 offline tests).
 | Test | What it checks | Runs |
 |---|---|---|
 | `evals/test_unit.py` | Parsing, prefilter, cost math, Notion mapping, metrics | Every push (CI) |
+| `evals/test_ingest_offline.py` | Job-board fetchers against synthetic responses: 404, timeout, bad JSON, Workday paging and 429 backoff. Sockets are blocked, so no offline test can reach the network | Every push (CI) |
+| `evals/test_workflows.py`, `evals/test_summary.py` | Privacy guard: no workflow uploads run files, and the published run summary holds counts only | Every push (CI) |
 | `evals/test_live_eval.py` | Precision/recall vs. hand labels, with a regression bar | Manual (spends credits) |
 | `evals/compare_models.py` | 4 models × labeled set via Batch API, plus bullet-faithfulness judge | Manual |
 
