@@ -3,11 +3,11 @@ import sys
 import types
 
 import pytest
+from test_liveness import R, _settings, notion, row, web  # noqa: F401  (fixtures)
 
 from job_radar import __main__ as m
 from job_radar import inbox, kits, prep, soq, sweep
 from job_radar.ingest import Posting
-from test_liveness import R, _settings, notion, row, web  # noqa: F401  (fixtures)
 
 GH = "https://boards-api.greenhouse.io/v1/boards/acme"
 JD = {"content": "Build test suites. " * 40}

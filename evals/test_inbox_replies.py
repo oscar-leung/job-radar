@@ -2,10 +2,10 @@
 import types
 
 import pytest
+from test_liveness import _settings, notion, row, web  # noqa: F401  (fixtures)
 
 from job_radar import inbox
 from job_radar.notion_out import NotionTracker
-from test_liveness import _settings, notion, row, web  # noqa: F401  (fixtures)
 
 
 def _row(i, title, status="Applied"):

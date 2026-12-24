@@ -5,7 +5,8 @@ import json
 import pytest
 import requests
 
-from job_radar import ingest, liveness as lv
+from job_radar import ingest
+from job_radar import liveness as lv
 from job_radar import notion_out as no
 from job_radar.config import Settings
 
@@ -231,3 +232,11 @@ def test_retire_checks_the_best_rows_first(web, notion, tmp_path):
                    row(3, "gh:acme:3", notes="ALERT RADAR: 95/100")]
     lv.run_retire(_settings(tmp_path), 1, write_notion=True)
     assert web.calls == [f"{GH}/jobs/3"]
+
+
+def test_lanes_keep_rows_whose_state_is_unknown(web, notion):
+    web.routes = {f"{GH}/jobs/1": R(404), f"{GH}/jobs/2": R(503), GH: R(200)}
+    rows = [row(1, "gh:acme:1"), row(2, "gh:acme:2"), row(3, "li:3")]
+    t = no.NotionTracker("tok", "db")
+    assert [r["id"] for r in lv.drop_closed(t, rows, lv.LivenessChecker(), write=True)] == ["2", "3"]
+    assert set(notion.patches) == {"1"}
