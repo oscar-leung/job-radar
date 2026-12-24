@@ -19,6 +19,9 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -e .
       - run: python -m job_radar soq --write-notion --limit ${{ inputs.limit }} --max-usd ${{ inputs.max_usd }}
+      # Reports hold resume-based drafts, and anyone signed in to GitHub can download the artifacts of a
+      # public repo. Notion already has them, so upload only when the repo variable
+      # RADAR_UPLOAD_REPORTS is "true" (meant for private repos).
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: ${{ always() && vars.RADAR_UPLOAD_REPORTS == 'true' }}
         with: { name: soq-drafts, path: "reports/soq/", retention-days: 30 }

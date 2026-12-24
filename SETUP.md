@@ -59,6 +59,9 @@ Repo → Settings → Secrets and variables → Actions → **Secrets**:
 **Variables** (optional cost preset; Best is the default in this repo, Lite in the Pro Kit):
 - `RADAR_MODEL_SCORE` = `claude-haiku-5-5` (Lite) or `claude-opus-5-5` (Best)
 - `RADAR_MODEL_JUDGE` = same choice
+- `RADAR_UPLOAD_REPORTS` = `true` to also keep reports, kits and drafts as workflow artifacts. Private
+  repos only: they contain resume text, and artifacts of a public repo can be downloaded by anyone
+  signed in to GitHub.
 
 `Radar daily` then runs every morning. Trigger it once by hand (Actions → Radar daily →
 Run workflow → dry run) to confirm. The preflight step names any missing or malformed secret

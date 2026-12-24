@@ -36,7 +36,7 @@ on:
         type: boolean
         default: false
       write_notion:
-        description: "Write results to Notion (off = artifacts only, for a test)"
+        description: "Write results to Notion (off = artifacts only, for a test; public on a public repo)"
         type: boolean
         default: true
 
@@ -79,11 +79,12 @@ jobs:
       - name: Cover-note sweep (rest of backlog)
         if: ${{ always() && inputs.run_sweep }}
         run: python -m job_radar sweep $WN --limit 150
+      # Reports hold resume-based drafts, and anyone signed in to GitHub can download the artifacts of a
+      # public repo. Notion already has them, so upload only when Notion was skipped or the repo variable
+      # RADAR_UPLOAD_REPORTS is "true" (meant for private repos).
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && (vars.RADAR_UPLOAD_REPORTS == 'true' || env.WN == '') }}
+        with: { name: kits-prep-notes, path: reports/, retention-days: 30 }
       - uses: actions/upload-artifact@v4
         if: always()
-        with:
-          name: kits-prep-notes
-          path: |
-            reports/
-            costs.csv
-          retention-days: 30
+        with: { name: costs, path: costs.csv, retention-days: 30 }

@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Score without writing to Notion"
+        description: "Score without writing to Notion (uploads the report as an artifact, public on a public repo)"
         type: boolean
         default: false
       max_scored:
@@ -84,11 +84,12 @@ jobs:
         with:
           path: data/seen.json
           key: seen-${{ github.run_id }}
+      # Reports hold resume-based drafts, and anyone signed in to GitHub can download the artifacts of a
+      # public repo. Notion already has them, so upload only when Notion was skipped or the repo variable
+      # RADAR_UPLOAD_REPORTS is "true" (meant for private repos).
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && (vars.RADAR_UPLOAD_REPORTS == 'true' || inputs.dry_run) }}
+        with: { name: radar-report, path: reports/, retention-days: 30 }
       - uses: actions/upload-artifact@v4
         if: always()
-        with:
-          name: radar-report
-          path: |
-            reports/
-            costs.csv
-          retention-days: 30
+        with: { name: costs, path: costs.csv, retention-days: 30 }
