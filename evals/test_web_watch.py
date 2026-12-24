@@ -39,3 +39,8 @@ def test_workday_shards_cover_every_tenant_once():
     specs = [f"t{i}|wd1|Site" for i in range(60)]
     days = [workday_shard(specs, dt.date(2026, 12, d)) for d in (8, 9, 10)]
     assert sorted(sum(days, [])) == sorted(specs)
+
+
+def test_parse_postings_survives_brackets_in_prose():
+    text = 'Sources [1] and [2].\n[{"company":"SMUD","title":"QA Analyst","url":"https://smud.org/j/1"}]\nSee [1].'
+    assert [p.title for p in parse_postings(text)] == ["QA Analyst"]

@@ -45,17 +45,23 @@ def _source(url: str) -> str:
     return "CalCareers" if "calcareers" in (url or "").lower() else "Direct"
 
 
+def _json_array(text: str) -> list:
+    """The first JSON array of objects in the reply. Brackets in the prose around it, such as a
+    "[1]" footnote, used to make the whole (paid) reply unreadable."""
+    for m in re.finditer(r"\[", text):
+        try:
+            items, _ = json.JSONDecoder().raw_decode(text, m.start())
+        except ValueError:
+            continue
+        if any(isinstance(it, dict) for it in items):
+            return items
+    return []
+
+
 def parse_postings(text: str) -> list[Posting]:
     """Pull the JSON array out of the model's reply and turn it into Postings."""
-    m = re.search(r"\[.*\]", text or "", re.S)
-    if not m:
-        return []
-    try:
-        items = json.loads(m.group(0))
-    except ValueError:
-        return []
     out = []
-    for it in items if isinstance(items, list) else []:
+    for it in _json_array(text or ""):
         if not isinstance(it, dict) or not it.get("url") or not it.get("title"):
             continue
         out.append(Posting(
