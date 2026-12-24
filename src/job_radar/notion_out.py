@@ -172,6 +172,26 @@ class NotionTracker:
             {"property": "Notes", "rich_text": {"starts_with": "RADAR:"}},
         ]})
 
+    def open_rows(self) -> list[dict]:
+        """Every Not Applied row that is not already flagged closed."""
+        rows = self._query_all({"property": "Status", "select": {"equals": "Not Applied"}})
+        return [r for r in rows if not self.text(r, "Notes").startswith("CLOSED")]
+
+    def mark_closed(self, row: dict, reason: str) -> bool:
+        """Flag a row whose posting is gone, using columns the tracker already has. Fit = Skip takes
+        it off the top; the Notes prefix takes it out of every lane and keeps the old fit, so it can
+        be undone by hand. Rows past Not Applied are the candidate's own and are left alone."""
+        notes = self.text(row, "Notes")
+        if self.select(row, "Status") != "Not Applied" or notes.startswith("CLOSED"):
+            return False
+        was = self.select(row, "Fit") or "not set"
+        _request("PATCH", f"{API}/pages/{row['id']}", headers=self.h, json={"properties": {
+            "Fit": {"select": {"name": "⚪ Skip"}},
+            "Next Action": {"rich_text": _rt("Posting closed: nothing to do")},
+            "Notes": {"rich_text": _rt(f"CLOSED {dt.date.today().isoformat()}: {reason}. "
+                                       f"Fit was {was}. {notes}".strip())}}})
+        return True
+
     def append_kit(self, page_id: str, lines: list[str]) -> None:
         self.append_blocks(page_id, lines)
         _request("PATCH", f"{API}/pages/{page_id}", headers=self.h,

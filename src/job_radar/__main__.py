@@ -1,6 +1,7 @@
 """CLI entry point.
 
   python -m job_radar run [--dry-run] [--limit N]   daily radar pass
+  python -m job_radar retire [--write-notion]       flag tracker rows whose posting has closed (no API cost)
   python -m job_radar check-boards                  verify company slugs (no API cost)
   python -m job_radar sweep [--write-notion]        Option D: batch cover notes for backlog
   python -m job_radar kits [--limit 40] [--write-notion]  application kits for top Radar matches
@@ -234,6 +235,9 @@ def main() -> None:
     ini.add_argument("--parent", default=None, help="Notion page URL or id the new database goes under")
     ini.add_argument("--title", default="Job Radar Tracker")
     ini.add_argument("--check", action="store_true", help="verify the configured database instead of creating one")
+    rt = sub.add_parser("retire", help="flag Not Applied rows whose posting has closed (no model calls)")
+    rt.add_argument("--limit", type=int, default=1500)
+    rt.add_argument("--write-notion", action="store_true")
     k = sub.add_parser("kits")
     k.add_argument("--limit", type=int, default=40)
     k.add_argument("--min-score", type=int, default=50)
@@ -285,6 +289,10 @@ def main() -> None:
         cmd_init_notion(settings, a.parent, a.title, a.check)
     elif a.cmd == "run":
         cmd_run(settings, a.dry_run, a.limit)
+    elif a.cmd == "retire":
+        from .liveness import run_retire
+        _clean_env()
+        run_retire(settings, a.limit, a.write_notion)
     elif a.cmd == "kits":
         from .kits import run_kits
         run_kits(settings, a.limit, a.model, a.judge, a.min_score, a.max_usd, a.write_notion,
