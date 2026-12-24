@@ -17,6 +17,7 @@ eval suite measures scoring accuracy against hand labels and checks bullets for 
 ## Layout
 - `src/job_radar/profile.py` — config/profile.yaml: candidate, places, lanes, prompt placeholders
 - `src/job_radar/ingest.py` — ATS fetchers, HTML cleanup, keyword prefilter
+- `src/job_radar/liveness.py` — is a posting still open (open/closed/unknown); `retire` flags closed tracker rows
 - `src/job_radar/score.py` — forced-tool structured output, cached system prompt
 - `src/job_radar/notion_out.py` — tracker column mapping, dedupe on External ID, `init-notion` bootstrap
 - `src/job_radar/cost.py` — per-call cost + hard per-run budget
@@ -37,6 +38,8 @@ eval suite measures scoring accuracy against hand labels and checks bullets for 
 6. `pytest -q` (offline) must pass before every commit.
 7. Nothing personal in code or prompts: names, places and lanes come from `config/profile.yaml`
    via `{{PLACEHOLDERS}}`. `evals/test_profile.py` fails on a leftover placeholder.
+8. Only positive evidence makes a posting closed. Timeouts, 403, 429 and 5xx are unknown, and unknown
+   never changes a row. Check liveness before any model call that is about one posting.
 
 ## Good next tasks
 - Add a `--since` filter using posting dates where the ATS exposes them

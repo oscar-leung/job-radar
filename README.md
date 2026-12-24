@@ -62,6 +62,16 @@ ATS APIs ──► title regex (free) ──► Haiku 5.5 relevance ──► Op
 | Prompt caching | Resume + rubric is a shared prefix; cache reads cost a fraction of normal input |
 | Cost meter | Every call is priced from `usage`; a hard per-run budget stops the run |
 
+### Closed postings
+
+`python -m job_radar retire` (daily, before the run, no model calls) re-checks every `Not Applied`
+row, best matches first. A row is flagged only on positive evidence: the job is gone from a company
+board that still answers, the page says it is closed, or its filing date has passed. Timeouts, blocks
+and rate limits count as unknown and change nothing. A flagged row gets `Fit = ⚪ Skip` and a
+`CLOSED <date>: <reason>` prefix in Notes that keeps the old fit; to undo, restore the fit and delete
+the prefix. Kits, prep packs, sweep and SOQ drafts run the same check before spending on a row.
+LinkedIn, Indeed and similar sites are never requested, so rows that only have such a link stay unknown.
+
 ## First live run (Oct 19, 2026)
 
 | Stage | Count |

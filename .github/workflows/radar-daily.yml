@@ -62,6 +62,12 @@ jobs:
           path: data/seen.json
           key: seen-${{ github.run_id }}
           restore-keys: seen-
+      # Free (no model calls). Runs first so closed rows are off the top before today's matches land.
+      - name: Flag tracker rows whose posting has closed
+        if: ${{ inputs.dry_run != true }}
+        continue-on-error: true
+        timeout-minutes: 25
+        run: python -m job_radar retire --write-notion
       - name: Run radar
         run: |
           if [ "${{ inputs.dry_run }}" = "true" ]; then
