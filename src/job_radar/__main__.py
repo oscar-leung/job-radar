@@ -102,6 +102,20 @@ def save_seen(path, seen: dict) -> None:
     path.write_text(json.dumps(seen, sort_keys=True))
 
 
+def drop_closed_finds(postings: list) -> list:
+    """Search results can be months old, so check them before paying to score them. Postings that
+    came straight from a company's live board a moment ago need no check."""
+    from .liveness import CLOSED, LivenessChecker, text_closed
+    live_feeds = {"Greenhouse", "Lever", "Ashby", "Workday"}
+    found = [p for p in postings if p.source not in live_feeds]
+    if not found:
+        return postings
+    checks = LivenessChecker().check_many([(p.external_id, p.url) for p in found])
+    closed = {id(p) for p, c in zip(found, checks) if c.state == CLOSED or text_closed(p.description)}
+    log.info("web finds: %d checked, %d already closed", len(found), len(closed))
+    return [p for p in postings if id(p) not in closed]
+
+
 def cmd_run(settings: Settings, dry_run: bool, limit: int | None) -> None:
     import anthropic
     _clean_env()
@@ -130,6 +144,7 @@ def cmd_run(settings: Settings, dry_run: bool, limit: int | None) -> None:
     log.info("skipping %d postings already scored in the last %d days", before - len(pre), settings.seen_days)
     if tracker:
         pre = [p for p in pre if not tracker.exists(p.external_id)]
+    pre = drop_closed_finds(pre)
     today = dt.date.today().isoformat()
     cap = min(limit or settings.max_scored, settings.max_scored)
     log.info("fetched=%d prefiltered_new=%d cap=%d", len(postings), len(pre), cap)

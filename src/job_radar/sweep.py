@@ -11,11 +11,9 @@ import logging
 import re
 import time
 
-import requests
-
 from .config import Settings, load_resume
 from .cost import CostMeter
-from .ingest import strip_html
+from .liveness import LivenessChecker, drop_closed
 from .profile import PROFILE
 
 log = logging.getLogger(__name__)
@@ -36,17 +34,6 @@ def _prop_text(row: dict, name: str) -> str:
     return "".join(i.get("plain_text", "") for i in items)
 
 
-def _jd_text(url: str, max_chars: int = 12000) -> str:
-    try:
-        r = requests.get(url, timeout=30, headers={"User-Agent": "job-radar/0.1"})
-        r.raise_for_status()
-        text = re.sub(r"(?is)<(script|style).*?</\1>", "", r.text)
-        return strip_html(text)[:max_chars]
-    except requests.RequestException as e:
-        log.warning("JD fetch failed %s: %s", url, e)
-        return ""
-
-
 def run_sweep(settings: Settings, limit: int, model: str, write_notion: bool) -> None:
     import anthropic
     from .notion_out import NotionTracker
@@ -60,7 +47,7 @@ def run_sweep(settings: Settings, limit: int, model: str, write_notion: bool) ->
                "cache_control": {"type": "ephemeral"}}]
     requests_, meta = [], {}
     from .kits import fetch_jd
-    for row in rows:
+    for row in drop_closed(tracker, rows, LivenessChecker(), write_notion):
         url = row["properties"]["JD URL"]["url"]
         jd = fetch_jd(_prop_text(row, "External ID"), url)
         if len(jd) < 300:

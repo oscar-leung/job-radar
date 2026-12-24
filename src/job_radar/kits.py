@@ -19,6 +19,7 @@ from . import score as sc
 from .config import Settings, load_resume
 from .cost import CostMeter
 from .ingest import strip_html
+from .liveness import LivenessChecker, ats_ref, drop_closed
 from .profile import PROFILE
 
 log = logging.getLogger(__name__)
@@ -92,36 +93,36 @@ JUDGE_SCHEMA = {
 
 
 # --- job descriptions straight from the ATS (Ashby pages are JS-rendered, so scraping fails)
+def _get(url: str) -> requests.Response:
+    """Raises on an HTTP error, so an error page is never mistaken for a job description."""
+    r = requests.get(url, timeout=30, headers={"User-Agent": "job-radar/0.1"})
+    r.raise_for_status()
+    return r
+
+
 def fetch_jd(external_id: str, url: str = "", max_chars: int = 14000) -> str:
-    try:
-        ats, org, jid = external_id.split(":", 2)
-    except ValueError:
-        ats = org = jid = ""
-    # Workday ids are "wd:tenant|wdN|site:/job/..." — handled by workday_description
+    ats, org, jid = ats_ref(external_id, url) or ("", "", "")
     try:
         if ats == "gh":
-            j = requests.get(f"https://boards-api.greenhouse.io/v1/boards/{org}/jobs/{jid}",
-                             timeout=30).json()
+            j = _get(f"https://boards-api.greenhouse.io/v1/boards/{org}/jobs/{jid}").json()
             return strip_html(j.get("content", ""))[:max_chars]
         if ats == "lv":
-            j = requests.get(f"https://api.lever.co/v0/postings/{org}/{jid}", timeout=30).json()
+            j = _get(f"https://api.lever.co/v0/postings/{org}/{jid}").json()
             lists = "\n".join(f"{b.get('text', '')}\n{strip_html(b.get('content', ''))}"
                               for b in j.get("lists", []))
             return (j.get("descriptionPlain", "") + "\n" + lists)[:max_chars]
         if ats == "wd":
             from .ingest import workday_description
-            return workday_description(external_id)[:max_chars]
+            return workday_description(f"wd:{org}:{jid}")[:max_chars]
         if ats == "ab":
-            data = requests.get(f"https://api.ashbyhq.com/posting-api/job-board/{org}",
-                                timeout=30).json()
+            data = _get(f"https://api.ashbyhq.com/posting-api/job-board/{org}").json()
             for j in data.get("jobs", []):
                 if j.get("id") == jid:
                     return (j.get("descriptionPlain", "")
                             or strip_html(j.get("descriptionHtml", "")))[:max_chars]
             return ""
         if url:
-            r = requests.get(url, timeout=30, headers={"User-Agent": "job-radar/0.1"})
-            text = re.sub(r"(?is)<(script|style).*?</\1>", "", r.text)
+            text = re.sub(r"(?is)<(script|style).*?</\1>", "", _get(url).text)
             return strip_html(text)[:max_chars]
     except (requests.RequestException, ValueError) as e:
         log.warning("JD fetch failed %s: %s", external_id or url, e)
@@ -190,15 +191,15 @@ def run_kits(settings: Settings, limit: int, model: str, judge_model: str,
     rows = [r for r in tracker.radar_rows() if radar_score(tracker.text(r, "Notes")) >= min_score
             and (redo or tracker.select(r, "Cover Letter Status") != "Drafted")]
     rows.sort(key=lambda r: -radar_score(tracker.text(r, "Notes")))
-    rows = rows[:limit]
-    log.info("kit candidates: %d (effort=%s revise=%s redo=%s)", len(rows), effort, revise, redo)
 
     def sys_block(text):
         return [{"type": "text", "text": f"{text}\n\n<resume>\n{resume}\n</resume>",
                  "cache_control": {"type": "ephemeral"}}]
 
     reqs, meta = [], {}
-    for r in rows:
+    for r in drop_closed(tracker, rows, LivenessChecker(), write_notion):   # before any model spend
+        if len(reqs) >= limit:
+            break
         ext, url = tracker.text(r, "External ID"), (r["properties"]["JD URL"].get("url") or "")
         jd = fetch_jd(ext, url)
         if len(jd) < 300:
@@ -213,6 +214,7 @@ def run_kits(settings: Settings, limit: int, model: str, judge_model: str,
             "messages": [{"role": "user", "content":
                           f"Company: {company}\nRole: {role}\n\n<posting>\n{jd}\n</posting>"}],
         }})
+    log.info("kit candidates: %d (effort=%s revise=%s redo=%s)", len(reqs), effort, revise, redo)
     if not reqs:
         print("No kit candidates.")
         return

@@ -15,6 +15,7 @@ import re
 from . import score as sc
 from .config import Settings, load_resume
 from .cost import CostMeter
+from .liveness import LivenessChecker, drop_closed
 from .profile import PROFILE
 from .kits import JUDGE_SCHEMA, JUDGE_SYSTEM, REVISE_SYSTEM, _max_tokens, _run_batch, fetch_jd, radar_score
 
@@ -106,14 +107,16 @@ def run_prep(settings: Settings, limit: int, model: str, judge_model: str, min_s
     rows = [r for r in tracker.radar_rows() if radar_score(tracker.text(r, "Notes")) >= min_score
             and not tracker.text(r, "Next Action").startswith(PREP_DONE)]
     rows.sort(key=lambda r: -radar_score(tracker.text(r, "Notes")))
-    rows = [r for r in rows if not tracker.has_heading(r["id"], "Interview prep pack")][:limit]
 
     def sys_block(text):
         return [{"type": "text", "text": f"{text}\n\n<resume>\n{resume}\n</resume>",
                  "cache_control": {"type": "ephemeral"}}]
 
     reqs, meta = [], {}
-    for r in rows:
+    todo = (r for r in rows if not tracker.has_heading(r["id"], "Interview prep pack"))
+    for r in drop_closed(tracker, todo, LivenessChecker(), write_notion):   # before any model spend
+        if len(reqs) >= limit:
+            break
         ext, url = tracker.text(r, "External ID"), (r["properties"]["JD URL"].get("url") or "")
         jd = fetch_jd(ext, url)
         if len(jd) < 300:

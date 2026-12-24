@@ -30,6 +30,18 @@ def load_labels(labels_path: Path = LABELS, snapshot_path: Path = SNAPSHOT) -> l
     return out
 
 
+@pytest.fixture(autouse=True)
+def _no_network(request, monkeypatch):
+    """Offline tests must not reach the internet: an unmocked request fails here, not in CI."""
+    if request.node.get_closest_marker("live"):
+        return
+    import requests
+
+    def blocked(self, req, **k):
+        raise AssertionError(f"unmocked request to {req.url}")
+    monkeypatch.setattr(requests.adapters.HTTPAdapter, "send", blocked)
+
+
 @pytest.fixture(scope="session")
 def labels():
     rows = load_labels()

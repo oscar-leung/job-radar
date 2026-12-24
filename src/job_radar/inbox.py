@@ -24,10 +24,13 @@ import os
 import re
 from email.header import decode_header, make_header
 
+import requests
+
 from . import score as sc
 from .config import Settings, load_resume
 from .cost import CostMeter
 from .ingest import Posting, strip_html
+from .liveness import CLOSED, LivenessChecker
 from .profile import PROFILE
 
 log = logging.getLogger(__name__)
@@ -193,6 +196,8 @@ def run_alerts(settings: Settings, days: int, max_usd: float, write_notion: bool
     if tracker:
         since = (dt.date.today() - dt.timedelta(days=45)).isoformat()
         for r in tracker._query_all({"timestamp": "created_time", "created_time": {"on_or_after": since}}):
+            if tracker.text(r, "Notes").startswith("CLOSED"):
+                continue   # a repost of a closed job is worth a fresh ticket
             known.add((tracker.text(r, "Company").lower().strip(), tracker.text(r, "Role / Title").lower().strip()))
     jobs: dict[str, tuple[Posting, str]] = {}
     for mail in mails:
@@ -216,12 +221,16 @@ def run_alerts(settings: Settings, days: int, max_usd: float, write_notion: bool
                                  title=j.get("title", ""), location=j.get("location", ""),
                                  url=j.get("url", ""), description=j.get("details", "")), mail["subject"])
     log.info("new alert jobs: %d", len(jobs))
+    checks = LivenessChecker().check_many([(ext, p.url) for ext, (p, _) in jobs.items()])
+    closed = [ext for ext, c in zip(list(jobs), checks) if c.state == CLOSED]
+    for ext in closed:   # already gone: no scoring call, no ticket
+        del jobs[ext]
 
     s_sys = sc.system_blocks(sc.load_prompt(settings.prompts_dir, "scoring_rubric.md"), resume)
     g_sys = [{"type": "text", "text": f"{GIG_SYSTEM}\n\n<resume>\n{resume}\n</resume>",
               "cache_control": {"type": "ephemeral"}}]
     today = dt.date.today().isoformat()
-    stats = {"emails": len(mails), "jobs": len(jobs), "tickets": 0, "strong": 0, "gigs_worth": 0}
+    stats = {"emails": len(mails), "jobs": len(jobs), "closed": len(closed), "tickets": 0, "strong": 0, "gigs_worth": 0}
     for ext, (p, subj) in jobs.items():
         if meter.over_budget:
             log.warning("budget reached; %d jobs left for next run", len(jobs) - stats["tickets"])
@@ -252,11 +261,17 @@ def run_alerts(settings: Settings, days: int, max_usd: float, write_notion: bool
                 props["Notes"] = {"rich_text": _rt(f"ALERT {notes} From: {subj[:120]}")}
                 props["Next Action"] = {"rich_text": _rt("From job alert: apply (every alert job gets a ticket)")}
         except Exception as e:
+            for u in getattr(e, "usages", []):
+                meter.add(settings.model_score, u)
             log.warning("score failed %s: %s", ext, e)
             continue
         if tracker:
-            _request("POST", f"{API}/pages", headers=tracker.h,
-                     json={"parent": {"database_id": tracker.db}, "properties": props})
+            try:
+                _request("POST", f"{API}/pages", headers=tracker.h,
+                         json={"parent": {"database_id": tracker.db}, "properties": props})
+            except requests.RequestException as e:   # one rejected row must not lose the rest
+                log.warning("could not file %s in Notion: %s", ext, e)
+                continue
             if tracker._ids is not None:
                 tracker._ids.add(ext)
         stats["tickets"] += 1

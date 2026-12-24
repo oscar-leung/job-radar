@@ -20,6 +20,7 @@ from . import score as sc
 from .config import Settings, load_resume
 from .cost import CostMeter
 from .ingest import strip_html
+from .liveness import flag, text_closed
 from .kits import JUDGE_SCHEMA, JUDGE_SYSTEM, _max_tokens, _run_batch
 from .profile import PROFILE
 
@@ -200,6 +201,12 @@ def run_soq(settings: Settings, limit: int, model: str, judge_model: str, effort
         posting, duty = fetch_posting(url)
         if len(posting) < 500:
             log.warning("skip %s: posting not readable (closed or blocked?)", url)
+            continue
+        closed = text_closed(posting)   # filing date passed: nothing left to file
+        if closed:
+            log.info("skip %s: %s", url, closed)
+            if write_notion:
+                flag(tracker, r, closed)
             continue
         cid = r["id"].replace("-", "")
         company, role = tracker.text(r, "Company"), tracker.text(r, "Role / Title")

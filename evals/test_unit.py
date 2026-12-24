@@ -253,6 +253,7 @@ def test_kit_markdown_flags_unsupported_claims():
 def test_fetch_jd_greenhouse(monkeypatch):
     from job_radar import kits
     class R:
+        def raise_for_status(self): pass
         def json(self): return {"content": "&lt;p&gt;Build pytest suites&lt;/p&gt;"}
     monkeypatch.setattr(kits.requests, "get", lambda url, **k: R())
     assert "Build pytest suites" in kits.fetch_jd("gh:acme:123")

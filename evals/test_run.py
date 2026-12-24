@@ -110,6 +110,7 @@ def test_descriptions_are_fetched_only_for_the_capped_queue(run, monkeypatch):
 def test_paid_web_watch_results_are_scored_before_the_cap(run, monkeypatch):
     monkeypatch.setattr(m, "_companies", lambda s: {"greenhouse": ["x"], "web_watch": [{"brief": "b"}]})
     monkeypatch.setattr("job_radar.web_watch.fetch_web_watch", lambda *a: [post(1, "CalCareers", "cc")])
+    monkeypatch.setattr(m, "drop_closed_finds", lambda ps: ps)
     assert "cc:1" in run([post(i) for i in range(5)], max_scored=2)
 
 
