@@ -8,7 +8,8 @@ because they spend API credit.
 | `test_unit.py`, `test_profile.py`, `test_inbox_*.py`, `test_maintenance.py`, `test_web_watch.py` | Parsing, filters, cost math, Notion mapping, metrics, lanes | None |
 | `test_ingest_offline.py` | Job-board fetchers against the synthetic responses in `fixtures/`: field mapping, 404, 500, timeout, non-JSON body, Workday paging and 429 backoff | None |
 | `test_summary.py` | The run summary published on the GitHub job page holds counts only | None |
-| `test_workflows.py` | No workflow uploads run files or hands a private path to an action | None |
+| `test_workflows.py` | Workflows use only the actions, inputs, shell lines and env names on its allow list, so no step can upload, cache, publish or print run files without a reviewed edit | None |
+| `test_log_privacy.py` | With `GITHUB_ACTIONS` set, the lanes log counts only: fake employers, roles, links, email subjects and error text must not reach stdout, stderr or a log record. Also reads the source: every value given to a log or print call is on a reviewed list or wrapped in `privacy.ref` / `privacy.why` | None |
 | `test_live_eval.py` | Precision and recall of the scorer against your hand labels | Claude API |
 | `compare_models.py` | Several models on the same labels, plus a bullet-faithfulness judge | Claude API |
 
