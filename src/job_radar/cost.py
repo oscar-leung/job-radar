@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import csv
 import datetime as dt
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -13,6 +14,7 @@ PRICES: dict[str, tuple[float, float, float, float]] = {
     "claude-opus-5-5":   (4.00, 20.00, 5.00, 0.20),
     "claude-fable-5-1":  (10.00, 50.00, 12.50, 0.25),
 }
+WEB_SEARCH_USD = 0.01   # server-side web search: $10 per 1,000 searches, on top of tokens
 
 
 def _u(usage, name: str) -> int:
@@ -28,6 +30,7 @@ def call_cost(model: str, usage, batch: bool = False) -> float:
     Note: Haiku 5.5 prompts over 100K tokens bill at a higher tier; job postings
     never get close, so that tier is not modeled here.
     """
+    model = re.sub(r"-\d{8}$", "", model)   # responses may name a dated snapshot of the same model
     if model not in PRICES:
         raise KeyError(f"no price for {model}; add it to cost.PRICES")
     p_in, p_out, p_write, p_read = PRICES[model]
@@ -37,7 +40,8 @@ def call_cost(model: str, usage, batch: bool = False) -> float:
         + _u(usage, "cache_creation_input_tokens") * p_write
         + _u(usage, "cache_read_input_tokens") * p_read
     ) / 1_000_000
-    return usd * (0.5 if batch else 1.0)
+    tools = usage.get("server_tool_use") if isinstance(usage, dict) else getattr(usage, "server_tool_use", None)
+    return usd * (0.5 if batch else 1.0) + _u(tools, "web_search_requests") * WEB_SEARCH_USD
 
 
 @dataclass

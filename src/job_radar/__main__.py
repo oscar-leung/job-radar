@@ -14,6 +14,7 @@ import datetime as dt
 import json
 import logging
 
+import requests
 import yaml
 from concurrent.futures import ThreadPoolExecutor
 
@@ -136,20 +137,23 @@ def cmd_run(settings: Settings, dry_run: bool, limit: int | None) -> None:
     s_sys = sc.system_blocks(sc.load_prompt(settings.prompts_dir, "scoring_rubric.md"), resume)
 
     def assess(p):
-        """Filter then score one posting. Returns (posting, score|None, usages, error)."""
-        usages = []
+        """Filter then score one posting. Returns (posting, score|None, usages, error). Any API
+        error is returned, not raised, so one bad call can't lose the rest of the chunk."""
+        usages, model = [], settings.model_filter
         try:
             rel, u = sc.is_relevant(client, settings.model_filter, f_sys, p)
             usages += [(settings.model_filter, x) for x in u]
             if not rel["relevant"]:
                 return p, None, usages, None
+            model = settings.model_score
             s, u = sc.score(client, settings.model_score, s_sys, p)
             usages += [(settings.model_score, x) for x in u]
             return p, s, usages, None
-        except (ValueError, KeyError, TypeError) as e:
+        except Exception as e:
+            usages += [(model, x) for x in getattr(e, "usages", [])]
             return p, None, usages, e
 
-    results, scored, skipped = [], 0, 0
+    results, scored, skipped, fatal = [], 0, 0, None
     workers = settings.workers
     queue = pre[:cap]
     for i in range(0, len(queue), workers * 4):
@@ -172,12 +176,22 @@ def cmd_run(settings: Settings, dry_run: bool, limit: int | None) -> None:
             scored += 1
             row = {"posting": p.to_dict(), "score": s, "notion_url": None}
             if tracker and in_area(s) and s["fit_score"] >= settings.fit_threshold:
-                row["notion_url"] = tracker.add(p, s)
+                try:
+                    row["notion_url"] = tracker.add(p, s)
+                except requests.RequestException as e:   # one rejected row must not end the run
+                    skipped += 1
+                    seen.pop(p.external_id, None)        # not filed, so try it again next run
+                    log.warning("could not file %s in Notion: %s", p.external_id, e)
             results.append(row)
         if not dry_run:  # save progress so a timeout or crash doesn't re-bill the same postings
             save_seen(settings.seen_path, seen)
         log.info("progress %d/%d scored=%d cost=$%.2f", min(i + len(chunk), len(queue)),
                  len(queue), scored, meter.spent)
+        # Rejected key, no credit, outage: every call fails, so stop instead of working down the queue.
+        if all(err is not None and not isinstance(err, (ValueError, KeyError, TypeError))
+               for *_, err in outcomes):
+            fatal = outcomes[-1][-1]
+            break
 
     if not dry_run:
         save_seen(settings.seen_path, seen)
@@ -186,6 +200,8 @@ def cmd_run(settings: Settings, dry_run: bool, limit: int | None) -> None:
     hits = sum(r["score"]["fit_score"] >= settings.fit_threshold and in_area(r["score"])
                for r in results)
     print(f"scored={scored} skipped={skipped} matches>={settings.fit_threshold}: {hits} cost=${meter.spent:.4f}")
+    if fatal is not None:
+        raise SystemExit(f"Stopped early: every model call in the last chunk failed ({type(fatal).__name__}: {fatal})")
 
 
 def _write_report(settings, results, meter, fetched, prefiltered) -> None:

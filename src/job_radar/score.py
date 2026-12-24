@@ -167,7 +167,8 @@ def score_params(model: str, system: list[dict], p: Posting, effort: str | None 
 
 def _call(client, params: dict, name: str):
     """One call; if the reply hit max_tokens (truncated JSON), retry once with double room.
-    Returns (parsed, [usage, ...]) so every attempt is metered."""
+    Returns (parsed, [usage, ...]) so every attempt is metered. If the reply can't be used, the
+    exception carries the usages as `e.usages`: those tokens were billed too."""
     usages = []
     for attempt in range(2):
         resp = client.messages.create(**params)
@@ -175,8 +176,12 @@ def _call(client, params: dict, name: str):
         if getattr(resp, "stop_reason", None) == "max_tokens" and attempt == 0:
             params = {**params, "max_tokens": params["max_tokens"] * 2}
             continue
+        break
+    try:
         return _tool_input(resp, name), usages
-    return _tool_input(resp, name), usages
+    except (ValueError, KeyError, TypeError) as e:
+        e.usages = usages
+        raise
 
 
 def is_relevant(client, model: str, system: list[dict], p: Posting):
