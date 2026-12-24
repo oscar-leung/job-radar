@@ -19,12 +19,23 @@ from .profile import PROFILE
 log = logging.getLogger(__name__)
 API = "https://api.notion.com/v1"
 VERSION = "2022-06-28"
+RT_CHUNK = 1900   # under the 2,000 limit, with room for emoji that count as two
 
 
 def _request(method: str, url: str, **kw) -> requests.Response:
-    """Notion allows ~3 requests/sec; back off on 429 and 5xx using Retry-After."""
+    """Notion allows ~3 requests/sec; back off on 429 and 5xx using Retry-After.
+    Dropped connections and timeouts are retried only for reads: a write may already have landed,
+    and repeating it would file the same row twice."""
+    is_read = method == "GET" or url.endswith("/query")
     for attempt in range(6):
-        r = requests.request(method, url, timeout=30, **kw)
+        try:
+            r = requests.request(method, url, timeout=30, **kw)
+        except (requests.ConnectionError, requests.Timeout) as e:
+            if not is_read or attempt == 5:
+                raise
+            log.warning("Notion connection failed (%s), retrying", type(e).__name__)
+            time.sleep(2 ** attempt)
+            continue
         if r.status_code == 429 or r.status_code >= 500:
             wait = float(r.headers.get("Retry-After", 2 ** attempt))
             log.warning("Notion %s, retrying in %.1fs", r.status_code, wait)
@@ -37,7 +48,11 @@ def _request(method: str, url: str, **kw) -> requests.Response:
 
 
 def _rt(text: str) -> list[dict]:
-    return [{"type": "text", "text": {"content": text[:2000]}}]
+    """Notion caps one text object at 2,000 characters (100 objects per property), so long text
+    is split across objects. Cutting it lost the lines appended last, e.g. "follow-up 1 drafted"."""
+    text = text or ""
+    parts = [text[i:i + RT_CHUNK] for i in range(0, len(text), RT_CHUNK)][:100] or [""]
+    return [{"type": "text", "text": {"content": t}} for t in parts]
 
 
 def build_properties(p: Posting, s: dict, run_date: str) -> dict:

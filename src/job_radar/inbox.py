@@ -248,8 +248,8 @@ def run_alerts(settings: Settings, days: int, max_usd: float, write_notion: bool
                 stats["strong"] += s["fit"] == "🟢 Strong"
                 from .notion_out import build_properties
                 props = build_properties(p, s, today)
-                props["Notes"] = {"rich_text": _rt("ALERT " + props["Notes"]["rich_text"][0]["text"]["content"]
-                                                   + f" From: {subj[:120]}")}
+                notes = "".join(t["text"]["content"] for t in props["Notes"]["rich_text"])
+                props["Notes"] = {"rich_text": _rt(f"ALERT {notes} From: {subj[:120]}")}
                 props["Next Action"] = {"rich_text": _rt("From job alert: apply (every alert job gets a ticket)")}
         except Exception as e:
             log.warning("score failed %s: %s", ext, e)
