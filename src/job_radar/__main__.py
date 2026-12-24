@@ -121,14 +121,14 @@ def cmd_run(settings: Settings, dry_run: bool, limit: int | None) -> None:
         from .web_watch import fetch_web_watch
         web = fetch_web_watch(client, cfg["web_watch"], meter)
         postings += web
-        pre += web
+        # First in line: these searches are paid for, and at the back of the queue the cap cut them off.
+        pre = web + pre
     seen = load_seen(settings.seen_path, settings.seen_days)
     before = len(pre)
     pre = [p for p in pre if p.external_id not in seen]
     log.info("skipping %d postings already scored in the last %d days", before - len(pre), settings.seen_days)
     if tracker:
         pre = [p for p in pre if not tracker.exists(p.external_id)]
-    pre = hydrate_workday(pre)
     today = dt.date.today().isoformat()
     cap = min(limit or settings.max_scored, settings.max_scored)
     log.info("fetched=%d prefiltered_new=%d cap=%d", len(postings), len(pre), cap)
@@ -155,7 +155,8 @@ def cmd_run(settings: Settings, dry_run: bool, limit: int | None) -> None:
 
     results, scored, skipped, fatal = [], 0, 0, None
     workers = settings.workers
-    queue = pre[:cap]
+    # Descriptions cost one rate-limited request each, so fetch them only for what will be scored.
+    queue = hydrate_workday(pre[:cap])
     for i in range(0, len(queue), workers * 4):
         if meter.over_budget:
             log.warning("budget $%.2f reached — stopping", settings.max_run_usd)

@@ -98,3 +98,29 @@ def test_unusable_reply_still_reports_its_usage():
 def test_cost_handles_dated_model_ids_and_search_fees():
     u = {"input_tokens": 1_000_000, "server_tool_use": {"web_search_requests": 8}}
     assert call_cost("claude-sonnet-5-5-20261001", u) == pytest.approx(2.08)
+
+
+def test_descriptions_are_fetched_only_for_the_capped_queue(run, monkeypatch):
+    asked = []
+    monkeypatch.setattr("job_radar.ingest.workday_description", lambda ext: asked.append(ext) or "jd")
+    run([post(i, "Workday", "wd:t|wd1|S", description="") for i in range(9)], max_scored=3)
+    assert len(asked) == 3
+
+
+def test_paid_web_watch_results_are_scored_before_the_cap(run, monkeypatch):
+    monkeypatch.setattr(m, "_companies", lambda s: {"greenhouse": ["x"], "web_watch": [{"brief": "b"}]})
+    monkeypatch.setattr("job_radar.web_watch.fetch_web_watch", lambda *a: [post(1, "CalCareers", "cc")])
+    assert "cc:1" in run([post(i) for i in range(5)], max_scored=2)
+
+
+def test_workday_description_retries_on_429(monkeypatch):
+    from job_radar import ingest
+
+    class R:
+        def __init__(self, code): self.status_code, self.headers = code, {"Retry-After": "0"}
+        def raise_for_status(self): pass
+        def json(self): return {"jobPostingInfo": {"jobDescription": "Test releases"}}
+    codes = iter([429, 200])
+    monkeypatch.setattr(ingest.requests, "get", lambda *a, **k: R(next(codes)))
+    monkeypatch.setattr(ingest.time, "sleep", lambda s: None)
+    assert ingest.workday_description("wd:t|wd1|S:/job/x_R-1") == "Test releases"

@@ -117,10 +117,10 @@ import time
 _WD_GATE = threading.BoundedSemaphore(3)
 
 
-def _wd_post(url: str, body: dict, tries: int = 4) -> requests.Response:
+def _wd_call(send, tries: int = 4) -> requests.Response:
     for attempt in range(tries):
         with _WD_GATE:
-            r = requests.post(url, json=body, headers={**UA, "Accept": "application/json"}, timeout=TIMEOUT)
+            r = send()
         if getattr(r, "status_code", 200) != 429 or attempt == tries - 1:
             return r
         try:
@@ -129,6 +129,16 @@ def _wd_post(url: str, body: dict, tries: int = 4) -> requests.Response:
             wait = 2 ** attempt * 1.5
         time.sleep(min(wait, 20))
     return r
+
+
+def _wd_post(url: str, body: dict, tries: int = 4) -> requests.Response:
+    return _wd_call(lambda: requests.post(url, json=body, headers={**UA, "Accept": "application/json"},
+                                          timeout=TIMEOUT), tries)
+
+
+def _wd_get(url: str, tries: int = 4) -> requests.Response:
+    return _wd_call(lambda: requests.get(url, headers={**UA, "Accept": "application/json"},
+                                         timeout=TIMEOUT), tries)
 
 
 def fetch_workday(spec: str, terms: list[str] | None = None, per_term: int = 100) -> list[Posting]:
@@ -162,8 +172,7 @@ def workday_description(external_id: str) -> str:
     _, spec, path = external_id.split(":", 2)
     t, w, site = _wd_parts(spec)
     try:
-        r = requests.get(f"https://{t}.{w}.myworkdayjobs.com/wday/cxs/{t}/{site}{path}",
-                         headers={**UA, "Accept": "application/json"}, timeout=TIMEOUT)
+        r = _wd_get(f"https://{t}.{w}.myworkdayjobs.com/wday/cxs/{t}/{site}{path}")
         r.raise_for_status()
         info = r.json().get("jobPostingInfo", {})
         return strip_html(info.get("jobDescription", ""))
