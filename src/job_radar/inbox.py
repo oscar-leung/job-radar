@@ -28,6 +28,7 @@ from . import score as sc
 from .config import Settings, load_resume
 from .cost import CostMeter
 from .ingest import Posting, strip_html
+from .privacy import public_logs, ref, why
 from .profile import PROFILE
 
 log = logging.getLogger(__name__)
@@ -204,7 +205,7 @@ def run_alerts(settings: Settings, days: int, max_usd: float, write_notion: bool
                        "Use the exact job link from the email. Skip ads, courses and 'see all jobs' links.",
                        f"Subject: {mail['subject']}\n\n{mail['body']}", EXTRACT_TOOL)
         except Exception as e:
-            log.warning("extract failed (%s): %s", mail["subject"][:60], e)
+            log.warning("extract failed for one %s email (%s): %s", src, ref(mail["subject"][:60]), why(e))
             continue
         for j in out.get("jobs", []):
             ext = alert_external_id(j.get("url", ""))
@@ -252,7 +253,7 @@ def run_alerts(settings: Settings, days: int, max_usd: float, write_notion: bool
                                                    + f" From: {subj[:120]}")}
                 props["Next Action"] = {"rich_text": _rt("From job alert: apply (every alert job gets a ticket)")}
         except Exception as e:
-            log.warning("score failed %s: %s", ext, e)
+            log.warning("score failed %s: %s", ref(ext), why(e))
             continue
         if tracker:
             _request("POST", f"{API}/pages", headers=tracker.h,
@@ -313,7 +314,7 @@ def _notion_comment(settings: Settings, text: str) -> None:
     try:
         _request("POST", f"{API}/comments", headers=h, json={"parent": {"page_id": page}, "rich_text": rich})
     except Exception as e:
-        log.warning("Notion comment failed: %s", e)
+        log.warning("Notion comment failed: %s", why(e))
 
 
 def run_followups(settings: Settings, max_send: int, max_usd: float) -> dict:
@@ -338,7 +339,7 @@ def run_followups(settings: Settings, max_send: int, max_usd: float) -> dict:
                      "application (not a job alert, newsletter, marketing, receipt or login code)? Classify it.",
                      f"From: {mail['from']}\nSubject: {mail['subject']}\n\n{mail['body'][:6000]}", REPLY_TOOL, 600)
         except Exception as e:
-            log.warning("classify failed: %s", e)
+            log.warning("classify failed: %s", why(e))
             continue
         if not c["is_employer_reply"]:
             continue
@@ -371,7 +372,7 @@ def run_followups(settings: Settings, max_send: int, max_usd: float) -> dict:
                 {"property": "Date Applied", "date": {"on_or_before": hi}},
             ]})
         except Exception as e:
-            log.warning("follow-up query failed: %s", e)
+            log.warning("follow-up query failed: %s", why(e))
             cands = []
         f_sys = [{"type": "text", "text": f"{PROFILE.render(FOLLOW_SYSTEM)}\n\n<resume>\n{resume}\n</resume>",
                   "cache_control": {"type": "ephemeral"}}]
@@ -402,10 +403,10 @@ def run_followups(settings: Settings, max_send: int, max_usd: float) -> dict:
                 f = _ask(client, meter, WRITER, f_sys, f"Company: {company}\nRole: {role}\nPerson: {people[addr]} <{addr}>"
                          f"\n\nAll threads with this person:\n{hist_txt[:40000]}", FOLLOW_TOOL, 1500)
             except Exception as e:
-                log.warning("follow-up draft failed %s: %s", company, e)
+                log.warning("follow-up draft failed %s: %s", ref(company), why(e))
                 continue
             if not f["send"]:
-                log.info("no follow-up for %s: %s", company, f["reason"])
+                log.info("no follow-up for %s: %s", ref(company), ref(f["reason"]))
                 continue
             _request("PATCH", f"{API}/pages/{r['id']}", headers=tracker.h, json={"properties": {
                 "Notes": {"rich_text": _rt((tracker.text(r, "Notes") + f"\nfollow-up 1 drafted {today} for {addr}").strip())},
@@ -417,9 +418,13 @@ def run_followups(settings: Settings, max_send: int, max_usd: float) -> dict:
     m.logout()
     meter.log(settings.costs_path, "followups")
     stats["cost"] = round(meter.spent, 2)
-    summary = (f"📬 replies {stats['replies']} (tracker updated {stats['updated']}) · follow-ups ready to send "
-               f"{stats['followups']} · ${stats['cost']}" + "".join(f"\n⏰ {u}" for u in stats["urgent"][:8]))
-    print(summary)
+    counts = (f"📬 replies {stats['replies']} (tracker updated {stats['updated']}) · follow-ups ready to send "
+              f"{stats['followups']} · ${stats['cost']}")
+    summary = counts + "".join(f"\n⏰ {u}" for u in stats["urgent"][:8])
+    # The time-sensitive lines name employers and quote their replies: they go to the Notion comment
+    # only. A public log gets the counts.
+    print(f"{counts} · time-sensitive {len(stats['urgent'])} (details in the Notion comment)"
+          if public_logs() else summary)
     _notion_comment(settings, summary)
     return stats
 

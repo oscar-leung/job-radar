@@ -13,6 +13,7 @@ import logging
 import re
 
 from .ingest import Posting
+from .privacy import why
 
 log = logging.getLogger(__name__)
 
@@ -85,7 +86,7 @@ def fetch_web_watch(client, watches: list[dict], meter, limit: int = 15) -> list
                 messages=[{"role": "user", "content": PROMPT.format(brief=brief, limit=limit)}],
             )
         except Exception as e:  # one bad watch must not stop the daily run
-            log.warning("web watch failed (%s): %s", brief[:60], e)
+            log.warning("web watch failed (%s): %s", brief[:60], why(e))
             continue
         meter.add(resp.model or MODEL, resp.usage)
         text = "".join(getattr(b, "text", "") for b in resp.content if getattr(b, "type", "") == "text")

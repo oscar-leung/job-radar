@@ -28,6 +28,7 @@ from job_radar.config import Settings, load_resume  # noqa: E402
 from job_radar.cost import CostMeter  # noqa: E402
 from job_radar.ingest import Posting  # noqa: E402
 from job_radar.metrics import confusion, precision_recall  # noqa: E402
+from job_radar.privacy import why  # noqa: E402
 
 DEFAULT_MODELS = ["claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5", "claude-fable-5-1"]
 OUT = ROOT / "evals" / "results"
@@ -97,7 +98,7 @@ def main() -> None:
             try:
                 o = sc.parse_message(r.message, "record_fit")
             except ValueError as e:  # truncated or refused reply: skip, don't abort the run
-                print(f"  [{model}] p{i} unparseable: {e}")
+                print(f"  [{model}] p{i} unparseable: {why(e)}")
                 continue
             outs[i] = o
             gold.append(lab["label"] == "good")
@@ -129,7 +130,7 @@ def main() -> None:
                 try:
                     verdicts = sc.parse_message(r.message, JUDGE_TOOL["name"])["verdicts"]
                 except ValueError as e:
-                    print(f"  judge reply unparseable: {e}")
+                    print(f"  judge reply unparseable: {why(e)}")
                     continue
                 for v in verdicts:
                     total += 1

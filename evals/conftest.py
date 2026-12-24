@@ -65,3 +65,13 @@ def no_network(request, monkeypatch):
     monkeypatch.setattr(socket, "create_connection", refuse)
     yield attempts
     assert not attempts, f"offline test tried to reach the network: {attempts}"
+
+
+@pytest.fixture(autouse=True)
+def local_logs(request, monkeypatch):
+    """Log lines hide names when the run is in GitHub Actions (job_radar.privacy). CI runs these
+    tests there too, so start every offline test from the local setting; a test that wants the
+    public one sets GITHUB_ACTIONS itself. Live evals keep whatever the runner set."""
+    if not request.node.get_closest_marker("live"):
+        monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
+        monkeypatch.delenv("CI", raising=False)

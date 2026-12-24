@@ -21,6 +21,7 @@ from .config import Settings, load_resume
 from .cost import CostMeter
 from .ingest import FETCHERS, fetch_all, hydrate_workday, keyword_prefilter, location_prefilter
 from . import score as sc
+from .privacy import ref, run_guarded, why
 from .profile import PROFILE
 
 log = logging.getLogger("job_radar")
@@ -183,7 +184,7 @@ def cmd_run(settings: Settings, dry_run: bool, limit: int | None) -> None:
                 meter.add(model, u)
             if err is not None:
                 skipped += 1
-                log.warning("skipped %s (%s): %s", p.external_id, p.title, err)
+                log.warning("skipped %s (%s): %s", ref(p.external_id), ref(p.title), why(err))
                 continue
             seen[p.external_id] = today
             if s is None:
@@ -225,6 +226,11 @@ def _write_report(settings, results, meter, fetched, prefiltered) -> None:
 
 
 def main() -> None:
+    """Entry point for `python -m job_radar` and the `job-radar` script."""
+    run_guarded(_main)
+
+
+def _main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     ap = argparse.ArgumentParser(prog="job_radar")
     sub = ap.add_subparsers(dest="cmd", required=True)

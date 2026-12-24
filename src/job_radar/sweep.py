@@ -16,6 +16,7 @@ import requests
 from .config import Settings, load_resume
 from .cost import CostMeter
 from .ingest import strip_html
+from .privacy import ref, why
 from .profile import PROFILE
 
 log = logging.getLogger(__name__)
@@ -43,7 +44,7 @@ def _jd_text(url: str, max_chars: int = 12000) -> str:
         text = re.sub(r"(?is)<(script|style).*?</\1>", "", r.text)
         return strip_html(text)[:max_chars]
     except requests.RequestException as e:
-        log.warning("JD fetch failed %s: %s", url, e)
+        log.warning("JD fetch failed %s: %s", ref(url), why(e))
         return ""
 
 
@@ -89,7 +90,7 @@ def run_sweep(settings: Settings, limit: int, model: str, write_notion: bool) ->
     done = 0
     for res in client.messages.batches.results(batch.id):
         if res.result.type != "succeeded":
-            log.warning("%s: %s", res.custom_id, res.result.type)
+            log.warning("%s: %s", ref(res.custom_id), res.result.type)
             continue
         msg = res.result.message
         meter.add(model, msg.usage, batch=True)

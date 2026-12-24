@@ -8,6 +8,8 @@ from dataclasses import asdict, dataclass
 
 import requests
 
+from .privacy import ref, why
+
 log = logging.getLogger(__name__)
 TIMEOUT = 30
 UA = {"User-Agent": "job-radar/0.1 (personal job search tool)"}
@@ -47,7 +49,7 @@ def _get(url: str, **params) -> dict | list | None:
         r.raise_for_status()
         return r.json()
     except (requests.RequestException, ValueError) as e:   # ValueError: a 200 whose body is not JSON
-        log.warning("fetch failed %s: %s", url, e)
+        log.warning("fetch failed %s: %s", url, why(e))
         return None
 
 
@@ -144,7 +146,7 @@ def fetch_workday(spec: str, terms: list[str] | None = None, per_term: int = 100
                 r.raise_for_status()
                 jobs = r.json().get("jobPostings", [])
             except (requests.RequestException, ValueError) as e:
-                log.warning("workday %s %r: %s", t, term, e)
+                log.warning("workday %s %r: %s", t, term, why(e))
                 break
             for j in jobs:
                 path = j.get("externalPath", "")
@@ -168,7 +170,7 @@ def workday_description(external_id: str) -> str:
         info = r.json().get("jobPostingInfo", {})
         return strip_html(info.get("jobDescription", ""))
     except (requests.RequestException, ValueError) as e:
-        log.warning("workday detail %s: %s", external_id, e)
+        log.warning("workday detail %s: %s", ref(external_id), why(e))
         return ""
 
 
@@ -215,7 +217,7 @@ def fetch_all(companies: dict[str, list[str]]) -> list[Posting]:
         try:
             got = fetch(slug)
         except Exception as e:  # one broken board must not sink the run
-            log.warning("%s/%s failed: %s", ats, slug, e)
+            log.warning("%s/%s failed: %s", ats, slug, why(e))
             return []
         log.info("%s/%s: %d postings", ats, slug, len(got))
         return got

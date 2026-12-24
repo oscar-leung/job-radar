@@ -21,6 +21,7 @@ from .config import Settings, load_resume
 from .cost import CostMeter
 from .ingest import strip_html
 from .kits import JUDGE_SCHEMA, JUDGE_SYSTEM, _max_tokens, _run_batch
+from .privacy import ref, why
 from .profile import PROFILE
 
 log = logging.getLogger(__name__)
@@ -94,7 +95,7 @@ def _pdf_text(data: bytes, max_chars: int) -> str:
         from pypdf import PdfReader
         return "\n".join((p.extract_text() or "") for p in PdfReader(io.BytesIO(data)).pages)[:max_chars]
     except Exception as e:  # a bad PDF must not stop the run
-        log.warning("duty statement PDF unreadable: %s", e)
+        log.warning("duty statement PDF unreadable: %s", why(e))
         return ""
 
 
@@ -104,7 +105,7 @@ def fetch_posting(url: str, max_chars: int = 16000) -> tuple[str, str]:
         r = requests.get(url, timeout=40, headers=UA)
         r.raise_for_status()
     except requests.RequestException as e:
-        log.warning("posting fetch failed %s: %s", url, e)
+        log.warning("posting fetch failed %s: %s", ref(url), why(e))
         return "", ""
     html = r.text
     duty = ""
@@ -116,7 +117,7 @@ def fetch_posting(url: str, max_chars: int = 16000) -> tuple[str, str]:
             duty = (_pdf_text(d.content, max_chars) if d.content[:4] == b"%PDF"
                     else strip_html(d.text)[:max_chars])
         except requests.RequestException as e:
-            log.warning("duty statement fetch failed %s: %s", link, e)
+            log.warning("duty statement fetch failed %s: %s", ref(link), why(e))
     text = strip_html(re.sub(r"(?is)<(script|style).*?</\1>", "", html))
     return text[:max_chars], duty
 
@@ -199,7 +200,7 @@ def run_soq(settings: Settings, limit: int, model: str, judge_model: str, effort
         url = r["properties"]["JD URL"].get("url") or ""
         posting, duty = fetch_posting(url)
         if len(posting) < 500:
-            log.warning("skip %s: posting not readable (closed or blocked?)", url)
+            log.warning("skip %s: posting not readable (closed or blocked?)", ref(url))
             continue
         cid = r["id"].replace("-", "")
         company, role = tracker.text(r, "Company"), tracker.text(r, "Role / Title")
@@ -222,13 +223,13 @@ def run_soq(settings: Settings, limit: int, model: str, judge_model: str, effort
     def collect(results, model_, name, sink):
         for cid, res in results.items():
             if res.type != "succeeded":
-                log.warning("%s: %s", cid, res.type)
+                log.warning("%s: %s", ref(cid), res.type)
                 continue
             meter.add(model_, res.message.usage, batch=True)
             try:
                 sink[cid] = sc.parse_message(res.message, name)
             except ValueError as e:
-                log.warning("%s unparseable: %s", cid, e)
+                log.warning("%s unparseable: %s", ref(cid), why(e))
 
     soqs: dict = {}
     collect(_run_batch(client, reqs, "soq"), model, SOQ_SCHEMA["name"], soqs)
