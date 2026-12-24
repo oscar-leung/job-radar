@@ -46,9 +46,7 @@ jobs:
       - name: Reply tracking + follow-up drafts
         if: always() && steps.gate.outputs.ok == 'true' && (env.LANE == 'followups' || env.LANE == 'both')
         run: python -m job_radar followups --max-send 5 --max-usd 3
-      - uses: actions/upload-artifact@v4
+      # Counts only; no run files are uploaded (evals/test_workflows.py guards this).
+      - name: Run summary (counts only)
         if: always() && steps.gate.outputs.ok == 'true'
-        with:
-          name: inbox-report
-          path: costs.csv
-          retention-days: 30
+        run: python -m job_radar.summary >> "$GITHUB_STEP_SUMMARY"

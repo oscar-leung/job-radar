@@ -42,6 +42,8 @@ jobs:
         run: python evals/compare_models.py --models ${{ inputs.models }}
         env:
           COMPARE_MAX_USD: ${{ inputs.compare_max_usd }}
-      - uses: actions/upload-artifact@v4
+      # Counts only. Result rows carry the private hand labels and anyone signed in to GitHub can download a
+      # public repo's run files, so nothing is uploaded (evals/test_workflows.py guards this).
+      - name: Eval summary (counts only)
         if: always()
-        with: { name: eval-results, path: evals/results/ }
+        run: python -m job_radar.summary --evals evals/results >> "$GITHUB_STEP_SUMMARY"

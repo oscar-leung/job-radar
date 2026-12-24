@@ -36,7 +36,7 @@ on:
         type: boolean
         default: false
       write_notion:
-        description: "Write results to Notion (off = artifacts only, for a test)"
+        description: "Write results to Notion (off = counts in the run summary only; drafts are not kept)"
         type: boolean
         default: true
 
@@ -79,11 +79,8 @@ jobs:
       - name: Cover-note sweep (rest of backlog)
         if: ${{ always() && inputs.run_sweep }}
         run: python -m job_radar sweep $WN --limit 150
-      - uses: actions/upload-artifact@v4
+      # Counts only. Reports hold resume-based drafts and anyone signed in to GitHub can download a public
+      # repo's run files, so nothing is uploaded (evals/test_workflows.py guards this).
+      - name: Run summary (counts only)
         if: always()
-        with:
-          name: kits-prep-notes
-          path: |
-            reports/
-            costs.csv
-          retention-days: 30
+        run: python -m job_radar.summary >> "$GITHUB_STEP_SUMMARY"
