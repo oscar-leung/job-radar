@@ -192,6 +192,15 @@ class NotionTracker:
                                        f"Fit was {was}. {notes}".strip())}}})
         return True
 
+    def try_write(self, write, *args) -> bool:
+        """One paid draft Notion rejects must not lose the ones after it."""
+        try:
+            write(*args)
+            return True
+        except requests.RequestException as e:
+            log.warning("Notion write failed, draft not saved to its row: %s", e)
+            return False
+
     def append_kit(self, page_id: str, lines: list[str]) -> None:
         self.append_blocks(page_id, lines)
         _request("PATCH", f"{API}/pages/{page_id}", headers=self.h,

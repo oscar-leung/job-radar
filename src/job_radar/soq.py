@@ -259,8 +259,9 @@ def run_soq(settings: Settings, limit: int, model: str, judge_model: str, effort
         safe = re.sub(r"[^\w-]+", "_", f"{company}_{role}")[:80]
         (out_dir / f"{safe}.md").write_text(f"# {company} — {role}\n\n" + "\n\n".join(lines) + "\n")
         if write_notion:
-            tracker.append_blocks(page_id, lines)
-            tracker.set_next_action(page_id, "Review SOQ draft below" + (" (write final answers yourself)"
-                                    if banned else "") + ", then file on CalCareers")
+            if tracker.try_write(tracker.append_blocks, page_id, lines):
+                tracker.try_write(tracker.set_next_action, page_id, "Review SOQ draft below"
+                                  + (" (write final answers yourself)" if banned else "")
+                                  + ", then file on CalCareers")
     meter.log(settings.costs_path, "soq")
     print(f"soq={len(soqs)} audited={len(audits)} cost=${meter.spent:.4f}")

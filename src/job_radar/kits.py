@@ -288,6 +288,6 @@ def run_kits(settings: Settings, limit: int, model: str, judge_model: str,
         safe = re.sub(r"[^\w-]+", "_", f"{company}_{role}")[:80]
         (out_dir / f"{safe}.md").write_text(f"# {company} — {role}\n\n" + "\n\n".join(lines) + "\n")
         if write_notion:
-            tracker.append_kit(page_id, lines)
+            tracker.try_write(tracker.append_kit, page_id, lines)
     meter.log(settings.costs_path, f"kits{label and '-' + label}")
     print(f"kits={len(kits)} revised={revised} verdicts={verdicts} cost=${meter.spent:.4f}")

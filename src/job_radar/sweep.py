@@ -85,7 +85,7 @@ def run_sweep(settings: Settings, limit: int, model: str, write_notion: bool) ->
         safe = re.sub(r"[^\w-]+", "_", f"{company}_{role}")[:80]
         (out_dir / f"{safe}.md").write_text(f"# {company} — {role}\n\n{text}\n")
         if write_notion:
-            tracker.mark_cover_drafted(page_id, text)
+            tracker.try_write(tracker.mark_cover_drafted, page_id, text)
         done += 1
     meter.log(settings.costs_path, "sweep")
     print(f"drafted {done} cover notes → {out_dir}  cost=${meter.spent:.4f}")

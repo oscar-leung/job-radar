@@ -213,7 +213,7 @@ def run_prep(settings: Settings, limit: int, model: str, judge_model: str, min_s
         safe = re.sub(r"[^\w-]+", "_", f"{company}_{role}")[:80]
         (out_dir / f"{safe}.md").write_text(f"# {company} — {role}\n\n" + "\n\n".join(lines) + "\n")
         if write_notion:
-            tracker.append_blocks(page_id, lines)
-            tracker.set_next_action(page_id, f"{PREP_DONE}: review kit + prep pack below, then apply")
+            if tracker.try_write(tracker.append_blocks, page_id, lines):
+                tracker.try_write(tracker.set_next_action, page_id, f"{PREP_DONE}: review kit + prep pack below, then apply")
     meter.log(settings.costs_path, "prep")
     print(f"prep={len(packs)} verdicts={verdicts} cost=${meter.spent:.4f}")

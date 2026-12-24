@@ -44,3 +44,12 @@ def test_page_create_is_not_repeated_after_a_timeout(monkeypatch):
     with pytest.raises(requests.Timeout):
         no._request("POST", "https://api.notion.com/v1/pages")
     assert len(calls) == 1
+
+
+def test_a_rejected_draft_does_not_stop_the_rest():
+    t = no.NotionTracker("tok", "db")
+
+    def bad(*a):
+        raise requests.HTTPError("400")
+    assert t.try_write(bad, "page") is False
+    assert t.try_write(lambda *a: None, "page") is True
