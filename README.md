@@ -91,6 +91,8 @@ Each fix ships with a unit test (24 offline tests).
 | Test | What it checks | Runs |
 |---|---|---|
 | `evals/test_unit.py` | Parsing, prefilter, cost math, Notion mapping, metrics | Every push (CI) |
+| `evals/test_ingest_offline.py` | Job-board fetchers against synthetic responses: 404, timeout, bad JSON, Workday paging and 429 backoff. Sockets are blocked, so no offline test can reach the network | Every push (CI) |
+| `evals/test_workflows.py`, `evals/test_summary.py`, `evals/test_log_privacy.py` | Privacy guard: workflows may use only reviewed actions and shell lines (no upload, cache or publish step for run files), the published run summary holds counts only, and log lines in GitHub Actions name no employer, role, posting or email | Every push (CI) |
 | `evals/test_live_eval.py` | Precision/recall vs. hand labels, with a regression bar | Manual (spends credits) |
 | `evals/compare_models.py` | 4 models × labeled set via Batch API, plus bullet-faithfulness judge | Manual |
 
@@ -191,7 +193,14 @@ See [SETUP.md](SETUP.md) for Console, Notion, and GitHub Actions setup.
 - **No fabrication.** The rubric forbids inventing experience, and the judge measures it.
 - **Cost visible by default.** Every run appends to `costs.csv`; reports include cost per run.
 - **Private data stays private.** Resume and labels live in secrets, never in the repo. Nothing
-  is sent to anyone but the Claude API and your own Notion workspace.
+  is sent to anyone but the Claude API and your own Notion workspace. The workflows upload no
+  run files, because anyone signed in to GitHub can download those from a public repo: the job
+  page shows counts only (`python -m job_radar.summary`), and `evals/test_workflows.py` fails
+  the build if an upload step, or any step nobody has reviewed, is added. Logs are public too,
+  so in GitHub Actions a log line says how many, never which: employer, role, posting, link and
+  error text are replaced by `[hidden]` or the error class (`job_radar.privacy`; run locally to
+  see the detail). Two things still show on a public run page by design: `init-notion` prints
+  the new tracker's id so you can copy it, and anything you type into a manual run's inputs.
 - **Public APIs only.** Greenhouse, Lever, Ashby and Workday publish these job feeds for exactly
   this purpose. No scraping, no logins, no CAPTCHAs.
 

@@ -21,6 +21,7 @@ from .config import Settings, load_resume
 from .cost import CostMeter
 from .ingest import FETCHERS, fetch_all, hydrate_workday, keyword_prefilter, location_prefilter
 from . import score as sc
+from .privacy import ref, run_guarded, why
 from .profile import PROFILE
 
 log = logging.getLogger("job_radar")
@@ -68,12 +69,31 @@ def cmd_init_notion(settings: Settings, parent: str | None, title: str, check: b
     print(f"NOTION_DATABASE_ID={db_id}")
 
 
+class _Warnings(logging.Handler):
+    """Counts warnings from the fetchers, which log one for every request that fails."""
+    def __init__(self) -> None:
+        super().__init__(level=logging.WARNING)
+        self.count = 0
+
+    def emit(self, record: logging.LogRecord) -> None:
+        self.count += 1
+
+
 def cmd_check_boards(settings: Settings) -> None:
+    """OK = postings found. EMPTY = the board answered but lists nothing right now.
+    ERR = the request failed (wrong slug, board gone, or rate-limited)."""
     cfg = _companies(settings)
+    fetch_log = logging.getLogger("job_radar.ingest")
     for ats, fetch in FETCHERS.items():
         for slug in cfg.get(ats) or []:
-            n = len(fetch(slug))
-            print(f"{'OK ' if n else 'ERR'} {ats:<10} {slug:<20} {n} postings")
+            failures = _Warnings()
+            fetch_log.addHandler(failures)
+            try:
+                n = len(fetch(slug))
+            finally:
+                fetch_log.removeHandler(failures)
+            status = "OK" if n else "ERR" if failures.count else "EMPTY"
+            print(f"{status:<5} {ats:<10} {slug:<20} {n} postings")
 
 
 def _clean_env() -> None:
@@ -164,7 +184,7 @@ def cmd_run(settings: Settings, dry_run: bool, limit: int | None) -> None:
                 meter.add(model, u)
             if err is not None:
                 skipped += 1
-                log.warning("skipped %s (%s): %s", p.external_id, p.title, err)
+                log.warning("skipped %s (%s): %s", ref(p.external_id), ref(p.title), why(err))
                 continue
             seen[p.external_id] = today
             if s is None:
@@ -206,6 +226,11 @@ def _write_report(settings, results, meter, fetched, prefiltered) -> None:
 
 
 def main() -> None:
+    """Entry point for `python -m job_radar` and the `job-radar` script."""
+    run_guarded(_main)
+
+
+def _main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     ap = argparse.ArgumentParser(prog="job_radar")
     sub = ap.add_subparsers(dest="cmd", required=True)

@@ -19,6 +19,7 @@ from . import score as sc
 from .config import Settings, load_resume
 from .cost import CostMeter
 from .ingest import strip_html
+from .privacy import ref, why
 from .profile import PROFILE
 
 log = logging.getLogger(__name__)
@@ -124,7 +125,7 @@ def fetch_jd(external_id: str, url: str = "", max_chars: int = 14000) -> str:
             text = re.sub(r"(?is)<(script|style).*?</\1>", "", r.text)
             return strip_html(text)[:max_chars]
     except (requests.RequestException, ValueError) as e:
-        log.warning("JD fetch failed %s: %s", external_id or url, e)
+        log.warning("JD fetch failed %s: %s", ref(external_id or url), why(e))
     return ""
 
 
@@ -202,7 +203,7 @@ def run_kits(settings: Settings, limit: int, model: str, judge_model: str,
         ext, url = tracker.text(r, "External ID"), (r["properties"]["JD URL"].get("url") or "")
         jd = fetch_jd(ext, url)
         if len(jd) < 300:
-            log.warning("skip %s: no usable JD", ext or url)
+            log.warning("skip %s: no usable JD", ref(ext or url))
             continue
         cid = r["id"].replace("-", "")
         company, role = tracker.text(r, "Company"), tracker.text(r, "Role / Title")
@@ -223,13 +224,13 @@ def run_kits(settings: Settings, limit: int, model: str, judge_model: str,
     def collect(results, model_, schema_name, sink):
         for cid, res in results.items():
             if res.type != "succeeded":
-                log.warning("%s: %s", cid, res.type)
+                log.warning("%s: %s", ref(cid), res.type)
                 continue
             meter.add(model_, res.message.usage, batch=True)
             try:
                 sink[cid] = sc.parse_message(res.message, schema_name)
             except ValueError as e:
-                log.warning("%s unparseable: %s", cid, e)
+                log.warning("%s unparseable: %s", ref(cid), why(e))
 
     def judge(kits_: dict) -> dict:
         out: dict = {}

@@ -44,3 +44,34 @@ def live_client():
         pytest.skip("ANTHROPIC_API_KEY not set")
     import anthropic
     return anthropic.Anthropic()
+
+
+@pytest.fixture(autouse=True)
+def no_network(request, monkeypatch):
+    """Offline tests are hermetic: any attempt to open a connection fails the test, even when the
+    code under test swallows the error. Live evals (`-m live`) are exempt."""
+    if request.node.get_closest_marker("live"):
+        yield None
+        return
+    import socket
+    attempts = []
+
+    def refuse(*args, **kwargs):
+        attempts.append(args[-1] if args else kwargs)
+        raise OSError("network is blocked in offline tests")
+
+    monkeypatch.setattr(socket.socket, "connect", refuse)
+    monkeypatch.setattr(socket.socket, "connect_ex", refuse)
+    monkeypatch.setattr(socket, "create_connection", refuse)
+    yield attempts
+    assert not attempts, f"offline test tried to reach the network: {attempts}"
+
+
+@pytest.fixture(autouse=True)
+def local_logs(request, monkeypatch):
+    """Log lines hide names when the run is in GitHub Actions (job_radar.privacy). CI runs these
+    tests there too, so start every offline test from the local setting; a test that wants the
+    public one sets GITHUB_ACTIONS itself. Live evals keep whatever the runner set."""
+    if not request.node.get_closest_marker("live"):
+        monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
+        monkeypatch.delenv("CI", raising=False)

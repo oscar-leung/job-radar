@@ -15,6 +15,7 @@ import re
 from . import score as sc
 from .config import Settings, load_resume
 from .cost import CostMeter
+from .privacy import ref, why
 from .profile import PROFILE
 from .kits import JUDGE_SCHEMA, JUDGE_SYSTEM, REVISE_SYSTEM, _max_tokens, _run_batch, fetch_jd, radar_score
 
@@ -137,13 +138,13 @@ def run_prep(settings: Settings, limit: int, model: str, judge_model: str, min_s
     packs: dict = {}
     for cid, res in _run_batch(client, reqs, "prep").items():
         if res.type != "succeeded":
-            log.warning("%s: %s", cid, res.type)
+            log.warning("%s: %s", ref(cid), res.type)
             continue
         meter.add(model, res.message.usage, batch=True)
         try:
             packs[cid] = sc.parse_message(res.message, PREP_SCHEMA["name"])
         except ValueError as e:
-            log.warning("%s unparseable: %s", cid, e)
+            log.warning("%s unparseable: %s", ref(cid), why(e))
 
     def judge(items: dict) -> dict:
         out: dict = {}

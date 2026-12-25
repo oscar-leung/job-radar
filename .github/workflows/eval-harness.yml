@@ -29,6 +29,9 @@ jobs:
         if: github.event_name == 'workflow_dispatch'
         env: { ANTHROPIC_API_KEY: "${{ secrets.ANTHROPIC_API_KEY }}" }
         run: python -m evalh.run --n ${{ inputs.n }} --models ${{ inputs.models }} --judge ${{ inputs.judge }}
-      - uses: actions/upload-artifact@v4
-        if: github.event_name == 'workflow_dispatch'
-        with: { name: harness-results, path: eval-harness/results/, retention-days: 90 }
+      # Counts only; no run files are uploaded (evals/test_workflows.py guards this). For the full result
+      # JSON, run the harness locally: it writes eval-harness/results/.
+      - name: Harness summary (counts only)
+        if: always() && github.event_name == 'workflow_dispatch'
+        env: { PYTHONPATH: "${{ github.workspace }}/src" }
+        run: python -m job_radar.summary --harness results >> "$GITHUB_STEP_SUMMARY"

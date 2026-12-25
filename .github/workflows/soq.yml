@@ -19,6 +19,8 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -e .
       - run: python -m job_radar soq --write-notion --limit ${{ inputs.limit }} --max-usd ${{ inputs.max_usd }}
-      - uses: actions/upload-artifact@v4
+      # Counts only. Reports hold resume-based drafts and anyone signed in to GitHub can download a public
+      # repo's run files, so nothing is uploaded (evals/test_workflows.py guards this).
+      - name: Run summary (counts only)
         if: always()
-        with: { name: soq-drafts, path: "reports/soq/", retention-days: 30 }
+        run: python -m job_radar.summary >> "$GITHUB_STEP_SUMMARY"

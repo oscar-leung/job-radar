@@ -11,7 +11,8 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -e ".[dev]"
-      - run: pytest -q   # offline tests only (live evals are opt-in)
+      # offline tests only (live evals are opt-in); the floor is a ratchet, raise it as tests are added
+      - run: pytest -q --cov=job_radar --cov-fail-under=50
 
   labeleval:
     runs-on: ubuntu-latest

@@ -1,0 +1,22 @@
+{
+  "jobs": [
+    {
+      "id": 101,
+      "title": "Senior SDET",
+      "location": {
+        "name": "Remote - US"
+      },
+      "absolute_url": "https://boards.example/acme/jobs/101",
+      "content": "&lt;p&gt;Build test frameworks.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;pytest&lt;/li&gt;&lt;li&gt;Playwright&lt;/li&gt;&lt;/ul&gt;"
+    },
+    {
+      "id": 102,
+      "title": "Account Executive",
+      "location": null,
+      "absolute_url": "https://boards.example/acme/jobs/102"
+    }
+  ],
+  "meta": {
+    "total": 2
+  }
+}
