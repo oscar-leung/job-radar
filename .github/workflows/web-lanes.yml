@@ -1,0 +1,24 @@
+name: Research lanes
+# Runs on the API credit instead of a Claude plan. Web search in, one Notion page out; never signs in or applies.
+on:
+  schedule:
+    - cron: "17 18 * * 1,4"   # Mon + Thu 10:17 AM Pacific (11:17 AM in summer)
+  workflow_dispatch:
+
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e .
+      - run: python -m job_radar lane platform-scout --max-usd 1
+      # Counts only; no run files are uploaded (evals/test_workflows.py guards this).
+      - name: Run summary (counts only)
+        if: always()
+        run: python -m job_radar.summary >> "$GITHUB_STEP_SUMMARY"

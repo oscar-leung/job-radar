@@ -284,9 +284,21 @@ def _main() -> None:
     mt.add_argument("--apply", action="store_true")
     mt.add_argument("--log-days", type=int, default=3)
     mt.add_argument("--keep-coach", type=int, default=2)
+    ln = sub.add_parser("lane", help="run one research lane from web_lanes in config/profile.yaml")
+    ln.add_argument("name")
+    ln.add_argument("--max-usd", type=float, default=1.0)
     a = ap.parse_args()
     settings = Settings()
 
+    from .runlog import LANES, logged
+    if a.cmd in LANES and os.getenv("GITHUB_ACTIONS") == "true" and not getattr(a, "dry_run", False):
+        lane = a.name if a.cmd == "lane" else "radar" if a.cmd == "run" else a.cmd
+        logged(lane, settings, PROFILE.notion_run_log_database, lambda: _dispatch(a, settings))
+    else:
+        _dispatch(a, settings)
+
+
+def _dispatch(a: argparse.Namespace, settings: Settings) -> None:
     if a.cmd == "check-boards":
         cmd_check_boards(settings)
     elif a.cmd == "init-notion":
@@ -319,6 +331,10 @@ def _main() -> None:
     elif a.cmd == "sweep":
         from .sweep import run_sweep
         run_sweep(settings, a.limit, a.model, a.write_notion)
+    elif a.cmd == "lane":
+        from .web_lanes import run_web_lane
+        _clean_env()
+        run_web_lane(settings, PROFILE.web_lanes, a.name, PROFILE.notion_run_log_database, a.max_usd)
 
 
 if __name__ == "__main__":
