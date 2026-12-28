@@ -24,6 +24,8 @@ eval suite measures scoring accuracy against hand labels and checks bullets for 
 - `src/job_radar/soq.py` — CalCareers SOQ drafts (duty statement + judge), daily after the Radar
 - `src/job_radar/inbox.py` — Gmail over IMAP: job-alert tickets, Upwork pre-screen, reply tracking, follow-up drafts (never sends)
 - `src/job_radar/web_watch.py` — Claude web search for boards with no public API (CalCareers, DWR, local employers)
+- `src/job_radar/web_lanes.py` — research lanes (`lane <name>`): brief in profile.yaml, web search, one Notion page
+- `src/job_radar/runlog.py` — one Notion line per CI run: result, spend, minutes; never fails a lane
 - `eval-harness/` — standalone LLM-judge reliability harness (code-graded truth vs judge)
 - `evals/` — offline unit tests, live eval, model comparison, labeling helper
 

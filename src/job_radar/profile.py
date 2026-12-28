@@ -41,6 +41,8 @@ class Profile:
     notion_dashboard_page: str = ""   # page that gets the daily summary comment
     notion_owner_id: str = ""         # Notion user to @mention so the comment reaches their phone
     notion_tuning_page: str = ""      # lane-tuning page kept small by `maintain`
+    notion_run_log_database: str = ""  # database that gets one line per run (see runlog.py)
+    web_lanes: list[dict] = field(default_factory=list)   # research briefs for `lane <name>`
 
     @property
     def locations(self) -> list[str]:
@@ -81,7 +83,8 @@ def load_profile(path: Path | None = None) -> Profile:
     raw = yaml.safe_load(path.read_text()) or {}
     kw = {}
     for k in ("name", "home", "work_country", "lane_guidance", "relevant_work", "notion_database_id",
-              "notion_dashboard_page", "notion_owner_id", "notion_tuning_page"):
+              "notion_dashboard_page", "notion_owner_id", "notion_tuning_page",
+              "notion_run_log_database"):
         if raw.get(k):
             kw[k] = str(raw[k])
     for k in ("in_area", "global_remote_ok_lanes", "lanes", "resume_versions"):
@@ -90,6 +93,7 @@ def load_profile(path: Path | None = None) -> Profile:
     for k in ("title_include", "title_exclude", "location_include"):
         if raw.get(k) is not None:
             kw[k] = _as_list(raw[k])
+    kw["web_lanes"] = [x for x in raw.get("web_lanes") or [] if isinstance(x, dict)]
     p = Profile(**kw)
     if "Other" not in p.lanes:
         p = Profile(**{**kw, "lanes": [*p.lanes, "Other"]})

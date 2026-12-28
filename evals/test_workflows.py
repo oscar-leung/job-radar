@@ -50,7 +50,7 @@ PLAIN = re.compile(r"[\w .:-]*")
 # commented-out step is caught.
 UPLOAD_ACTION = re.compile(r"upload-[\w-]*artifact", re.IGNORECASE)
 # Workflows that run a lane or an eval and so must report counts.
-REPORTING = ("radar-daily.yml", "kits.yml", "soq.yml", "inbox.yml", "eval.yml", "eval-harness.yml")
+REPORTING = ("radar-daily.yml", "kits.yml", "soq.yml", "inbox.yml", "eval.yml", "eval-harness.yml", "web-lanes.yml")
 SUMMARY_LINE = re.compile(r'^python -m job_radar\.summary\b.* >> "\$GITHUB_STEP_SUMMARY"$')
 
 # Every shell line the workflows may run, one per line. Spacing is ignored and any number matches
@@ -77,6 +77,7 @@ python -m job_radar prep $WN --limit $PL --min-score $MIN --effort $EFF --max-us
 python -m job_radar sweep $WN --limit 150
 python -m job_radar alerts --write-notion --days ${{ inputs.days || '2' }} --max-usd 6
 python -m job_radar followups --max-send 5 --max-usd 3
+python -m job_radar lane platform-scout --max-usd 1
 python -m job_radar init-notion --check
 python -m job_radar init-notion --parent "${{ inputs.parent_page }}" --title "${{ inputs.title }}"
 python -m job_radar.summary >> "$GITHUB_STEP_SUMMARY"

@@ -15,6 +15,9 @@ PRICES: dict[str, tuple[float, float, float, float]] = {
 }
 
 
+WEB_SEARCH_USD = 0.01   # per server-side web search, on top of tokens; the Batch discount does not apply
+
+
 def _u(usage, name: str) -> int:
     if usage is None:
         return 0
@@ -37,7 +40,8 @@ def call_cost(model: str, usage, batch: bool = False) -> float:
         + _u(usage, "cache_creation_input_tokens") * p_write
         + _u(usage, "cache_read_input_tokens") * p_read
     ) / 1_000_000
-    return usd * (0.5 if batch else 1.0)
+    tools = usage.get("server_tool_use") if isinstance(usage, dict) else getattr(usage, "server_tool_use", None)
+    return usd * (0.5 if batch else 1.0) + _u(tools, "web_search_requests") * WEB_SEARCH_USD
 
 
 @dataclass
